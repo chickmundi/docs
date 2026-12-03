@@ -127,6 +127,19 @@ add_filter('woocommerce_form_field_mcr_mode', function ($field, $key, $args) {
         </button>
         <?php endif; ?>
       </div>
+      <?php
+      // Delivery hours (MCR Gestion > Paramètres > Livraison), shown when the customer chooses delivery.
+      $dl = mcr_setting('delivery');
+      $en = mcr_is_en();
+      $hh = function ($t) use ($en) {
+          [$h, $m] = array_map('intval', explode(':', (string) $t . ':0'));
+          return $en ? date('g:i a', mktime($h, $m)) : ($h . ' h' . ($m ? ' ' . str_pad((string) $m, 2, '0', STR_PAD_LEFT) : ''));
+      };
+      $days = array_map('intval', (array) ($dl['days'] ?? []));
+      $names = $en ? [1 => 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : [1 => 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'];
+      $when = count($days) >= 7 ? ($en ? 'every day' : 'tous les jours') : implode(', ', array_map(fn($d) => $names[$d] ?? '', $days));
+      ?>
+      <div class="mcr-mode__hours" data-mode-hours hidden><?php echo function_exists('mcr_icon') ? mcr_icon('clock', 22) : ''; // phpcs:ignore ?><span><strong><?php echo esc_html($en ? 'Delivery hours' : 'Heures de livraison'); ?></strong> <?php echo esc_html(($en ? 'We deliver ' . $when . ' between ' : 'Nous livrons ' . $when . ' entre ') . $hh($dl['start'] ?? '18:00') . ($en ? ' and ' : ' et ') . $hh($dl['end'] ?? '20:00') . '.'); ?></span></div>
       <div class="mcr-mode__note" data-mode-note hidden></div>
     </div>
     <?php

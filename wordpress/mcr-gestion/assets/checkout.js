@@ -147,6 +147,8 @@
     document.querySelectorAll('.mcr-addr').forEach(function (row) { row.classList.toggle('is-off', mode === 'pickup'); });
     var slots = document.querySelector('[data-mcr-slots]');
     if (slots) slots.hidden = mode !== 'pickup';
+    var hours = box.querySelector('[data-mode-hours]');
+    if (hours) hours.hidden = mode !== 'delivery';
     var input = inputFor(mode);
     if (input && input.type === 'radio' && !input.checked) {
       input.checked = true;
