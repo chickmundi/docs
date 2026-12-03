@@ -4,7 +4,7 @@
  */
 defined('ABSPATH') || exit;
 
-define('MCRT_VERSION', '1.6.5');
+define('MCRT_VERSION', '1.6.6');
 define('MCRT_DIR', get_template_directory());
 define('MCRT_URL', get_template_directory_uri());
 
@@ -542,7 +542,7 @@ add_action('woocommerce_single_product_summary', function () {
     foreach ($deals as $d) {
         [, $to] = mcr_promo_range($d);
         $what = mcr_promo_label($d);
-        if ($d['type'] === 'percent' && ($price = mcr_promo_percent_price($product, $d)) > 0) {
+        if (in_array($d['type'], ['percent', 'fixed'], true) && ($price = mcr_promo_percent_price($product, $d)) > 0) {
             $what .= ' · ' . html_entity_decode(wp_strip_all_tags(wc_price($price))) . ($product->is_type('variable') ? ($en ? ' and up' : ' et plus') : '');
         } elseif ($d['type'] === 'bundle') {
             $what = mcr_promo_title($d) . ' · ' . $what;

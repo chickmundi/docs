@@ -77,7 +77,7 @@ add_action('admin_post_mcr_promo_print', function () {
         }
         $reg = (float) ($p->is_type('variable') ? $p->get_variation_regular_price('min') : $p->get_regular_price('edit'));
         $promo = match ($c['type'] ?? '') {
-            'percent' => $reg > 0 ? ($p->is_type('variable') ? 'dès ' : '') . $money(mcr_promo_percent_price($p, $c)) : '—',
+            'percent', 'fixed' => $reg > 0 ? ($p->is_type('variable') ? 'dès ' : '') . $money(mcr_promo_percent_price($p, $c)) : '—',
             'qty' => mcr_promo_label($c, false),
             default => '',
         };
@@ -155,7 +155,7 @@ function mcr_render_promos_page(): void
         return;
     }
     $states = ['active' => ['En cours', '#13693a', '#d9f7e3'], 'scheduled' => ['Programmée', '#8a5a00', '#fdf0c8'], 'ended' => ['Terminée', '#555', '#eee']];
-    $types = ['percent' => 'Rabais en %', 'qty' => 'Prix par quantité', 'bundle' => 'Kit'];
+    $types = ['percent' => 'Rabais en %', 'fixed' => 'Prix promo', 'qty' => 'Prix par quantité', 'bundle' => 'Kit'];
     echo '<p style="max-width:780px">Créez une promotion en quelques secondes : un rabais en % sur une catégorie ou des produits (les prix changent seuls au début et reviennent seuls à la fin), une offre « 2 pour 5 $ », ou un kit de produits à prix fixe. Choisissez où elle s’applique : en ligne, en magasin ou les deux. Les promotions apparaissent sur la page <a href="' . esc_url(mcr_promotions_url()) . '" target="_blank">Promotions</a>, sur l’accueil et sur les fiches produits.</p>';
     echo '<table class="widefat striped" style="max-width:1100px"><thead><tr><th>Promotion</th><th>Type</th><th>Offre</th><th>Ciblage</th><th>Où</th><th>Dates</th><th>État</th><th></th></tr></thead><tbody>';
     if (!$all) {
@@ -241,7 +241,7 @@ function mcr_render_promo_form(string $id, array $c): void
       <h2><?php echo $id ? 'Modifier la promotion' : 'Nouvelle promotion'; ?></h2>
       <table class="form-table" role="presentation">
         <tr><th>Type d’offre</th><td>
-          <?php foreach (['percent' => ['Rabais en %', 'ex. -15 % sur les crochets. Les prix changent sur tout le site.'], 'qty' => ['Prix par quantité', 'ex. 2 pour 5 $. Appliqué au panier.'], 'bundle' => ['Kit', 'ex. Kit fufu à 24,99 $ (plusieurs produits ensemble). Appliqué au panier.']] as $k => [$l, $h]) : ?>
+          <?php foreach (['percent' => ['Rabais en %', 'ex. -15 % sur les crochets. Les prix changent sur tout le site.'], 'fixed' => ['Prix promo', 'ex. Huile de palme 2 L à 15,99 $ : choisissez un ou plusieurs produits et tapez leur prix promo.'], 'qty' => ['Prix par quantité', 'ex. 2 pour 5 $. Appliqué au panier.'], 'bundle' => ['Kit', 'ex. Kit fufu à 24,99 $ (plusieurs produits ensemble). Appliqué au panier.']] as $k => [$l, $h]) : ?>
             <label style="display:block;margin-bottom:6px"><input type="radio" name="type" value="<?php echo esc_attr($k); ?>" <?php checked($type, $k); ?>> <strong><?php echo esc_html($l); ?></strong> <span class="description"><?php echo esc_html($h); ?></span></label>
           <?php endforeach; ?>
         </td></tr>
@@ -258,7 +258,15 @@ function mcr_render_promo_form(string $id, array $c): void
         <tr data-for="bundle"><th>Prix du kit</th><td><input name="price" value="<?php echo esc_attr((string) ($c['price'] ?? '')); ?>" class="small-text" inputmode="decimal" data-price> $ <span class="description">pour un exemplaire de chaque produit du kit</span></td></tr>
         <tr data-for="percent qty"><th><label for="cats">Catégories</label></th><td><select id="cats" name="cats[]" multiple class="wc-enhanced-select" style="width:100%" data-placeholder="Toutes les catégories choisies (et leurs sous-catégories)"><?php echo $opts; // phpcs:ignore ?></select></td></tr>
         <tr><th><label for="prods">Produits</label></th><td><select id="prods" class="wc-product-search" multiple name="products[]" style="width:100%" data-placeholder="Rechercher des produits…" data-action="woocommerce_json_search_products"><?php echo mcr_promo_product_options((array) ($c['products'] ?? [])); // phpcs:ignore ?></select>
-          <p class="description" data-for="percent qty">En plus des catégories (facultatif).</p><p class="description" data-for="bundle">Les produits du kit (au moins deux).</p></td></tr>
+          <p class="description" data-for="percent qty">En plus des catégories (facultatif).</p><p class="description" data-for="bundle">Les produits du kit (au moins deux).</p><p class="description" data-for="fixed">Choisissez les produits, puis tapez le prix promo de chacun ci-dessous.</p></td></tr>
+        <tr data-for="fixed"><th>Prix promo</th><td>
+          <table class="widefat striped mcr-fixed" style="max-width:640px"><thead><tr><th>Produit</th><th style="width:130px">Prix régulier</th><th style="width:150px">Prix promo</th></tr></thead><tbody data-fixed-rows>
+            <?php foreach ((array) ($c['products'] ?? []) as $pid) : $fp = wc_get_product($pid); if (!$fp) { continue; } $freg = (float) ($fp->is_type('variable') ? $fp->get_variation_regular_price('min') : $fp->get_regular_price('edit')); ?>
+              <tr data-pid="<?php echo (int) $pid; ?>"><td><?php echo esc_html($fp->get_name()); ?></td><td><?php echo $freg > 0 ? wp_kses_post(($fp->is_type('variable') ? 'dès ' : '') . wc_price($freg)) : '—'; ?></td><td><input name="prices[<?php echo (int) $pid; ?>]" value="<?php echo esc_attr(isset($c['prices'][$pid]) ? wc_format_localized_decimal($c['prices'][$pid]) : ''); ?>" class="small-text" inputmode="decimal" style="width:90px"> $</td></tr>
+            <?php endforeach; ?>
+          </tbody></table>
+          <p class="description">Le prix promo doit être plus bas que le prix régulier. Pour un produit avec options (couleurs, tailles), il s’applique à toutes les options plus chères.</p>
+        </td></tr>
         <tr><th>Dates</th><td>du <input type="date" name="start" value="<?php echo esc_attr($c['start'] ?? ''); ?>"> au <input type="date" name="end" value="<?php echo esc_attr($c['end'] ?? ''); ?>">
           <p class="description">Le premier jour à 0 h jusqu’au dernier jour à 23 h 59. Les prix d’origine reviennent seuls à la fin. Un compte à rebours s’affiche seulement quand il y a une date de fin.</p></td></tr>
         <tr><th>Mise en avant</th><td><label><input type="checkbox" name="banner" value="1" <?php checked(!empty($c['banner'])); ?>> Afficher une bannière sur l’accueil et la page Promotions</label></td></tr>
@@ -274,6 +282,17 @@ function mcr_render_promo_form(string $id, array $c): void
         $f.find('[data-for]').each(function () { var on = (' ' + this.getAttribute('data-for') + ' ').indexOf(' ' + t + ' ') > -1; $(this).toggle(on).find('input,select').prop('disabled', !on); });
       }
       $f.on('change', '[name=type]', sync); sync();
+      // Fixed prices: one row per chosen product.
+      $f.on('change', '#prods', function () {
+        var rows = $f.find('[data-fixed-rows]'), keep = {};
+        $(this).find('option:selected').each(function () {
+          var id = this.value; keep[id] = true;
+          if (!rows.find('tr[data-pid="' + id + '"]').length) {
+            rows.append($('<tr>').attr('data-pid', id).append($('<td>').text($(this).text()), $('<td>').text('—'), $('<td>').append($('<input>', { name: 'prices[' + id + ']', 'class': 'small-text', inputmode: 'decimal', style: 'width:90px' }), ' $')));
+          }
+        });
+        rows.find('tr').each(function () { if (!keep[this.getAttribute('data-pid')]) $(this).remove(); });
+      });
       $(document.body).trigger('wc-enhanced-select-init');
     });
     </script>

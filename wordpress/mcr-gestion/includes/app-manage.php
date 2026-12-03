@@ -217,7 +217,7 @@ function mcr_app_promos_data(): array
             $out['promos'][] = [
                 'id' => $id, 'type' => $c['type'] ?? 'percent', 'title_fr' => $c['title_fr'] ?? '', 'title_en' => $c['title_en'] ?? '',
                 'text_fr' => $c['text_fr'] ?? '', 'text_en' => $c['text_en'] ?? '',
-                'percent' => (int) ($c['percent'] ?? 10), 'qty' => (int) ($c['qty'] ?? 2), 'price' => (float) ($c['price'] ?? 0),
+                'percent' => (int) ($c['percent'] ?? 10), 'prices' => (object) array_map('floatval', (array) ($c['prices'] ?? [])), 'qty' => (int) ($c['qty'] ?? 2), 'price' => (float) ($c['price'] ?? 0),
                 'cats' => array_map('intval', (array) ($c['cats'] ?? [])), 'products' => $names,
                 'where' => mcr_promo_where($c), 'where_label' => mcr_promo_where_label($c, false), 'start' => $c['start'] ?? '', 'end' => $c['end'] ?? '', 'banner' => !empty($c['banner']), 'skip_existing' => !empty($c['skip_existing']),
                 'state' => mcr_promo_state($c), 'label' => mcr_promo_label($c, false), 'applied' => (int) ($c['applied'] ?? 0),

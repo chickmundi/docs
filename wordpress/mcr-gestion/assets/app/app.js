@@ -610,21 +610,21 @@
     if (!S.cats) getCats().then(function () { if (cur() === v) refreshView(); });
     var f = v.f = v.f || {
       id: c.id || '', type: c.type || 'percent', title_fr: c.title_fr || '', title_en: c.title_en || '', text_fr: c.text_fr || '', text_en: c.text_en || '',
-      percent: c.percent || 15, qty: c.qty || 2, price: c.price || '', products: c.products || [], cats: c.cats || [],
+      percent: c.percent || 15, qty: c.qty || 2, price: c.price || '', products: c.products || [], cats: c.cats || [], prices: Object.assign({}, c.prices || {}),
       where: c.where || 'both', start: c.start || C.today, end: c.end || addDays(7), banner: c.id ? !!c.banner : true, skip_existing: c.id ? !!c.skip_existing : true,
     };
-    var body = '<div class="pad">' + seg('ptype', f.type, [['percent', 'Rabais %'], ['qty', 'Lot'], ['bundle', 'Kit']]) + '</div>' +
-      '<p class="gfoot gfoot--top">' + (f.type === 'percent' ? 'Un vrai rabais sur le prix régulier, du début à la fin. Les prix reviennent seuls.' : f.type === 'qty' ? 'Ex. « 2 pour 5 $ » : appliqué dans le panier quand le client prend la quantité.' : 'Plusieurs produits ensemble pour un prix spécial, appliqué dans le panier.') + '</p>';
+    var body = '<div class="pad">' + seg('ptype', f.type, [['percent', 'Rabais %'], ['fixed', 'Prix'], ['qty', 'Lot'], ['bundle', 'Kit']]) + '</div>' +
+      '<p class="gfoot gfoot--top">' + (f.type === 'percent' ? 'Un vrai rabais sur le prix régulier, du début à la fin. Les prix reviennent seuls.' : f.type === 'fixed' ? 'Choisissez un ou plusieurs produits et tapez leur prix promo. Les prix reviennent seuls à la fin.' : f.type === 'qty' ? 'Ex. « 2 pour 5 $ » : appliqué dans le panier quand le client prend la quantité.' : 'Plusieurs produits ensemble pour un prix spécial, appliqué dans le panier.') + '</p>';
     body += '<h2 class="ghead">Où</h2><div class="pad">' + seg('pwhere', f.where, [['both', 'Les deux'], ['online', 'En ligne'], ['store', 'En magasin']]) + '</div>' +
       '<p class="gfoot gfoot--top">' + (f.where === 'store' ? 'Les prix du site ne changent pas. La promo est affichée « En magasin seulement » sur le site.' : f.where === 'online' ? 'Seulement pour les commandes sur le site.' : 'Le même rabais sur le site et à la caisse.') + '</p>';
     body += group('Nom', [field('title_fr', 'Français', f.title_fr, { ph: f.type === 'percent' ? 'Ex. Semaine des épices' : f.type === 'qty' ? 'Ex. Plantain 2 pour 5 $' : 'Ex. Kit fufu' }), field('title_en', 'Anglais', f.title_en, { ph: 'Facultatif' })]);
     if (f.type === 'percent') body += group('Rabais', [stepper('percent', f.percent, 1, 90, 5, ['Pourcentage', f.percent + ' % de moins sur le prix régulier'])]);
     if (f.type === 'qty') body += group('Offre', [stepper('qty', f.qty, 2, 20, 1, ['Quantité', '']), field('price', 'Prix du lot', f.price, { mode: 'decimal', unit: '$', ph: '0,00' })], hintFor(v), 'price');
     if (f.type === 'bundle') body += group('Kit', [field('price', 'Prix du kit', f.price, { mode: 'decimal', unit: '$', ph: '0,00' })]);
-    var prodRows = f.products.map(function (p, i) { return row({ img: p.image || '', title: esc(p.name), value: '<button class="rm" data-act="rmprod" data-id="' + i + '" aria-label="Retirer">' + ic('x', 14, 3) + '</button>' }); });
+    var prodRows = f.products.map(function (p, i) { return row({ img: p.image || '', title: esc(p.name), value: '<button class="rm" data-act="rmprod" data-id="' + i + '" aria-label="Retirer">' + ic('x', 14, 3) + '</button>' }) + (f.type === 'fixed' ? field('fx_' + p.id, 'Prix promo', f.prices[p.id] != null ? String(f.prices[p.id]).replace('.', ',') : '', { mode: 'decimal', unit: '$', ph: '0,00' }) : ''); });
     prodRows.push(row({ act: 'pprods', icon: 'plus', tone: 'tint', title: f.products.length ? 'Ajouter ou retirer des produits' : 'Choisir des produits', chev: true }));
     body += group('Produits' + (f.products.length ? ' (' + f.products.length + ')' : ''), prodRows);
-    if (f.type !== 'bundle') body += group('', [row({ act: 'pcats', icon: 'tag', tone: 'orange', title: 'Catégories entières', value: esc(catNames(f.cats)), chev: true })], 'Tous les produits des catégories choisies sont inclus.');
+    if (f.type !== 'bundle' && f.type !== 'fixed') body += group('', [row({ act: 'pcats', icon: 'tag', tone: 'orange', title: 'Catégories entières', value: esc(catNames(f.cats)), chev: true })], 'Tous les produits des catégories choisies sont inclus.');
     body += group('Dates', [field('start', 'Début', f.start, { type: 'date' }), field('end', 'Fin', f.end, { type: 'date', min: f.start })]);
     body += group('Options', [toggle('banner', f.banner, 'Afficher dans la fenêtre promo', 'Sur l’accueil et la page Promotions', 'megaphone', 'red')].concat(f.type === 'percent' ? [toggle('skip_existing', f.skip_existing, 'Garder les promos déjà en place', 'Ne touche pas aux produits qui ont déjà un prix promo', 'tag', 'gray')] : []));
     if (c.id) body += group('', [row({ act: 'pdelete', icon: 'trash', tone: 'red', title: 'Supprimer la promotion', cls: 'is-danger' })], c.type === 'percent' && c.where !== 'store' ? 'Les prix d’origine sont remis automatiquement.' : '');
@@ -633,8 +633,8 @@
   function savePromoForm(v) {
     var f = v.f;
     var body = { id: f.id, type: f.type, title_fr: f.title_fr, title_en: f.title_en, text_fr: f.text_fr, text_en: f.text_en, percent: f.percent, qty: f.qty, price: f.price,
-      products: f.products.map(function (p) { return p.id; }), cats: f.type === 'bundle' ? [] : f.cats, where: f.where, start: f.start, end: f.end, banner: f.banner ? 1 : '', skip_existing: f.skip_existing ? 1 : '' };
-    sendPromo(v, 'promo', body, f.where === 'store' ? 'Promotion en magasin enregistrée' : f.type === 'percent' ? 'Promotion enregistrée. Les prix se mettent à jour.' : 'Offre enregistrée');
+      products: f.products.map(function (p) { return p.id; }), cats: f.type === 'bundle' || f.type === 'fixed' ? [] : f.cats, prices: f.prices, where: f.where, start: f.start, end: f.end, banner: f.banner ? 1 : '', skip_existing: f.skip_existing ? 1 : '' };
+    sendPromo(v, 'promo', body, f.where === 'store' ? 'Promotion en magasin enregistrée' : f.type === 'percent' || f.type === 'fixed' ? 'Promotion enregistrée. Les prix se mettent à jour.' : 'Offre enregistrée');
   }
 
   // ============================================================ SHOP
@@ -850,6 +850,7 @@
       v.annDirty = true; var b = document.querySelector('[data-act="annsave"]'); if (b) b.disabled = false; return;
     }
     if (v.f && e.target.type !== 'checkbox') {
+      if (k.indexOf('fx_') === 0) { v.f.prices[k.slice(3)] = e.target.value.replace(',', '.'); markDirty(v); return; }
       v.f[k] = e.target.value; markDirty(v); updateHints(v);
     }
   });

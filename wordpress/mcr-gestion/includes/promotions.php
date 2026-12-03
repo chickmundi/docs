@@ -9,6 +9,8 @@
  *              The prices a product had before are kept and put back when the campaign is removed.
  *  - qty     : "2 pour 5 $" on chosen products, applied in the cart (and WhatsApp orders).
  *  - bundle  : "Kit fufu" = several products together for one price, applied in the cart.
+ *  - fixed   : a promo price typed for each chosen product ("Huile de palme 2 L à 15,99 $"). Written as real
+ *              sale prices with dates, like percent campaigns.
  * Where a campaign applies ("where"): online, in store, or both.
  *  - online / both : as above (sale prices and cart deals on the website).
  *  - store         : nothing changes on the website's prices or cart; the campaign is shown as
@@ -68,6 +70,7 @@ function mcr_promo_label(array $c, ?bool $en = null): string
     return match ($c['type'] ?? '') {
         'qty' => sprintf($en ? '%d for %s' : '%d pour %s', (int) $c['qty'], $money($c['price'])),
         'bundle' => sprintf($en ? 'Kit %s' : 'Kit %s', $money($c['price'])),
+        'fixed' => count((array) ($c['prices'] ?? [])) === 1 ? $money(reset($c['prices'])) : ($en ? 'Special prices' : 'Prix spéciaux'),
         default => '-' . (int) ($c['percent'] ?? 0) . ' %',
     };
 }
@@ -88,7 +91,7 @@ function mcr_promo_online(array $c): bool
 /** Percent campaigns that write sale prices on the website. */
 function mcr_promo_writes_prices(array $c): bool
 {
-    return ($c['type'] ?? '') === 'percent' && mcr_promo_online($c);
+    return in_array($c['type'] ?? '', ['percent', 'fixed'], true) && mcr_promo_online($c);
 }
 
 /** "En magasin seulement", "En ligne seulement", "En ligne et en magasin". */
@@ -200,7 +203,22 @@ function mcr_product_store_deals(WC_Product $p): array
 function mcr_promo_percent_price(WC_Product $p, array $c): float
 {
     $reg = (float) ($p->is_type('variable') ? $p->get_variation_regular_price('min') : $p->get_regular_price('edit'));
+    if (($c['type'] ?? '') === 'fixed') {
+        $fx = (float) ($c['prices'][$p->get_parent_id() ?: $p->get_id()] ?? 0);
+        return $fx > 0 && ($reg <= 0 || $fx < $reg) ? $fx : 0.0;
+    }
     return $reg > 0 ? round($reg * (1 - (float) ($c['percent'] ?? 0) / 100), wc_get_price_decimals()) : 0.0;
+}
+
+/** Discount in % of a product in a percent or fixed campaign (0 when none). */
+function mcr_promo_product_pct(WC_Product $p, array $c): int
+{
+    if (($c['type'] ?? '') !== 'fixed') {
+        return (int) ($c['percent'] ?? 0);
+    }
+    $reg = (float) ($p->is_type('variable') ? $p->get_variation_regular_price('min') : $p->get_regular_price('edit'));
+    $fx = mcr_promo_percent_price($p, $c);
+    return $reg > 0 && $fx > 0 ? (int) round((1 - $fx / $reg) * 100) : 0;
 }
 
 // ---------------------------------------------------------------- Percent campaigns: real sale prices
@@ -221,7 +239,17 @@ function mcr_promo_apply_product(WC_Product $p, string $id, array $c): bool
             continue;
         }
         if ($mine !== '' && $mine !== $id) {
-            continue; // already in another campaign
+            $owner = mcr_promos()[$mine] ?? null;
+            if ($owner && empty($owner['deleted'])) {
+                continue; // already in another campaign
+            }
+            // Left by a campaign that no longer exists: put its previous price back, then take the product.
+            $prev = (array) $t->get_meta('_mcr_promo_prev');
+            $t->set_sale_price((string) ($prev['sale'] ?? ''));
+            $t->set_date_on_sale_from($prev['from'] ?? null);
+            $t->set_date_on_sale_to($prev['to'] ?? null);
+            $t->delete_meta_data('_mcr_promo');
+            $mine = '';
         }
         if ($mine === '') {
             $t->update_meta_data('_mcr_promo_prev', [
@@ -230,8 +258,14 @@ function mcr_promo_apply_product(WC_Product $p, string $id, array $c): bool
                 'to' => $t->get_date_on_sale_to('edit') ? $t->get_date_on_sale_to('edit')->getTimestamp() : null,
             ]);
         }
+        $sale = ($c['type'] ?? '') === 'fixed'
+            ? (float) ($c['prices'][$p->get_id()] ?? 0)
+            : $reg * (1 - (float) $c['percent'] / 100);
+        if ($sale <= 0 || $sale >= $reg) {
+            continue; // a promo price must be lower than the regular price
+        }
         $t->update_meta_data('_mcr_promo', $id);
-        $t->set_sale_price((string) wc_format_decimal($reg * (1 - (float) $c['percent'] / 100), wc_get_price_decimals()));
+        $t->set_sale_price((string) wc_format_decimal($sale, wc_get_price_decimals()));
         $t->set_date_on_sale_from($from ?: null);
         $t->set_date_on_sale_to($to ?: null);
         $t->save();
@@ -302,7 +336,7 @@ add_action('mcr_promo_batch', function ($id, $job, $chunk) {
         if (!$p) {
             continue;
         }
-        if ($job === 'apply' && $c) {
+        if ($job === 'apply' && $c && empty($c['deleted'])) {
             $n += mcr_promo_apply_product($p, $id, $c) ? 1 : 0;
         } else {
             mcr_promo_restore_product($p, $id);
@@ -350,6 +384,33 @@ function mcr_promo_schedule_switches(array $c): void
     }
 }
 
+/** First problem with the prices of a fixed-price campaign, or ''. $id: the campaign being saved. */
+function mcr_promo_fixed_problem(array $c, string $id = ''): string
+{
+    $all = mcr_promos();
+    foreach ($c['products'] as $pid) {
+        $p = wc_get_product($pid);
+        if (!$p) {
+            continue;
+        }
+        foreach ($p->is_type('variable') ? $p->get_children() : [$pid] as $vid) {
+            $owner = (string) get_post_meta($vid, '_mcr_promo', true);
+            if ($owner !== '' && $owner !== $id && isset($all[$owner]) && empty($all[$owner]['deleted']) && mcr_promo_state($all[$owner]) !== 'ended') {
+                return '« ' . $p->get_name() . ' » fait déjà partie de la promotion « ' . mcr_promo_title($all[$owner], false) . ' ». Retirez-le de cette promotion d’abord.';
+            }
+        }
+        $fx = (float) ($c['prices'][$pid] ?? 0);
+        if ($fx <= 0) {
+            return 'Indiquez le prix promo de « ' . $p->get_name() . ' ».';
+        }
+        $reg = (float) ($p->is_type('variable') ? $p->get_variation_regular_price('max') : $p->get_regular_price('edit'));
+        if ($reg > 0 && $fx >= $reg) {
+            return 'Le prix promo de « ' . $p->get_name() . ' » (' . html_entity_decode(wp_strip_all_tags(wc_price($fx))) . ') doit être plus bas que son prix régulier (' . html_entity_decode(wp_strip_all_tags(wc_price($reg))) . ').';
+        }
+    }
+    return '';
+}
+
 /**
  * Create or update a campaign from raw input (admin form or the store app).
  * Returns the campaign ID, or a WP_Error with a message for the user.
@@ -359,7 +420,7 @@ function mcr_promo_upsert(array $in)
     $all = mcr_promos();
     $id = sanitize_key($in['id'] ?? '') ?: 'p' . strtolower(wp_generate_password(6, false, false));
     $old = $all[$id] ?? null;
-    $type = in_array($in['type'] ?? '', ['percent', 'qty', 'bundle'], true) ? $in['type'] : 'percent';
+    $type = in_array($in['type'] ?? '', ['percent', 'qty', 'bundle', 'fixed'], true) ? $in['type'] : 'percent';
     $date = fn($v) => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $v) ? (string) $v : '';
     $c = [
         'type' => $type,
@@ -379,8 +440,18 @@ function mcr_promo_upsert(array $in)
         'where' => in_array($in['where'] ?? '', ['online', 'store', 'both'], true) ? $in['where'] : ($old ? mcr_promo_where($old) : 'both'),
         'created' => $old['created'] ?? time(),
     ];
-    if ($type === 'bundle') {
+    if ($type === 'bundle' || $type === 'fixed') {
         $c['cats'] = [];
+    }
+    // Fixed promo prices: one per chosen product.
+    $c['prices'] = [];
+    if ($type === 'fixed') {
+        foreach ($c['products'] as $pid) {
+            $v = (float) str_replace([',', ' ', '$'], ['.', '', ''], (string) (((array) ($in['prices'] ?? []))[$pid] ?? ''));
+            if ($v > 0) {
+                $c['prices'][$pid] = round($v, 2);
+            }
+        }
     }
     $error = '';
     if ($c['title_fr'] === '') {
@@ -389,12 +460,14 @@ function mcr_promo_upsert(array $in)
         $error = 'Choisissez au moins une catégorie ou un produit.';
     } elseif ($type === 'bundle' && count($c['products']) < 2) {
         $error = 'Un kit doit contenir au moins deux produits.';
-    } elseif ($type !== 'percent' && $c['price'] <= 0) {
+    } elseif ($type === 'fixed' && ($bad = mcr_promo_fixed_problem($c, $id))) {
+        $error = $bad;
+    } elseif (in_array($type, ['qty', 'bundle'], true) && $c['price'] <= 0) {
         $error = 'Indiquez le prix de l’offre.';
     } elseif ($c['start'] && $c['end'] && $c['end'] < $c['start']) {
         $error = 'La date de fin est avant la date de début.';
     } elseif (mcr_promo_writes_prices($c) && !$c['end']) {
-        $error = 'Une promotion en % doit avoir une date de fin (les prix reviennent seuls à la fin).';
+        $error = 'Une promotion en ligne doit avoir une date de fin (les prix reviennent seuls à la fin).';
     }
     if ($error) {
         return new WP_Error('mcr_promo', $error, ['status' => 400, 'id' => $id, 'c' => $c, 'old' => (bool) $old]);
@@ -707,7 +780,7 @@ function mcr_promo_event_items(array $event, int $part = -1): array
         $all = mcr_promos();
         foreach ($event['ids'] as $i => $cid) {
             $c = $all[$cid] ?? null;
-            if (!$c || ($c['type'] ?? '') !== 'percent') {
+            if (!$c || !in_array($c['type'] ?? '', ['percent', 'fixed'], true)) {
                 continue;
             }
             foreach (mcr_promo_target_ids($c) as $pid) {
@@ -723,7 +796,11 @@ function mcr_promo_event_items(array $event, int $part = -1): array
                     continue;
                 }
                 $seen[$pid] = true;
-                $items[] = ['id' => $pid, 'price' => mcr_promo_percent_price($p, $c), 'regular' => $reg, 'pct' => (int) $c['percent'], 'part' => $i, 'stock' => $p->is_in_stock()];
+                $price = mcr_promo_percent_price($p, $c);
+                if ($price <= 0) {
+                    continue;
+                }
+                $items[] = ['id' => $pid, 'price' => $price, 'regular' => $reg, 'pct' => mcr_promo_product_pct($p, $c), 'part' => $i, 'stock' => $p->is_in_stock()];
             }
         }
         usort($items, fn($a, $b) => ($b['stock'] <=> $a['stock']) ?: (($b['regular'] - $b['price']) <=> ($a['regular'] - $a['price'])));
