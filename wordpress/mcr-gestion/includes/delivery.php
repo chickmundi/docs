@@ -543,3 +543,61 @@ add_filter('woocommerce_local_pickup_methods', function ($methods) {
     $methods[] = 'mcr_pickup';
     return $methods;
 });
+
+// ---------------------------------------------------------------- How to pay, for delivery or for pickup
+
+/** "entre 16 h et 18 h" / "between 4:00 pm and 6:00 pm", from MCR Gestion > Paramètres > Livraison. */
+function mcr_delivery_hours_text(?bool $en = null): string
+{
+    $en = $en ?? mcr_is_en();
+    $d = mcr_setting('delivery');
+    $hh = function ($t) use ($en) {
+        [$h, $m] = array_map('intval', explode(':', (string) $t . ':0'));
+        return $en ? date('g:i a', mktime($h, $m)) : ($h . ' h' . ($m ? ' ' . str_pad((string) $m, 2, '0', STR_PAD_LEFT) : ''));
+    };
+    return ($en ? 'between ' : 'entre ') . $hh($d['start'] ?? '16:00') . ($en ? ' and ' : ' et ') . $hh($d['end'] ?? '18:00');
+}
+
+/** Payment message for a "pay on delivery or at pickup" order, matching the customer's choice. */
+function mcr_cod_message(WC_Order $o, ?bool $en = null): string
+{
+    $en = $en ?? mcr_is_en();
+    $mode = function_exists('mcr_order_fulfilment') ? mcr_order_fulfilment($o) : '';
+    if ($mode === 'pickup') {
+        $slot = function_exists('mcr_order_slot_text') ? mcr_order_slot_text($o, $en) : '';
+        return $en
+            ? 'Pay in store when you collect your order, by debit, credit card or cash.' . ($slot ? ' Pickup: ' . $slot . ', 65 Notre-Dame Street East.' : ' 65 Notre-Dame Street East.')
+            : 'Payez en magasin lorsque vous venez récupérer votre commande, par carte de débit, crédit ou comptant.' . ($slot ? ' Retrait : ' . $slot . ', 65 rue Notre-Dame Est.' : ' 65 rue Notre-Dame Est.');
+    }
+    if ($mode === 'delivery') {
+        return $en
+            ? 'Pay the driver when your order is delivered, by debit, credit card or cash. We deliver ' . mcr_delivery_hours_text(true) . '.'
+            : 'Payez au livreur à la réception de votre commande, par carte de débit, crédit ou comptant. Nous livrons ' . mcr_delivery_hours_text(false) . '.';
+    }
+    return $en ? 'Pay when you receive your order, by debit, credit card or cash.' : 'Payez à la réception de votre commande, par carte de débit, crédit ou comptant.';
+}
+
+// Replace WooCommerce's fixed "pay on delivery" text on the thank-you page and in the emails.
+add_action('init', function () {
+    if (!function_exists('WC') || !WC()->payment_gateways()) {
+        return;
+    }
+    $gw = WC()->payment_gateways()->payment_gateways()['cod'] ?? null;
+    if ($gw) {
+        remove_action('woocommerce_thankyou_cod', [$gw, 'thankyou_page']);
+        remove_action('woocommerce_email_before_order_table', [$gw, 'email_instructions'], 10);
+    }
+}, 20);
+add_action('woocommerce_thankyou_cod', function ($order_id) {
+    $o = wc_get_order($order_id);
+    if ($o) {
+        echo '<p class="mcr-pay-note">' . esc_html(mcr_cod_message($o)) . '</p>';
+    }
+});
+add_action('woocommerce_email_before_order_table', function ($o, $sent_to_admin, $plain = false) {
+    if (!$o instanceof WC_Order || $sent_to_admin || $o->get_payment_method() !== 'cod' || !$o->has_status(['on-hold', 'processing', 'mcr-preparing', 'mcr-ready', 'mcr-out'])) {
+        return;
+    }
+    $msg = mcr_cod_message($o, $o->get_meta('wpml_language') === 'en' || $o->get_meta('_mcr_lang') === 'en');
+    echo $plain ? $msg . PHP_EOL : wp_kses_post(wpautop(wptexturize($msg))); // phpcs:ignore
+}, 10, 3);
