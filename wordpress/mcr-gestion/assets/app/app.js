@@ -348,15 +348,19 @@
         (d.today.total != null ? '<div class="stat"><small>Ventes du jour</small><strong>' + esc(d.today.total || '–') + '</strong></div>' : '') + '</div>';
     }
     body += '<div class="pad">' + seg('otab', v.tab, [['open', 'À traiter'], ['done', 'Terminées'], ['all', 'Toutes']]) + '</div>';
+    v.mode = v.mode || 'all';
+    var nDel = d ? d.orders.filter(function (o) { return o.mode === 'delivery'; }).length : 0, nPick = d ? d.orders.filter(function (o) { return o.mode === 'pickup'; }).length : 0;
+    body += '<div class="chips chips--mode">' + [['all', 'Toutes'], ['delivery', ic('truck', 14) + ' Livraisons' + (d ? ' · ' + nDel : '')], ['pickup', ic('store', 14) + ' Retraits' + (d ? ' · ' + nPick : '')]].map(function (m) { return '<button data-seg="omode" data-val="' + m[0] + '" class="mchip mchip--' + m[0] + '"' + (v.mode === m[0] ? ' aria-selected="true"' : '') + '>' + m[1] + '</button>'; }).join('') + '</div>';
+    if (d && v.mode !== 'all') d = Object.assign({}, d, { orders: d.orders.filter(function (o) { return o.mode === v.mode; }) });
     if (!d) body += v.err ? errBox(v) : skel(4);
     else if (!d.orders.length) body += '<div class="empty empty--big">' + ic('check', 44, 1.6) + '<strong>' + (v.tab === 'open' ? 'Tout est traité' : 'Aucune commande') + '</strong><p>' + (v.tab === 'open' ? 'Les nouvelles commandes apparaîtront ici.' : '') + '</p></div>';
     else body += '<div class="cards">' + d.orders.map(function (o) {
       var fresh = /^(processing|on-hold|mcr-whatsapp)$/.test(o.status) && !S.seen[o.id];
-      return '<button class="ocard' + (fresh ? ' is-new' : '') + '" data-act="order" data-id="' + o.id + '">' +
+      return '<button class="ocard ocard--' + (o.mode || 'none') + (fresh ? ' is-new' : '') + '" data-act="order" data-id="' + o.id + '">' +
+        (o.mode ? '<span class="omode omode--' + o.mode + '">' + ic(o.mode === 'pickup' ? 'store' : 'truck', 16) + '<b>' + (o.mode === 'pickup' ? 'RETRAIT' : 'LIVRAISON') + '</b>' + (o.mode === 'pickup' && o.slot ? '<span>' + esc(o.slot) + '</span>' : '') + '</span>' : '') +
         '<span class="ocard__top"><strong>N° ' + esc(o.number) + '</strong>' + pill(esc(o.status_label), STATUS_TONE[o.status]) + '<span class="ocard__ago">' + ago(o.date) + '</span></span>' +
         '<span class="ocard__mid"><span>' + esc(o.name || 'Client') + '</span><strong>' + esc(o.total_label) + '</strong></span>' +
-        '<span class="ocard__bot">' + (o.mode === 'pickup' ? '<span>' + ic('store', 14) + ' Retrait</span>' : o.mode === 'delivery' ? '<span>' + ic('truck', 14) + ' Livraison</span>' : '') +
-        (o.slot ? '<span>' + ic('clock', 14) + ' ' + esc(o.slot) + '</span>' : '') + '<span>' + o.items_count + ' article' + (o.items_count > 1 ? 's' : '') + '</span>' +
+        '<span class="ocard__bot"><span>' + o.items_count + ' article' + (o.items_count > 1 ? 's' : '') + '</span>' +
         (o.paid ? '<span class="ok">Payée</span>' : '<span class="due">À encaisser</span>') + '</span>' + (fresh ? '<i class="dot"></i>' : '') + '</button>';
     }).join('') + '</div>';
     return { title: 'Commandes', body: body };
@@ -386,6 +390,7 @@
     var wa = digits ? 'https://wa.me/' + (digits.length === 10 ? '1' + digits : digits) + '?text=' + encodeURIComponent('Bonjour ' + (o.name || '') + ', ici le Marché Chemin-du-Roy au sujet de votre commande n° ' + o.number + '.') : '';
     var maps = o.address ? 'https://maps.apple.com/?q=' + encodeURIComponent(o.address) : '';
     var body = '<div class="ohead"><div><h1 class="large large--inline">N° ' + esc(o.number) + '</h1><p>' + ago(o.date) + (o.payment ? ' · ' + esc(o.payment) : '') + '</p></div>' + pill(esc(o.status_label), STATUS_TONE[o.status]) + '</div>';
+    if (o.mode) body += '<div class="obanner obanner--' + o.mode + '">' + ic(o.mode === 'pickup' ? 'store' : 'truck', 30) + '<span><b>' + (o.mode === 'pickup' ? 'RETRAIT EN MAGASIN' : 'LIVRAISON') + '</b><small>' + esc(o.mode === 'pickup' ? (o.slot || 'Heure non choisie') : (o.address || 'Adresse non indiquée')) + '</small></span></div>';
     if (o.next.length) body += '<div class="pad stack">' + o.next.map(function (n, i) { return '<button class="btn ' + (n.status === 'cancelled' ? 'btn--gray btn--danger' : i === 0 ? 'btn--tint' : 'btn--gray') + '" data-act="ostatus" data-id="' + n.status + '">' + esc(n.label) + '</button>'; }).join('') + '</div>';
     body += group('Client', [row({ icon: 'bag', title: esc(o.name || '—'), sub: esc(o.phone || '') })]) +
       (digits ? '<div class="pad duo"><a class="btn btn--gray" href="tel:' + esc(digits) + '">' + ic('phone', 18) + ' Appeler</a><a class="btn btn--wa" href="' + esc(wa) + '" target="_blank" rel="noopener">' + ic('chat', 18) + ' WhatsApp</a></div>' : '');
@@ -825,6 +830,7 @@
   function onSeg(v, name, val) {
     tap();
     if (name === 'otab') { v.tab = val; v.data = null; refreshView(); return; }
+    if (name === 'omode') { v.mode = val; refreshView(); return; }
     if (name === 'pfilter') { v.filter = val; v.data = null; v.scroll = 0; v.loading = false; refreshView(); return; }
     if (name === 'pseg') { v.seg = val; refreshView(); return; }
     if (name === 'fmode') { v.f.mode = val; v.f.value = val === 'percent' ? 20 : (v.f.product && num(v.f.product.regular) ? Math.floor(num(v.f.product.regular) * 0.7 * 100) / 100 : ''); markDirty(v); refreshView(); return; }
