@@ -102,6 +102,36 @@ do_action('woocommerce_before_cart');
     </div>
     <?php do_action('woocommerce_after_cart_contents'); ?>
     <?php do_action('woocommerce_after_cart_table'); ?>
+
+    <?php
+    // How the order reaches the client: fills the space under the items on wide screens.
+    $hours = function_exists('mcr_delivery_hours_text') ? mcr_delivery_hours_text($en) : '';
+    $free_min = function_exists('mcr_setting') ? (float) mcr_setting('delivery', 'free_min_subtotal') : 0;
+    ?>
+    <div class="cartx__ways">
+      <div class="cartx__way cartx__way--delivery">
+        <span class="cartx__way-ic"><?php echo mcr_icon('truck', 22); ?></span>
+        <div>
+          <h3><?php echo esc_html($en ? 'Home delivery' : 'Livraison à domicile'); ?></h3>
+          <p><?php
+          echo esc_html($hours ? ($en ? 'Every day ' . $hours . '.' : 'Tous les jours ' . $hours . '.') : '');
+          if ($free_min > 0) {
+              echo ' ' . wp_kses_post($en ? sprintf('Free from %s.', wc_price($free_min, ['decimals' => 0])) : sprintf('Gratuite dès %s.', wc_price($free_min, ['decimals' => 0])));
+          }
+          ?></p>
+          <p class="cartx__way-pay"><?php echo esc_html($en ? 'Pay the driver: debit, credit or cash.' : 'Payez au livreur : débit, crédit ou comptant.'); ?></p>
+        </div>
+      </div>
+      <div class="cartx__way cartx__way--pickup">
+        <span class="cartx__way-ic"><?php echo mcr_icon('store', 22); ?></span>
+        <div>
+          <h3><?php echo esc_html($en ? 'Free in-store pickup' : 'Retrait gratuit en magasin'); ?></h3>
+          <p><?php echo esc_html($en ? 'Choose your time at checkout. 65 rue Notre-Dame Est, Trois-Rivières.' : 'Choisissez votre heure à la caisse. 65 rue Notre-Dame Est, Trois-Rivières.'); ?></p>
+          <p class="cartx__way-pay"><?php echo esc_html($en ? 'Pay in store when you collect your order.' : 'Payez en magasin lorsque vous récupérez votre commande.'); ?></p>
+        </div>
+      </div>
+    </div>
+
   </form>
 
   <?php do_action('woocommerce_before_cart_collaterals'); ?>
