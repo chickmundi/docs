@@ -1,0 +1,8 @@
+/* Block editor styles — mirrors the front-end typography of MPEJ Flamme. */
+@import url("https://fonts.bunny.net/css?family=bricolage-grotesque:600,700,800|figtree:400,500,600,700|instrument-serif:400i&display=swap");
+:root { --ink: #1d1315; --ink-2: #4a3a3c; --ember: #a3171c; --flame: #e2492f; --amber: #f2a13b; --sand: #f7ebdd; --wine: #2b0d10; }
+body { font-family: "Figtree", system-ui, sans-serif; font-size: 18px; line-height: 1.65; color: var(--ink-2); background: #fff9f2; }
+h1, h2, h3, h4, h5, h6, .editor-post-title__input { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: var(--ink); }
+a { color: var(--ember); }
+blockquote, .wp-block-quote { padding: 24px 28px; border-left: 4px solid var(--flame); background: var(--sand); font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 1.3em; color: var(--wine); }
+.wp-block-button__link { border-radius: 999px; background: linear-gradient(120deg, #a3171c, #e2492f 55%, #f2a13b); color: #fff; font-weight: 700; }
