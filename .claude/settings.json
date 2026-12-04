@@ -9,5 +9,10 @@
   },
   "enabledPlugins": {
     "oh-my-claudecode@omc": true
+  },
+  "permissions": {
+    "allow": [
+      "mcp__WPVibe_for_WordPress"
+    ]
   }
 }

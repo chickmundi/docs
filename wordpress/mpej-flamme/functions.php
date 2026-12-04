@@ -74,8 +74,12 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		wp_enqueue_style( 'mpej-fonts', 'https://fonts.bunny.net/css?family=bricolage-grotesque:500,600,700,800|figtree:400,500,600,700|instrument-serif:400,400i&display=swap', array(), null );
-		wp_enqueue_style( 'mpej-theme', get_stylesheet_uri(), array( 'mpej-fonts' ), MPEJ_THEME_VERSION . '.' . filemtime( get_stylesheet_directory() . '/style.css' ) );
-		wp_enqueue_script( 'mpej-site', get_stylesheet_directory_uri() . '/assets/js/site.js', array(), MPEJ_THEME_VERSION . '.' . filemtime( get_stylesheet_directory() . '/assets/js/site.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+		$ver = function ( $rel ) {
+			$file = get_stylesheet_directory() . $rel;
+			return MPEJ_THEME_VERSION . ( file_exists( $file ) ? '.' . filemtime( $file ) : '' );
+		};
+		wp_enqueue_style( 'mpej-theme', get_stylesheet_uri(), array( 'mpej-fonts' ), $ver( '/style.css' ) );
+		wp_enqueue_script( 'mpej-site', get_stylesheet_directory_uri() . '/assets/js/site.js', array(), $ver( '/assets/js/site.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 	}
 );
 
