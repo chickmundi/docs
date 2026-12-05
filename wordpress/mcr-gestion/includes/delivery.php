@@ -4,8 +4,8 @@
  * WooCommerce shipping methods. Prices, limits and the free-delivery rule
  * come from MCR Gestion > Paramètres > Livraison.
  *
- * Distance: the customer's address is located (OpenStreetMap Nominatim, then
- * Photon), then the driving distance is asked from OSRM. If the road service
+ * Distance: the customer's address is located (Photon, like the checkout
+ * suggestions, then OpenStreetMap Nominatim), then the driving distance is asked from OSRM. If the road service
  * does not answer, the straight-line distance × the factor in the settings is
  * used. Results are cached, so each address is looked up once.
  */
@@ -90,7 +90,9 @@ function mcr_geocode(string $address): ?array
     if ($address === '') {
         return null;
     }
-    $key = 'mcr_geo_' . md5(strtolower($address));
+    // v2: Photon first, the same service and settings as the address suggestions at checkout,
+    // so the delivery page and checkout land on the same point and quote the same price.
+    $key = 'mcr_geo2_' . md5(strtolower($address));
     $cached = get_transient($key);
     if (is_array($cached)) {
         return $cached['lat'] === null ? null : $cached;
@@ -100,27 +102,29 @@ function mcr_geocode(string $address): ?array
     $found = null;
     $answered = false;
 
-    $d = mcr_http_json('https://nominatim.openstreetmap.org/search?' . http_build_query([
-        'format' => 'jsonv2',
-        'limit' => 1,
-        'countrycodes' => 'ca',
-        'accept-language' => 'fr',
-        'viewbox' => ($lon0 - 1.2) . ',' . ($lat0 + 0.8) . ',' . ($lon0 + 1.2) . ',' . ($lat0 - 0.8),
-        'q' => $address,
-    ]));
+    $d = mcr_http_json('https://photon.komoot.io/api/?' . http_build_query(['q' => $address, 'limit' => 10, 'lang' => 'fr', 'lat' => $lat0, 'lon' => $lon0]) . '&layer=house&layer=street');
     if (is_array($d)) {
         $answered = true;
-        if (!empty($d[0]['lat'])) {
-            $found = ['lat' => (float) $d[0]['lat'], 'lon' => (float) $d[0]['lon']];
+        foreach ($d['features'] ?? [] as $f) {
+            if (($f['properties']['countrycode'] ?? 'CA') === 'CA' && isset($f['geometry']['coordinates'][1])) {
+                $found = ['lat' => (float) $f['geometry']['coordinates'][1], 'lon' => (float) $f['geometry']['coordinates'][0]];
+                break;
+            }
         }
     }
     if (!$found) {
-        $d = mcr_http_json('https://photon.komoot.io/api/?' . http_build_query(['q' => $address, 'limit' => 1, 'lat' => $lat0, 'lon' => $lon0]));
+        $d = mcr_http_json('https://nominatim.openstreetmap.org/search?' . http_build_query([
+            'format' => 'jsonv2',
+            'limit' => 1,
+            'countrycodes' => 'ca',
+            'accept-language' => 'fr',
+            'viewbox' => ($lon0 - 1.2) . ',' . ($lat0 + 0.8) . ',' . ($lon0 + 1.2) . ',' . ($lat0 - 0.8),
+            'q' => $address,
+        ]));
         if (is_array($d)) {
             $answered = true;
-            $f = $d['features'][0] ?? null;
-            if ($f && ($f['properties']['countrycode'] ?? 'CA') === 'CA') {
-                $found = ['lat' => (float) $f['geometry']['coordinates'][1], 'lon' => (float) $f['geometry']['coordinates'][0]];
+            if (!empty($d[0]['lat'])) {
+                $found = ['lat' => (float) $d[0]['lat'], 'lon' => (float) $d[0]['lon']];
             }
         }
     }

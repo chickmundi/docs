@@ -205,8 +205,15 @@ $ajax = admin_url('admin-ajax.php');
     out.className = 'dl-check__out is-loading';
     out.textContent = en ? 'Calculating…' : 'Calcul en cours…';
     document.querySelectorAll('[data-tier]').forEach(function (el) { el.classList.remove('is-hit'); });
-    var body = new URLSearchParams({ action: 'mcr_delivery_quote', address: addr });
-    fetch(form.action, { method: 'POST', body: body, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
+    // Locate the address like the checkout suggestions do (Photon, same settings), so both quote the same price.
+    var pq = new URLSearchParams({ q: addr, limit: '10', lang: en ? 'en' : 'fr', lat: '<?php echo esc_js((string) $lat0); ?>', lon: '<?php echo esc_js((string) $lon0); ?>' });
+    pq.append('layer', 'house'); pq.append('layer', 'street');
+    fetch('https://photon.komoot.io/api/?' + pq, { headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (g) {
+      var hit = (g.features || []).filter(function (f) { var c = (f.properties || {}).countrycode; return !c || c === 'CA'; })[0];
+      var body = new URLSearchParams({ action: 'mcr_delivery_quote', address: addr });
+      if (hit) { body.set('lat', hit.geometry.coordinates[1]); body.set('lon', hit.geometry.coordinates[0]); }
+      return fetch(form.action, { method: 'POST', body: body, credentials: 'same-origin' });
+    }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j || !j.success) {
         var m = j && j.data && j.data.message;
         out.className = 'dl-check__out is-warn';
