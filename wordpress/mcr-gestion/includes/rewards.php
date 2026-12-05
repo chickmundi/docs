@@ -625,7 +625,7 @@ function mcr_rw_share_block(string $code, bool $en): string
     return '<section class="rwref"><div class="rwref__art" aria-hidden="true"><span class="rwref__coin rwref__coin--a">$</span><span class="rwref__coin rwref__coin--b">$</span><span class="rwref__gift"></span></div>'
         . '<div class="rwref__body"><p class="rwref__k">' . esc_html($en ? 'Referral' : 'Parrainage') . '</p><h2>' . esc_html($t) . '</h2><p>' . esc_html($p) . '</p>'
         . '<div class="rwref__link"><input type="text" readonly value="' . esc_attr($link) . '" aria-label="' . esc_attr($en ? 'Your link' : 'Votre lien') . '"><button type="button" class="btn btn--ghost" data-rw-copy="' . esc_attr($link) . '">' . esc_html($en ? 'Copy' : 'Copier') . '</button></div>'
-        . '<a class="btn btn--wa btn--block rw-shine" href="' . esc_url($wa) . '" target="_blank" rel="noopener">' . (function_exists('mcr_icon') ? mcr_icon('whatsapp', 18) : '') . ' ' . esc_html($en ? 'Share on WhatsApp' : 'Partager sur WhatsApp') . '</a></div></section>';
+        . '<a class="btn btn--wa btn--block rw-go" href="' . esc_url($wa) . '" target="_blank" rel="noopener"><span class="rw-shine" aria-hidden="true"></span>' . (function_exists('mcr_icon') ? mcr_icon('whatsapp', 18) : '') . ' ' . esc_html($en ? 'Share on WhatsApp' : 'Partager sur WhatsApp') . '</a></div></section>';
 }
 
 // ---------------------------------------------------------------- Front end: wheel, gift button, friend welcome
