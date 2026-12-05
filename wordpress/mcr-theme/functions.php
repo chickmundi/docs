@@ -4,7 +4,7 @@
  */
 defined('ABSPATH') || exit;
 
-define('MCRT_VERSION', '1.7.0');
+define('MCRT_VERSION', '1.7.1');
 define('MCRT_DIR', get_template_directory());
 define('MCRT_URL', get_template_directory_uri());
 
@@ -450,6 +450,8 @@ add_filter('wc_product_sku_enabled', function ($on) {
 add_filter('woocommerce_product_related_products_heading', fn() => mcr_is_en() ? 'You may also like' : 'Vous aimerez aussi');
 
 // ---------- Cart and checkout ----------
+// The pickup method's stored title is in English on some orders: show it in French on French pages.
+add_filter('woocommerce_order_shipping_to_display', fn($s) => mcr_is_en() ? $s : str_replace('In-store pickup', 'Retrait en magasin', (string) $s));
 // Checkout: the payment step sits in the left column, under the client's details; the summary stays on the right.
 remove_action('woocommerce_checkout_order_review', 'woocommerce_checkout_payment', 20);
 add_action('woocommerce_checkout_after_customer_details', 'woocommerce_checkout_payment', 20);

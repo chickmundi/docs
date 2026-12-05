@@ -7,7 +7,7 @@ while (have_posts()) : the_post();
     if ($wc) : ?>
       <div class="container wc-page">
         <?php echo $crumbs; // phpcs:ignore ?>
-        <?php if (!(is_cart() && WC()->cart && !WC()->cart->is_empty())) : ?><h1 class="wc-page__title"><?php the_title(); ?></h1><?php endif; ?>
+        <?php if (!(is_cart() && WC()->cart && !WC()->cart->is_empty()) && !(function_exists('is_order_received_page') && is_order_received_page())) : ?><h1 class="wc-page__title"><?php the_title(); ?></h1><?php endif; ?>
         <?php the_content(); ?>
       </div>
     <?php else : ?>
