@@ -41,6 +41,7 @@ $shop_cats = array_slice(array_values(array_filter(mcr_top_categories(), fn($c) 
           <li><a href="<?php echo esc_url(home_url("/{$slug}/")); ?>"><?php mcr_e($label); ?></a></li>
         <?php endforeach; ?>
         <li><a href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>"><?php mcr_e('Mon compte'); ?></a></li>
+        <li><a href="#temoins" data-mcr-consent-open><?php echo esc_html(function_exists('mcr_is_en') && mcr_is_en() ? 'Cookie settings' : 'Gérer les témoins'); ?></a></li>
       </ul>
     </div>
     <div>
