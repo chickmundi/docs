@@ -4,7 +4,7 @@
  */
 defined('ABSPATH') || exit;
 
-define('MCRT_VERSION', '1.6.9');
+define('MCRT_VERSION', '1.7.0');
 define('MCRT_DIR', get_template_directory());
 define('MCRT_URL', get_template_directory_uri());
 
@@ -450,6 +450,15 @@ add_filter('wc_product_sku_enabled', function ($on) {
 add_filter('woocommerce_product_related_products_heading', fn() => mcr_is_en() ? 'You may also like' : 'Vous aimerez aussi');
 
 // ---------- Cart and checkout ----------
+// Checkout: the payment step sits in the left column, under the client's details; the summary stays on the right.
+remove_action('woocommerce_checkout_order_review', 'woocommerce_checkout_payment', 20);
+add_action('woocommerce_checkout_after_customer_details', 'woocommerce_checkout_payment', 20);
+add_action('woocommerce_checkout_before_customer_details', function () {
+    echo '<div class="mcr-co-main">';
+}, 1);
+add_action('woocommerce_checkout_after_customer_details', function () {
+    echo '</div>';
+}, 30);
 remove_action('woocommerce_cart_is_empty', 'wc_empty_cart_message', 10);
 remove_action('woocommerce_cart_collaterals', 'woocommerce_cross_sell_display');
 

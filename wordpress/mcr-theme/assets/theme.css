@@ -1010,11 +1010,18 @@ fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding:
 .woocommerce-form-login-toggle .woocommerce-info { font-size: .9rem; padding: 10px 14px; }
 form.woocommerce-checkout { display: grid; gap: 20px; align-items: start; margin-bottom: 40px; }
 @media (min-width: 960px) {
-  form.woocommerce-checkout { grid-template-columns: minmax(0, 1fr) 400px; gap: 28px; }
-  form.woocommerce-checkout #customer_details { grid-column: 1; grid-row: 1 / span 2; }
+  form.woocommerce-checkout { grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: auto auto 1fr; gap: 16px 28px; }
+  form.woocommerce-checkout .mcr-co-main { display: grid; gap: 20px; align-content: start; grid-column: 1; grid-row: 1 / span 3; }
   form.woocommerce-checkout #order_review_heading { grid-column: 2; grid-row: 1; margin: 0; }
   form.woocommerce-checkout #order_review { grid-column: 2; grid-row: 2; position: sticky; top: 16px; }
+  form.woocommerce-checkout > .mcr-freebar { grid-column: 2; grid-row: 3; }
 }
+/* Left column: details, then payment. On phones its parts join the page flow and payment comes last, after the summary. */
+.mcr-co-main { display: contents; }
+.mcr-co-main > .mcr-step--pay, .mcr-co-main > #payment { order: 9; }
+.mcr-co-main > .mcr-step--pay { margin: 0; padding: 18px 18px 0; border: 1px solid var(--line); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; background: var(--surface); }
+.mcr-co-main > #payment { margin-top: -20px; padding: 14px 18px 18px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); background: var(--surface); }
+.mcr-co-main .wcpay-express-checkout-wrapper { margin: 0 !important; }
 #customer_details { display: grid; gap: 16px; }
 #customer_details .col-1,
 #customer_details .col-2 { width: auto; float: none; }
