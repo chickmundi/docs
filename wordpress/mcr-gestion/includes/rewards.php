@@ -706,7 +706,7 @@ add_action('wp_footer', function () {
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="wag__hp" aria-hidden="true">
         <p class="rw-err" role="alert" hidden></p>
         <button type="submit" class="btn btn--gold btn--block rw-go"><span class="rw-shine" aria-hidden="true"></span><?php echo esc_html($en ? 'Spin the wheel' : 'Tourner la roue'); ?></button>
-        <p class="rw-fine"><?php echo esc_html(sprintf($en ? 'One spin per number. Gift valid %d h, on a first order, for the number used.' : 'Un essai par numéro. Cadeau valable %d h, sur une première commande, pour le numéro utilisé.', $hours)); ?></p>
+        <p class="rw-fine"><?php echo esc_html(sprintf($en ? 'One spin per person. Gift valid %d h, on a first order, for the number used. We call to confirm before preparing the order.' : 'Un essai par personne. Cadeau valable %d h, sur une première commande, pour le numéro utilisé. Nous appelons pour confirmer avant de préparer la commande.', $hours)); ?></p>
         <button type="button" class="wag__later" data-rw-later><?php echo esc_html($en ? 'Maybe later' : 'Plus tard'); ?></button>
       </form>
     </div>
@@ -749,3 +749,5 @@ add_action('wp_footer', function () {
 </div>
     <?php
 }, 0);
+
+require_once __DIR__ . '/rewards-check.php';
