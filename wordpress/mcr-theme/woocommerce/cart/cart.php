@@ -119,7 +119,7 @@ do_action('woocommerce_before_cart');
               echo ' ' . wp_kses_post($en ? sprintf('Free from %s.', wc_price($free_min, ['decimals' => 0])) : sprintf('Gratuite dès %s.', wc_price($free_min, ['decimals' => 0])));
           }
           ?></p>
-          <p class="cartx__way-pay"><?php echo esc_html($en ? 'Pay the driver: debit, credit or cash.' : 'Payez au livreur : débit, crédit ou comptant.'); ?></p>
+          <p class="cartx__way-pay"><?php echo esc_html($en ? 'Secure online payment: card, Apple Pay or Google Pay.' : 'Paiement en ligne sécurisé : carte, Apple Pay ou Google Pay.'); ?></p>
         </div>
       </div>
       <div class="cartx__way cartx__way--pickup">
@@ -127,7 +127,7 @@ do_action('woocommerce_before_cart');
         <div>
           <h3><?php echo esc_html($en ? 'Free in-store pickup' : 'Retrait gratuit en magasin'); ?></h3>
           <p><?php echo esc_html($en ? 'Choose your time at checkout. 65 rue Notre-Dame Est, Trois-Rivières.' : 'Choisissez votre heure à la caisse. 65 rue Notre-Dame Est, Trois-Rivières.'); ?></p>
-          <p class="cartx__way-pay"><?php echo esc_html($en ? 'Pay in store when you collect your order.' : 'Payez en magasin lorsque vous récupérez votre commande.'); ?></p>
+          <p class="cartx__way-pay"><?php echo esc_html($en ? 'Secure online payment: card, Apple Pay or Google Pay.' : 'Paiement en ligne sécurisé : carte, Apple Pay ou Google Pay.'); ?></p>
         </div>
       </div>
     </div>
