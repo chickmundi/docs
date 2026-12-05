@@ -136,6 +136,27 @@
     var l = input.id ? document.querySelector('label[for="' + input.id + '"]') : null;
     return (l || input.parentNode).textContent.replace(/\s+/g, ' ').trim();
   }
+  // Card payments (WooPayments) read "required" from the country settings when the order
+  // button is pressed: if a required address field is empty it skips the card step and the
+  // order fails with "Invalid or missing payment details". For pickup the address is not needed.
+  var localeOrig = null;
+  function addressRequired(on) {
+    var p = window.wc_address_i18n_params;
+    if (!p || typeof p.locale !== 'string') return;
+    if (localeOrig === null) localeOrig = p.locale;
+    if (on) { p.locale = localeOrig; return; }
+    try {
+      var loc = JSON.parse(localeOrig.replace(/&quot;/g, '"'));
+      Object.keys(loc).forEach(function (c) {
+        if (!loc[c] || Array.isArray(loc[c])) loc[c] = {};
+        ['address_1', 'city', 'postcode', 'state'].forEach(function (f) {
+          loc[c][f] = Object.assign({}, loc[c][f] || {}, { required: false });
+        });
+      });
+      p.locale = JSON.stringify(loc);
+    } catch (e) {}
+  }
+
   function setMode(mode, fromUser) {
     var box = document.querySelector('[data-mcr-mode]');
     if (!box || !mode) return;
@@ -145,6 +166,7 @@
     var hidden = box.querySelector('[data-mode-input]');
     if (hidden) hidden.value = mode;
     document.querySelectorAll('.mcr-addr').forEach(function (row) { row.classList.toggle('is-off', mode === 'pickup'); });
+    addressRequired(mode !== 'pickup');
     var slots = document.querySelector('[data-mcr-slots]');
     if (slots) slots.hidden = mode !== 'pickup';
     var hours = box.querySelector('[data-mode-hours]');
