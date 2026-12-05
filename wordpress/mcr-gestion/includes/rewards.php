@@ -723,6 +723,7 @@ add_action('wp_footer', function () {
       <p class="rw-used" data-rw="used" hidden><?php echo $ic('circle-check', 16); // phpcs:ignore ?> <?php echo esc_html($en ? 'Already used. Thank you!' : 'Déjà utilisé. Merci !'); ?></p>
       <a class="btn btn--gold btn--block rw-go" data-rw="use" href="#"><span class="rw-shine" aria-hidden="true"></span><?php echo esc_html($en ? 'Shop now with my gift' : 'Utiliser mon cadeau maintenant'); ?> <?php echo $ic('arrow-right', 18); // phpcs:ignore ?></a>
       <p class="rw-fine"><?php echo esc_html($en ? 'Your gift is added to your cart automatically.' : 'Votre cadeau s’ajoute automatiquement à votre panier.'); ?></p>
+      <?php if (function_exists('mcr_wag_is_list') && mcr_wag_is_list()) { echo mcr_wag_steps_html($en); } // phpcs:ignore ?>
       <?php if (!empty($s['ref'])) : ?>
       <div class="rw-invite">
         <p class="rw-invite__t"><?php echo $ic('users', 18); // phpcs:ignore ?> <b data-rw="refTitle"></b></p>
