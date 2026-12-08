@@ -1,3 +1,4 @@
+import { queueEmail } from "./mailer.ts";
 import { z } from "zod";
 import { all, get, insert, run, uid, nowIso } from "../db.ts";
 import { type Actor, assertCan } from "../rbac.ts";
@@ -47,7 +48,16 @@ export function subscribe(input: unknown): { token: string; already: boolean } {
     unsubscribe_token: token,
     created_at: nowIso(),
   });
+  welcomeEmail(d.email, d.locale, token);
   return { token, already: false };
+}
+
+function welcomeEmail(email: string, locale: "fr" | "en", token: string) {
+  const base = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  const link = `${base}/${locale}/newsletter/desabonnement?token=${token}`;
+  if (locale === "en")
+    queueEmail(email, "Welcome to the STAR MALL newsletter", `Thank you for subscribing to STAR MALL news.\n\nTo unsubscribe at any time: ${link}`);
+  else queueEmail(email, "Bienvenue dans la newsletter STAR MALL", `Merci pour votre inscription aux actualités de STAR MALL.\n\nPour vous désabonner à tout moment : ${link}`);
 }
 
 export function unsubscribe(token: string): boolean {

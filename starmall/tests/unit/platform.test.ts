@@ -13,7 +13,7 @@ import { execFileSync } from "node:child_process";
 const dir = mkdtempSync(path.join(tmpdir(), "starmall-test-"));
 process.env.DATABASE_PATH = path.join(dir, "test.db");
 process.env.UPLOAD_DIR = path.join(dir, "uploads");
-process.env.NODE_ENV = "test";
+(process.env as Record<string, string>).NODE_ENV = "test";
 
 const { get } = await import("../../src/lib/db.ts");
 type Actor = import("../../src/lib/rbac.ts").Actor;
