@@ -2,11 +2,13 @@
 
 ## Status
 
-**Nothing has been deployed.** The requested preview at
-`starmall.chickservice.com` was not created: from the build environment the
-hosting control panel API could not be reached, so no subdomain, DNS record,
-database or WordPress install exists for it. The steps below are what remains
-to do; check each one yourself before treating the site as live.
+**Preview deployed on 2026-12-08** at https://starmall.chickservice.com/
+(Hostinger account u765655986, subdomain folder `public_html/starmall`, its own
+database `u765655986_KLQbB`, WordPress in French). SSL is active (Let's Encrypt,
+HTTPS redirect on), `star-mall-core` and `star-mall-theme` are active, permalinks
+are `/%postname%/` and search engines are discouraged (`noindex`, robots.txt
+`Disallow: /`). No demo content was seeded. Steps 8 (cron) and 9 (SMTP) below
+are still to do.
 
 The existing `chickservice.com` website must not be touched: everything below
 happens in a separate subdomain with its own folder and its own database.
