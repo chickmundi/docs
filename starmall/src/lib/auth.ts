@@ -25,7 +25,8 @@ const failures = new Map<string, { count: number; until: number }>();
 export async function login(
   email: string,
   password: string,
-): Promise<{ ok: true; actor: Actor } | { ok: false; error: string }> {
+  opts: { cookie?: boolean } = {},
+): Promise<{ ok: true; actor: Actor; token?: string } | { ok: false; error: string }> {
   const key = email.trim().toLowerCase();
   const f = failures.get(key);
   if (f && f.count >= 8 && f.until > Date.now()) {
@@ -37,11 +38,13 @@ export async function login(
     return { ok: false, error: "Identifiants invalides ou compte inactif." };
   }
   failures.delete(key);
-  await createSession(user.id);
+  let token: string | undefined;
+  if (opts.cookie === false) token = issueSessionToken(user.id).token;
+  else await createSession(user.id);
   run("UPDATE users SET last_login_at = ? WHERE id = ?", [nowIso(), user.id]);
   const actor = toActor(user);
   audit(actor, "auth.login", "user", user.id);
-  return { ok: true, actor };
+  return { ok: true, actor, token };
 }
 
 async function secureCookies() {
@@ -51,7 +54,8 @@ async function secureCookies() {
   return proto ? proto === "https" : (process.env.SITE_URL ?? "").startsWith("https");
 }
 
-export async function createSession(userId: string) {
+/** Creates a session row and returns the raw token (stored only as a hash). */
+export function issueSessionToken(userId: string) {
   const token = newToken();
   const expires = new Date(Date.now() + SESSION_DAYS * 86400_000);
   insert("sessions", {
@@ -60,6 +64,11 @@ export async function createSession(userId: string) {
     expires_at: expires.toISOString(),
     created_at: nowIso(),
   });
+  return { token, expires };
+}
+
+export async function createSession(userId: string) {
+  const { token, expires } = issueSessionToken(userId);
   (await cookies()).set(COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",

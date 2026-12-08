@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     locale,
     title: locale === "fr" ? "STAR MALL Yaoundé — Centre commercial, boutiques & restaurants à Bastos" : "STAR MALL Yaoundé — Shopping centre, stores & dining in Bastos",
     description: locale === "fr" ? s.seo.description_fr : s.seo.description_en,
+    absolute: true,
   });
 }
 

@@ -56,10 +56,15 @@ function bind(params?: Params): SQLInputValue[] | [Record<string, SQLInputValue>
 }
 
 export function all<T = Row>(sql: string, params?: Params): T[] {
-  return db().prepare(sql).all(...(bind(params) as SQLInputValue[])) as T[];
+  // node:sqlite returns null-prototype rows; copy them into plain objects (safe to serialise to the client).
+  return db()
+    .prepare(sql)
+    .all(...(bind(params) as SQLInputValue[]))
+    .map((r) => ({ ...r })) as T[];
 }
 export function get<T = Row>(sql: string, params?: Params): T | undefined {
-  return db().prepare(sql).get(...(bind(params) as SQLInputValue[])) as T | undefined;
+  const r = db().prepare(sql).get(...(bind(params) as SQLInputValue[]));
+  return (r ? { ...r } : undefined) as T | undefined;
 }
 export function run(sql: string, params?: Params) {
   return db().prepare(sql).run(...(bind(params) as SQLInputValue[]));
