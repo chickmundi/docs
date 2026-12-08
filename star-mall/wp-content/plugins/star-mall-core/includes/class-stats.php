@@ -21,6 +21,7 @@ final class Stats {
 		'directions_click'=> array( 'Itinéraires', 'Directions' ),
 		'enquiry'         => array( 'Demandes', 'Enquiries' ),
 		'registration'    => array( 'Demandes de compte', 'Account applications' ),
+		'chat'            => array( 'Questions à l’assistant', 'Assistant questions' ),
 	);
 
 	public static function init(): void {}

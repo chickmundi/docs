@@ -80,3 +80,27 @@ wp starmall demo clean --yes
 - [ ] GA4 / Pixel IDs entered only if the mall wants them; consent banner tested.
 - [ ] Google Search Console verified (meta tag field in settings) and sitemap submitted.
 - [ ] Acceptance tests run against a staging copy (not production) and passing.
+
+## Shop profiles, ordering and assistant (2026-12-08)
+
+- **Content.** `content/shops.json` holds the FR/EN profile, services and product list of
+  the 11 shops, written from public brand information. It has no prices, phone numbers,
+  hours or in-mall locations: each store adds those in the tenant portal.
+- **Import.** Upload `content/shops.json` to `wp-content/sm-import/shops.json` and
+  `tools/sm-import-shops.php` to `wp-content/mu-plugins/`, then load any page. The importer
+  updates the stores, creates or updates products (matched by an import key), writes
+  `wp-content/sm-import/report.json` and deletes itself. Safe to run again.
+- **Images.** Put files in `wp-content/sm-import/img/` before running the importer:
+  `{slug}-logo.(png|webp|jpg|svg)` (profile picture and logo slider),
+  `{slug}-cover.(jpg|webp|png)` (banner), `{slug}-p1.jpg`… (product images, in list order),
+  and `credits.json` (`{ "{slug}-cover": "Photo : auteur, licence" }`). Use only logos the
+  brands authorise and photos you have the right to use.
+- **Ordering / booking.** Each product has an "Order" button; restaurants and cafés also
+  have "Book a table" (`_sm_order_mode`: order, book, both, none). Requests arrive in the
+  store's enquiries inbox (tenant portal) as type *Commande* / *Réservation*; there is no
+  online payment, the store confirms.
+- **Assistant.** A chat button on every page. On a store page it is focused on that brand.
+  It answers from the site's data with a built-in engine. To use Claude instead, add to
+  `wp-config.php`: `define( 'SM_ANTHROPIC_API_KEY', 'sk-ant-…' );` (model `claude-opus-5-5`,
+  low effort, short answers). The chat notice then says answers are AI-generated and that
+  messages are sent to Anthropic; mention it in the privacy policy.

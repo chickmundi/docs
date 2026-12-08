@@ -1,0 +1,178 @@
+{
+  "_note": "Shop profiles for STAR Mall (FR + EN). Written from public brand information (see sources in README). No prices, phone numbers, hours or in-mall locations: those must come from each store. 'mode' sets the action on product cards: order (commande / retrait), book (réservation de table) or both.",
+  "stores": {
+    "spar": {
+      "mode": "order",
+      "excerpt": "Le supermarché de STAR Mall : produits frais, épicerie, boissons, boulangerie et essentiels de la maison, sous l’enseigne internationale SPAR.",
+      "excerpt_en": "STAR Mall’s supermarket: fresh food, groceries, drinks, bakery and household essentials, under the international SPAR banner.",
+      "content": "<p>SPAR est l’une des plus grandes enseignes de distribution alimentaire au monde, née aux Pays-Bas en 1932. Au Cameroun, l’enseigne est présente depuis 2015 et le magasin de STAR Mall, à Bastos, fait partie de son réseau dans le pays.</p><p>On y fait ses courses du quotidien comme ses achats de la semaine : fruits et légumes, boucherie et produits laitiers, épicerie, boissons, produits d’entretien et d’hygiène, ainsi qu’un rayon boulangerie.</p><p>Préparez votre liste et envoyez une demande de commande : l’équipe vous confirme la disponibilité et l’heure de retrait.</p>",
+      "content_en": "<p>SPAR is one of the world’s largest food retail brands, founded in the Netherlands in 1932. It has been in Cameroon since 2015, and the STAR Mall store in Bastos is part of its network in the country.</p><p>Shop for everyday needs or the weekly basket: fruit and vegetables, butchery and dairy, groceries, drinks, cleaning and personal care products, and a bakery corner.</p><p>Prepare your list and send an order request: the team confirms availability and your pick-up time.</p>",
+      "services": "Courses du quotidien, produits frais, boulangerie, demande de commande avec retrait en magasin",
+      "services_en": "Everyday groceries, fresh food, bakery, order requests with in-store pick-up",
+      "products": [
+        ["Fruits et légumes frais", "Fresh fruit and vegetables", "Arrivages réguliers de fruits et légumes de saison.", "Regular deliveries of seasonal fruit and vegetables.", "product"],
+        ["Boucherie et produits laitiers", "Butchery and dairy", "Viandes, volailles, fromages, yaourts et lait.", "Meat, poultry, cheese, yoghurt and milk.", "product"],
+        ["Épicerie et boissons", "Groceries and drinks", "Riz, pâtes, conserves, condiments, jus, eaux et sodas.", "Rice, pasta, tinned food, condiments, juices, water and soft drinks.", "product"],
+        ["Pain et viennoiseries", "Bread and pastries", "Pains et viennoiseries du rayon boulangerie.", "Breads and pastries from the bakery corner.", "product"],
+        ["Hygiène et entretien", "Personal care and cleaning", "Produits d’hygiène, d’entretien et articles pour la maison.", "Personal care, cleaning products and household items.", "product"],
+        ["Panier de courses sur commande", "Shopping basket to order", "Envoyez votre liste : le magasin prépare vos courses pour un retrait.", "Send your list: the store prepares your shopping for pick-up.", "service"]
+      ]
+    },
+    "defacto": {
+      "mode": "order",
+      "excerpt": "Mode turque pour toute la famille : femme, homme, enfant et bébé, avec des collections renouvelées tout au long de l’année.",
+      "excerpt_en": "Turkish fashion for the whole family: women, men, kids and babies, with collections renewed throughout the year.",
+      "content": "<p>DeFacto est une enseigne de prêt-à-porter fondée à Istanbul en 2004, aujourd’hui présente dans de nombreux pays. Elle propose une mode accessible et actuelle pour toute la famille.</p><p>Dans la boutique de STAR Mall, retrouvez les basiques et les tendances de la saison : jeans, t-shirts, chemises, robes, tenues de sport, vêtements pour enfants et bébés, ainsi que des accessoires.</p><p>Repérez un article et demandez sa disponibilité dans votre taille : la boutique vous le met de côté.</p>",
+      "content_en": "<p>DeFacto is a ready-to-wear brand founded in Istanbul in 2004 and now present in many countries. It offers affordable, up-to-date fashion for the whole family.</p><p>At the STAR Mall store, find the season’s basics and trends: jeans, t-shirts, shirts, dresses, sportswear, kids’ and baby clothes, and accessories.</p><p>Spot an item and ask whether your size is in stock: the store will put it aside for you.</p>",
+      "services": "Mise de côté d’articles, conseils de taille",
+      "services_en": "Items put aside, size advice",
+      "products": [
+        ["Collection femme", "Women’s collection", "Robes, jeans, chemisiers et tenues de tous les jours.", "Dresses, jeans, blouses and everyday outfits.", "product"],
+        ["Collection homme", "Men’s collection", "Jeans, chemises, polos et t-shirts.", "Jeans, shirts, polo shirts and t-shirts.", "product"],
+        ["Enfants et bébés", "Kids and babies", "Vêtements confortables pour les enfants et les tout-petits.", "Comfortable clothes for children and toddlers.", "product"],
+        ["Sport et loisirs", "Sport and leisure", "Joggings, sweats et tenues de sport.", "Joggers, sweatshirts and sportswear.", "product"],
+        ["Accessoires", "Accessories", "Sacs, ceintures, casquettes et petits accessoires.", "Bags, belts, caps and small accessories.", "product"]
+      ]
+    },
+    "ds-damat": {
+      "mode": "order",
+      "excerpt": "Le vestiaire masculin élégant d’Istanbul : costumes, chemises, cravates et chaussures pour le bureau, les cérémonies et le week-end.",
+      "excerpt_en": "Istanbul’s elegant menswear: suits, shirts, ties and shoes for the office, ceremonies and weekends.",
+      "content": "<p>D’S Damat est une marque turque de prêt-à-porter masculin, née à Istanbul en 2002 au sein du groupe Orka. Elle est connue pour ses costumes de qualité à prix accessibles et ses tissus produits en Turquie.</p><p>La boutique de STAR Mall habille l’homme moderne de la tête aux pieds : costumes et vestes, chemises, cravates et pochettes, ceintures, chaussures, ainsi qu’une ligne plus décontractée.</p><p>Besoin d’un costume pour un mariage ou un entretien ? Prenez rendez-vous pour un essayage et des conseils.</p>",
+      "content_en": "<p>D’S Damat is a Turkish menswear brand founded in Istanbul in 2002 within the Orka group. It is known for quality suits at accessible prices, made with fabrics produced in Turkey.</p><p>The STAR Mall store dresses the modern man from head to toe: suits and jackets, shirts, ties and pocket squares, belts, shoes and a more casual line.</p><p>Need a suit for a wedding or an interview? Book a fitting appointment and get advice.</p>",
+      "services": "Rendez-vous d’essayage, conseils de style",
+      "services_en": "Fitting appointments, style advice",
+      "products": [
+        ["Costumes", "Suits", "Costumes deux pièces pour le bureau et les cérémonies.", "Two-piece suits for the office and ceremonies.", "product"],
+        ["Chemises", "Shirts", "Chemises habillées et décontractées.", "Dress and casual shirts.", "product"],
+        ["Cravates et pochettes", "Ties and pocket squares", "Pour compléter la tenue.", "To finish the outfit.", "product"],
+        ["Chaussures et ceintures", "Shoes and belts", "Chaussures habillées et ceintures en cuir.", "Dress shoes and leather belts.", "product"],
+        ["Rendez-vous d’essayage", "Fitting appointment", "Un conseiller vous aide à choisir la bonne coupe.", "An adviser helps you choose the right fit.", "service"]
+      ]
+    },
+    "delsey-paris": {
+      "mode": "order",
+      "excerpt": "Bagagerie française depuis 1946 : valises cabine et soute, sacs et accessoires de voyage.",
+      "excerpt_en": "French luggage maker since 1946: cabin and check-in suitcases, bags and travel accessories.",
+      "content": "<p>DELSEY PARIS est une maison française fondée en 1946. Elle a été l’une des premières à proposer des valises à coque rigide et des bagages à roulettes avec poignée télescopique, au début des années 1970.</p><p>À STAR Mall, choisissez votre valise cabine, votre bagage de soute, un sac à dos ou des accessoires de voyage pour vos déplacements professionnels comme pour les vacances.</p><p>Demandez la disponibilité d’un modèle ou d’une couleur : la boutique vous répond rapidement.</p>",
+      "content_en": "<p>DELSEY PARIS is a French company founded in 1946. In the early 1970s it was one of the first to offer hard-shell suitcases and wheeled luggage with a telescopic handle.</p><p>At STAR Mall, choose your cabin suitcase, check-in luggage, backpack or travel accessories, for business trips as well as holidays.</p><p>Ask whether a model or colour is available: the store replies quickly.</p>",
+      "services": "Conseils pour choisir sa valise, demande de disponibilité",
+      "services_en": "Advice on choosing luggage, availability requests",
+      "products": [
+        ["Valises cabine", "Cabin suitcases", "Bagages légers aux dimensions cabine.", "Lightweight luggage in cabin sizes.", "product"],
+        ["Valises de soute", "Check-in suitcases", "Grandes valises rigides à roulettes.", "Large hard-shell suitcases on wheels.", "product"],
+        ["Sacs à dos et sacs de voyage", "Backpacks and travel bags", "Pour le bureau, l’avion et le week-end.", "For the office, the plane and weekends.", "product"],
+        ["Accessoires de voyage", "Travel accessories", "Cadenas, étiquettes, trousses et coussins de voyage.", "Locks, tags, pouches and travel pillows.", "product"]
+      ]
+    },
+    "361": {
+      "mode": "order",
+      "excerpt": "Équipementier sportif international : chaussures de running, baskets et vêtements de sport techniques.",
+      "excerpt_en": "International sportswear brand: running shoes, trainers and technical sports apparel.",
+      "content": "<p>361° est une marque d’articles de sport fondée en Chine en 2003. Le running est son domaine phare, avec des chaussures pensées pour l’amorti et la performance. La marque a notamment habillé les équipes des Jeux asiatiques de 2022 en tant que partenaire officiel.</p><p>À STAR Mall, trouvez des chaussures de course et de training, des baskets lifestyle, des vêtements de sport et des accessoires pour l’entraînement.</p><p>Demandez votre pointure : la boutique vérifie le stock et vous réserve la paire.</p>",
+      "content_en": "<p>361° is a sportswear brand founded in China in 2003. Running is its core category, with shoes designed for cushioning and performance. It was the official sports apparel partner of the 2022 Asian Games.</p><p>At STAR Mall, find running and training shoes, lifestyle trainers, sportswear and training accessories.</p><p>Ask for your size: the store checks stock and keeps the pair for you.</p>",
+      "services": "Réservation de pointure, conseils running",
+      "services_en": "Size reservation, running advice",
+      "products": [
+        ["Chaussures de running", "Running shoes", "Amorti et légèreté pour la course sur route.", "Cushioned, lightweight shoes for road running.", "product"],
+        ["Baskets lifestyle", "Lifestyle trainers", "Des baskets confortables pour tous les jours.", "Comfortable trainers for every day.", "product"],
+        ["Vêtements de sport", "Sportswear", "T-shirts, shorts, joggings et vestes.", "T-shirts, shorts, joggers and jackets.", "product"],
+        ["Accessoires", "Accessories", "Sacs, chaussettes et casquettes de sport.", "Sports bags, socks and caps.", "product"]
+      ]
+    },
+    "lg": {
+      "mode": "order",
+      "excerpt": "Électronique et électroménager LG : téléviseurs, réfrigérateurs, climatiseurs, lave-linge et audio.",
+      "excerpt_en": "LG electronics and home appliances: TVs, refrigerators, air conditioners, washing machines and audio.",
+      "content": "<p>LG Electronics est un groupe sud-coréen parmi les leaders mondiaux de l’électronique grand public et de l’électroménager.</p><p>Dans la boutique LG de STAR Mall, découvrez les téléviseurs (OLED, QNED, UHD), les réfrigérateurs, les climatiseurs, les lave-linge, les micro-ondes et les barres de son, et faites-vous conseiller sur le modèle adapté à votre logement.</p><p>Demandez un devis ou la disponibilité d’un modèle : la boutique vous recontacte, y compris pour la livraison et l’installation si elles sont proposées.</p>",
+      "content_en": "<p>LG Electronics is a South Korean group and one of the world leaders in consumer electronics and home appliances.</p><p>At the LG store in STAR Mall, discover TVs (OLED, QNED, UHD), refrigerators, air conditioners, washing machines, microwaves and soundbars, and get advice on the right model for your home.</p><p>Ask for a quote or a model’s availability: the store gets back to you, including about delivery and installation where offered.</p>",
+      "services": "Conseils, demande de devis, disponibilité des modèles",
+      "services_en": "Advice, quote requests, model availability",
+      "products": [
+        ["Téléviseurs OLED et UHD", "OLED and UHD TVs", "Smart TV de différentes tailles.", "Smart TVs in several sizes.", "product"],
+        ["Réfrigérateurs", "Refrigerators", "Combinés, side-by-side et congélateurs.", "Fridge-freezers, side-by-side models and freezers.", "product"],
+        ["Climatiseurs", "Air conditioners", "Climatiseurs split pour la maison et le bureau.", "Split air conditioners for home and office.", "product"],
+        ["Lave-linge", "Washing machines", "Lave-linge à hublot et machines lavantes-séchantes.", "Front-load washers and washer-dryers.", "product"],
+        ["Audio et micro-ondes", "Audio and microwaves", "Barres de son, enceintes et fours micro-ondes.", "Soundbars, speakers and microwave ovens.", "product"]
+      ]
+    },
+    "spar-electromenager": {
+      "mode": "order",
+      "excerpt": "L’espace électroménager de SPAR : petit et gros électroménager, ustensiles et équipement de la maison.",
+      "excerpt_en": "SPAR’s home appliance space: small and large appliances, kitchenware and home equipment.",
+      "content": "<p>À côté du supermarché, l’espace SPAR Électroménager réunit tout pour équiper la maison : réfrigérateurs et congélateurs, cuisinières, ventilateurs, mixeurs, bouilloires, fers à repasser et articles de cuisine.</p><p>Comparez les modèles sur place et demandez la disponibilité d’un appareil ou d’un ensemble pour votre cuisine.</p>",
+      "content_en": "<p>Next to the supermarket, the SPAR Électroménager space brings together everything to equip your home: refrigerators and freezers, cookers, fans, blenders, kettles, irons and kitchenware.</p><p>Compare models in store and ask whether an appliance or a kitchen set is available.</p>",
+      "services": "Demande de disponibilité, conseils d’équipement",
+      "services_en": "Availability requests, equipment advice",
+      "products": [
+        ["Réfrigérateurs et congélateurs", "Refrigerators and freezers", "Pour la maison et le commerce.", "For home and business.", "product"],
+        ["Cuisinières et fours", "Cookers and ovens", "Cuisinières à gaz et électriques.", "Gas and electric cookers.", "product"],
+        ["Petit électroménager", "Small appliances", "Mixeurs, bouilloires, fers à repasser, ventilateurs.", "Blenders, kettles, irons, fans.", "product"],
+        ["Articles de cuisine", "Kitchenware", "Casseroles, poêles et ustensiles.", "Pots, pans and utensils.", "product"]
+      ]
+    },
+    "censa-coffee": {
+      "mode": "both",
+      "excerpt": "Le café-pâtisserie haut de gamme du groupe SPAR au Cameroun : cafés de spécialité, pâtisseries et gâteaux. « Make your day ».",
+      "excerpt_en": "The premium café and patisserie of SPAR’s group in Cameroon: specialty coffee, pastries and cakes. “Make your day”.",
+      "content": "<p>CENSA Café est le concept café-pâtisserie haut de gamme développé au Cameroun par le groupe qui exploite SPAR, avec des adresses à Douala (L’Atrium Mall) et à Yaoundé, dont STAR Mall Bastos. Sa devise : « make your day ».</p><p>Installez-vous pour un espresso, un cappuccino ou une boisson glacée, accompagné d’une viennoiserie ou d’une part de gâteau préparés par l’équipe de pâtissiers.</p><p>Réservez une table ou commandez un gâteau à l’avance pour un anniversaire ou un événement.</p>",
+      "content_en": "<p>CENSA Café is the premium café-patisserie concept developed in Cameroon by the group that runs SPAR, with locations in Douala (L’Atrium Mall) and Yaoundé, including STAR Mall Bastos. Its motto: “make your day”.</p><p>Sit down for an espresso, cappuccino or iced drink, with a pastry or a slice of cake made by the in-house pastry team.</p><p>Book a table, or order a cake in advance for a birthday or an event.</p>",
+      "services": "Sur place ou à emporter, réservation de table, gâteaux sur commande",
+      "services_en": "Dine in or take away, table booking, cakes to order",
+      "products": [
+        ["Espresso et cappuccino", "Espresso and cappuccino", "Les classiques du café, préparés par nos baristas.", "Coffee classics made by our baristas.", "product"],
+        ["Boissons glacées", "Iced drinks", "Cafés glacés, frappés et rafraîchissements.", "Iced coffees, frappés and cold drinks.", "product"],
+        ["Viennoiseries", "Pastries", "Croissants et viennoiseries du jour.", "Croissants and pastries of the day.", "product"],
+        ["Gâteaux et pâtisseries", "Cakes and patisserie", "Parts de gâteaux et entremets.", "Cake slices and layered desserts.", "product"],
+        ["Gâteau d’anniversaire sur commande", "Birthday cake to order", "Commandez votre gâteau quelques jours à l’avance.", "Order your cake a few days in advance.", "service"]
+      ]
+    },
+    "waccao": {
+      "mode": "order",
+      "excerpt": "Gaufres, mini-pancakes, sundaes et milk-shakes : le comptoir gourmand Waccao, à Douala et à Yaoundé.",
+      "excerpt_en": "Waffles, mini pancakes, sundaes and milkshakes: Waccao’s dessert counter, in Douala and Yaoundé.",
+      "content": "<p>Waccao est une enseigne de desserts spécialisée dans les gaufres, avec des comptoirs à Douala (L’Atrium Mall, Bonanjo) et à Yaoundé, à STAR Mall Bastos.</p><p>Au menu : gaufres garnies, mini-pancakes, sundaes, milk-shakes et gâteaux de gaufres, à savourer sur place ou à emporter.</p><p>Envoyez votre commande à l’avance pour la récupérer sans attendre.</p>",
+      "content_en": "<p>Waccao is a dessert brand specialising in waffles, with counters in Douala (L’Atrium Mall, Bonanjo) and Yaoundé at STAR Mall Bastos.</p><p>On the menu: topped waffles, mini pancakes, sundaes, milkshakes and waffle cakes, to enjoy in or take away.</p><p>Send your order ahead and pick it up without waiting.</p>",
+      "services": "Sur place ou à emporter, commande à l’avance",
+      "services_en": "Eat in or take away, order ahead",
+      "products": [
+        ["Gaufres garnies", "Topped waffles", "Gaufres chaudes au chocolat, aux fruits ou au caramel.", "Hot waffles with chocolate, fruit or caramel.", "product"],
+        ["Mini-pancakes", "Mini pancakes", "Petits pancakes moelleux à partager.", "Fluffy little pancakes to share.", "product"],
+        ["Sundaes", "Sundaes", "Coupes glacées et leurs nappages.", "Ice-cream sundaes with toppings.", "product"],
+        ["Milk-shakes", "Milkshakes", "Milk-shakes onctueux, plusieurs parfums.", "Creamy milkshakes in several flavours.", "product"],
+        ["Gâteau de gaufres", "Waffle cake", "Un gâteau de gaufres pour les fêtes, sur commande.", "A waffle cake for celebrations, to order.", "service"]
+      ]
+    },
+    "cold-stone": {
+      "mode": "order",
+      "excerpt": "Glaces américaines préparées devant vous sur une pierre glacée, avec vos garnitures préférées.",
+      "excerpt_en": "American ice cream mixed in front of you on a frozen granite stone, with your favourite toppings.",
+      "content": "<p>Cold Stone Creamery est une enseigne américaine de glaces fondée en 1988 en Arizona. Sa signature : la glace est travaillée devant le client sur une pierre de granit glacée, avec les garnitures de son choix.</p><p>À STAR Mall, composez votre création, choisissez une signature de la maison, un milk-shake ou un gâteau glacé pour un anniversaire.</p><p>Commandez un gâteau glacé à l’avance pour vos fêtes.</p>",
+      "content_en": "<p>Cold Stone Creamery is an American ice-cream brand founded in Arizona in 1988. Its signature: ice cream is mixed in front of you on a frozen granite stone, with the toppings of your choice.</p><p>At STAR Mall, build your own creation, pick a house signature, a milkshake or an ice-cream cake for a birthday.</p><p>Order an ice-cream cake in advance for your celebrations.</p>",
+      "services": "Créations sur mesure, gâteaux glacés sur commande",
+      "services_en": "Made-to-order creations, ice-cream cakes to order",
+      "products": [
+        ["Créations signature", "Signature creations", "Les recettes maison mélangées sur la pierre glacée.", "House recipes mixed on the frozen stone.", "product"],
+        ["Créez votre glace", "Create your own", "Choisissez votre glace et vos garnitures.", "Choose your ice cream and toppings.", "product"],
+        ["Milk-shakes", "Milkshakes", "Shakes préparés avec nos glaces.", "Shakes made with our ice cream.", "product"],
+        ["Gâteau glacé sur commande", "Ice-cream cake to order", "Pour les anniversaires et les fêtes.", "For birthdays and parties.", "service"]
+      ]
+    },
+    "maison-kayser": {
+      "mode": "both",
+      "excerpt": "Boulangerie artisanale d’inspiration parisienne : pains au levain, viennoiseries dorées et pâtisseries fines, sur place ou à emporter.",
+      "excerpt_en": "Parisian-inspired artisan bakery: sourdough breads, golden pastries and fine cakes, to eat in or take away.",
+      "content": "<p>Maison Kayser est une boulangerie artisanale française fondée à Paris en 1996 par Éric Kayser, connue pour ses pains au levain naturel et présente dans de nombreux pays.</p><p>À STAR Mall, retrouvez baguettes et pains spéciaux, croissants et pains au chocolat, tartes, éclairs et entremets, ainsi qu’une offre salée pour le déjeuner : sandwiches, salades et quiches.</p><p>Réservez une table pour le petit-déjeuner ou le déjeuner, ou commandez à l’avance vos viennoiseries et gâteaux.</p>",
+      "content_en": "<p>Maison Kayser is a French artisan bakery founded in Paris in 1996 by Éric Kayser, known for its natural sourdough breads and present in many countries.</p><p>At STAR Mall, find baguettes and speciality breads, croissants and pains au chocolat, tarts, éclairs and layered desserts, plus a savoury lunch offer: sandwiches, salads and quiches.</p><p>Book a table for breakfast or lunch, or order your pastries and cakes in advance.</p>",
+      "services": "Sur place ou à emporter, réservation de table, commandes de viennoiseries et gâteaux",
+      "services_en": "Eat in or take away, table booking, pastry and cake orders",
+      "products": [
+        ["Baguettes et pains au levain", "Baguettes and sourdough breads", "Pains cuits sur place, au levain naturel.", "Breads baked on site with natural sourdough.", "product"],
+        ["Viennoiseries", "Viennoiseries", "Croissants, pains au chocolat et brioches.", "Croissants, pains au chocolat and brioches.", "product"],
+        ["Pâtisseries", "Patisserie", "Tartes, éclairs et entremets.", "Tarts, éclairs and layered desserts.", "product"],
+        ["Déjeuner salé", "Savoury lunch", "Sandwiches, salades et quiches.", "Sandwiches, salads and quiches.", "product"],
+        ["Plateau petit-déjeuner pour réunion", "Breakfast tray for meetings", "Viennoiseries et boissons pour vos équipes, sur commande.", "Pastries and drinks for your team, to order.", "service"]
+      ]
+    }
+  }
+}

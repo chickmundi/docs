@@ -18,6 +18,7 @@ final class Plugin {
 		Placements::init();
 		Forms::init();
 		Rest::init();
+		Chat::init();
 		Stats::init();
 		Admin::init();
 		Seo::init();

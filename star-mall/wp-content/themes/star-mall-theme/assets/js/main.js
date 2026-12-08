@@ -199,3 +199,179 @@
 		if (search.value) { apply(); }
 	}
 })();
+
+/* ------------------------------------------------ Store order / booking form */
+(function () {
+	'use strict';
+	var form = document.querySelector('[data-request-form]');
+	if (!form) { return; }
+	var product = form.querySelector('[data-request-product]');
+	var subject = form.querySelector('[data-request-subject]');
+
+	function current() {
+		var r = form.querySelector('input[name="type"]:checked') || form.querySelector('input[name="type"]');
+		return r ? r.value : 'contact';
+	}
+	function sync() {
+		var t = current();
+		form.setAttribute('data-mode', t);
+		form.querySelectorAll('[data-for]').forEach(function (el) {
+			var on = el.getAttribute('data-for').split(' ').indexOf(t) !== -1;
+			el.hidden = !on;
+			el.querySelectorAll('input, select, textarea').forEach(function (i) { i.disabled = !on; });
+		});
+		var msg = form.querySelector('#rq-message');
+		if (msg) { msg.required = t === 'contact'; }
+		if (subject && product) {
+			subject.value = t === 'order' && product.selectedIndex > 0 ? product.options[product.selectedIndex].text : '';
+		}
+	}
+	form.addEventListener('change', sync);
+	sync();
+
+	function setType(t) {
+		var r = form.querySelector('input[name="type"][value="' + t + '"]');
+		if (r) { r.checked = true; }
+		sync();
+	}
+	document.addEventListener('click', function (e) {
+		var a = e.target.closest && e.target.closest('[data-request]');
+		if (!a) { return; }
+		e.preventDefault();
+		setType(a.getAttribute('data-request'));
+		if (product && a.getAttribute('data-product')) {
+			product.value = a.getAttribute('data-product');
+			sync();
+		}
+		var target = document.getElementById('reserve');
+		if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+		var first = form.querySelector(a.getAttribute('data-product') ? '#rq-qty' : 'select:not([disabled]), input:not([type=hidden]):not([type=radio]):not([disabled])');
+		if (first) { setTimeout(function () { first.focus({ preventScroll: true }); }, 450); }
+	});
+})();
+
+/* --------------------------------------------------------------- Assistant */
+(function () {
+	'use strict';
+	var root = document.querySelector('[data-chat]');
+	if (!root) { return; }
+	var panel = root.querySelector('.chat__panel');
+	var log = root.querySelector('[data-chat-log]');
+	var form = root.querySelector('[data-chat-form]');
+	var input = form.querySelector('input');
+	var suggest = root.querySelector('[data-chat-suggest]');
+	var fab = root.querySelector('.chat__fab');
+	var endpoint = root.getAttribute('data-endpoint');
+	var store = root.getAttribute('data-store') || '';
+	var lang = root.getAttribute('data-lang') || 'fr';
+	var KEY = 'smt_chat_' + (store || 'mall');
+	var history = [];
+	var busy = false;
+
+	try { history = JSON.parse(sessionStorage.getItem(KEY) || '[]') || []; } catch (e) { history = []; }
+	function save() { try { sessionStorage.setItem(KEY, JSON.stringify(history.slice(-20))); } catch (e) { /* private mode */ } }
+
+	function esc(s) {
+		return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+	}
+	function format(text) {
+		var html = esc(text)
+			.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+			.replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, function (u) {
+				var same = u.indexOf(location.origin) === 0;
+				return '<a href="' + u + '"' + (same ? '' : ' target="_blank" rel="noopener"') + '>' + (same ? u.replace(location.origin, '') || '/' : u) + '</a>';
+			});
+		return html.split(/\n{2,}/).map(function (p) { return '<p>' + p.replace(/\n/g, '<br>') + '</p>'; }).join('');
+	}
+	function add(role, text, links) {
+		var div = document.createElement('div');
+		div.className = 'chat__msg chat__msg--' + (role === 'user' ? 'user' : 'bot');
+		div.innerHTML = format(text);
+		if (links && links.length) {
+			var row = document.createElement('div');
+			row.className = 'chat__links';
+			links.forEach(function (l) {
+				var a = document.createElement('a');
+				a.href = l.url;
+				a.textContent = l.label;
+				if (l.url.indexOf(location.origin) !== 0) { a.target = '_blank'; a.rel = 'noopener'; }
+				row.appendChild(a);
+			});
+			div.appendChild(row);
+		}
+		log.appendChild(div);
+		log.scrollTop = log.scrollHeight;
+		return div;
+	}
+	function setSuggestions(list) {
+		if (!list || !list.length) { return; }
+		suggest.innerHTML = '';
+		list.slice(0, 4).forEach(function (q) {
+			var b = document.createElement('button');
+			b.type = 'button';
+			b.setAttribute('data-chat-q', q);
+			b.textContent = q;
+			suggest.appendChild(b);
+		});
+	}
+	history.forEach(function (m) { add(m.role, m.content, m.links); });
+
+	function open(state) {
+		var show = typeof state === 'boolean' ? state : panel.hidden;
+		panel.hidden = !show;
+		root.classList.toggle('is-open', show);
+		fab.setAttribute('aria-expanded', show ? 'true' : 'false');
+		if (show) { setTimeout(function () { input.focus(); }, 60); log.scrollTop = log.scrollHeight; }
+	}
+
+	function send(text) {
+		text = (text || '').trim();
+		if (!text || busy) { return; }
+		busy = true;
+		add('user', text);
+		history.push({ role: 'user', content: text });
+		save();
+		input.value = '';
+		var typing = add('bot', '…');
+		typing.classList.add('is-typing');
+		typing.innerHTML = '<span class="chat__typing"><i></i><i></i><i></i></span>';
+		fetch(endpoint, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			credentials: 'omit',
+			body: JSON.stringify({
+				store: store,
+				lang: lang,
+				messages: history.slice(-12).map(function (m) { return { role: m.role, content: m.content }; })
+			})
+		}).then(function (r) { return r.json(); }).then(function (d) {
+			typing.remove();
+			var reply = d && d.reply ? d.reply : (lang === 'en' ? 'Sorry, I could not answer. Please try again.' : 'Désolé, je n’ai pas pu répondre. Réessayez.');
+			add('bot', reply, d && d.links);
+			history.push({ role: 'assistant', content: reply, links: d && d.links });
+			save();
+			setSuggestions(d && d.suggestions);
+		}).catch(function () {
+			typing.remove();
+			add('bot', lang === 'en' ? 'Connection problem. Please try again.' : 'Problème de connexion. Réessayez.');
+		}).then(function () { busy = false; });
+	}
+
+	root.addEventListener('click', function (e) {
+		if (e.target.closest('[data-chat-toggle]')) { open(); }
+	});
+	document.addEventListener('click', function (e) {
+		var b = e.target.closest && e.target.closest('[data-chat-q], [data-chat-open]');
+		if (!b || (root.contains(b) && !b.hasAttribute('data-chat-q'))) { return; }
+		e.preventDefault();
+		open(true);
+		if (b.getAttribute('data-chat-q')) { send(b.getAttribute('data-chat-q')); }
+	});
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape' && !panel.hidden) { open(false); fab.focus(); }
+	});
+	form.addEventListener('submit', function (e) {
+		e.preventDefault();
+		send(input.value);
+	});
+})();

@@ -92,37 +92,30 @@ get_header();
 	</section>
 
 	<?php if ( $on( 'brands' ) && $all_stores ) : ?>
-	<section class="marquee" aria-labelledby="marquee-title">
-		<h2 class="sr-only" id="marquee-title"><?php sm_e( 'Nos enseignes', 'Our brands' ); ?></h2>
-		<ul class="sr-only">
-			<?php foreach ( $all_stores as $c ) : ?>
-				<li><a href="<?php echo esc_url( $c['url'] ); ?>"><?php echo esc_html( $c['name'] ); ?></a></li>
-			<?php endforeach; ?>
-		</ul>
-		<?php
-		$rows = array(
-			array( 'marquee__row marquee__row--blue', $all_stores ),
-			array( 'marquee__row marquee__row--light marquee__row--reverse', array_reverse( $all_stores ) ),
-		);
-		foreach ( $rows as $row ) :
-			?>
-			<div class="<?php echo esc_attr( $row[0] ); ?>" aria-hidden="true">
-				<div class="marquee__track">
-					<?php for ( $copy = 0; $copy < 2; $copy++ ) : ?>
-						<ul class="marquee__group">
-							<?php foreach ( $row[1] as $i => $c ) : ?>
-								<li>
-									<a class="marquee__item<?php echo $i % 2 ? ' is-outline' : ''; ?>" href="<?php echo esc_url( $c['url'] ); ?>" tabindex="-1">
-										<?php if ( $c['logo'] ) : ?><img src="<?php echo esc_url( $c['logo'] ); ?>" alt="" loading="lazy"><?php else : ?><?php echo esc_html( $c['name'] ); ?><?php endif; ?>
-									</a>
-									<?php echo smt_icon( 'sparkle' ); // phpcs:ignore ?>
-								</li>
-							<?php endforeach; ?>
-						</ul>
-					<?php endfor; ?>
-				</div>
+	<section class="logos" aria-labelledby="logos-title">
+		<div class="wrap logos__head">
+			<h2 class="logos__title" id="logos-title"><?php sm_e( 'Nos enseignes', 'Our brands' ); ?></h2>
+			<a class="link-more" href="<?php echo esc_url( home_url( '/stores/' ) ); ?>"><?php sm_e( 'Toutes les boutiques', 'All stores' ); ?><?php echo smt_icon( 'arrow' ); // phpcs:ignore ?></a>
+		</div>
+		<div class="logos__viewport">
+			<div class="logos__track">
+				<?php for ( $copy = 0; $copy < 2; $copy++ ) : ?>
+					<ul class="logos__group"<?php echo $copy ? ' aria-hidden="true"' : ''; ?>>
+						<?php foreach ( $all_stores as $c ) : ?>
+							<li>
+								<a class="logo-card<?php echo $c['logo'] ? ' has-logo' : ''; ?>" href="<?php echo esc_url( $c['url'] ); ?>"<?php echo $copy ? ' tabindex="-1"' : ''; ?> title="<?php echo esc_attr( $c['name'] ); ?>">
+									<?php if ( $c['logo'] ) : ?>
+										<img src="<?php echo esc_url( $c['logo'] ); ?>" alt="<?php echo esc_attr( $c['name'] ); ?>" loading="lazy">
+									<?php else : ?>
+										<span><?php echo esc_html( $c['name'] ); ?></span>
+									<?php endif; ?>
+								</a>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endfor; ?>
 			</div>
-		<?php endforeach; ?>
+		</div>
 	</section>
 	<?php endif; ?>
 

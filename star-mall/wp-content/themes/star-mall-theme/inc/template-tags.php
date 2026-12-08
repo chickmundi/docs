@@ -20,6 +20,10 @@ function smt_icon( string $name ): string {
 		'globe'     => '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17" fill="none" stroke="currentColor" stroke-width="1.6"/>',
 		'mail'      => '<rect x="3.5" y="5.5" width="17" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 6.5 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6"/>',
 		'arrow'     => '<path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'chat'      => '<path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4.5 3.5V16.5h-1a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.5" cy="11" r="1.1" fill="currentColor"/><circle cx="12" cy="11" r="1.1" fill="currentColor"/><circle cx="15.5" cy="11" r="1.1" fill="currentColor"/>',
+		'bag'       => '<path d="M5.5 8h13l-1 12h-11l-1-12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+		'close'     => '<path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+		'send'      => '<path d="M4 12 20 4l-6 16-3-7-7-1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
 		'sparkle'   => '<path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5Z" fill="currentColor"/>',
 		'search'    => '<circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
 		'instagram' => '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/>',
@@ -278,4 +282,125 @@ function smt_breadcrumbs( array $items ): void {
 /** Localized page title for pages created by the installer. */
 function smt_page_title( $post = null ): string {
 	return sm_field( $post ? $post : get_the_ID(), 'title' );
+}
+
+/**
+ * Store request form: order (pick-up), table booking or message, in one form.
+ * The fields shown follow the chosen tab (CSS :has(), JS fallback in main.js).
+ *
+ * @param array $products Product cards of the store.
+ */
+function smt_store_request_form( array $store, string $mode, array $products, string $type = '', int $product_id = 0 ): void {
+	if ( smt_form_notice( 'sm_enquiry' ) ) {
+		return;
+	}
+	$old   = static fn( $k ) => Flash::old( 'sm_enquiry', $k );
+	$types = array();
+	if ( in_array( $mode, array( 'order', 'both' ), true ) && $products ) {
+		$types['order'] = sm_t( 'Commander', 'Order' );
+	}
+	if ( in_array( $mode, array( 'book', 'both' ), true ) ) {
+		$types['booking'] = sm_t( 'Réserver une table', 'Book a table' );
+	}
+	$types['contact'] = sm_t( 'Écrire', 'Message' );
+	$type             = (string) ( $old( 'type' ) ? $old( 'type' ) : $type );
+	$type             = isset( $types[ $type ] ) ? $type : (string) array_key_first( $types );
+	$product_id       = (int) ( $old( 'ref_id' ) ? $old( 'ref_id' ) : $product_id );
+	$today            = wp_date( 'Y-m-d', null, new DateTimeZone( 'Africa/Douala' ) );
+	$max              = wp_date( 'Y-m-d', time() + 90 * DAY_IN_SECONDS, new DateTimeZone( 'Africa/Douala' ) );
+	?>
+	<form class="form request-form" method="post" action="<?php echo esc_url( Forms::action_url() ); ?>" data-request-form novalidate>
+		<?php echo Forms::fields( 'sm_enquiry', 'reserve' ); // phpcs:ignore ?>
+		<input type="hidden" name="store" value="<?php echo esc_attr( $store['slug'] ); ?>">
+		<input type="hidden" name="ref_type" value="product">
+		<input type="hidden" name="subject" value="" data-request-subject>
+		<?php if ( count( $types ) > 1 ) : ?>
+			<fieldset class="request-tabs">
+				<legend class="sr-only"><?php sm_e( 'Que souhaitez-vous faire ?', 'What would you like to do?' ); ?></legend>
+				<?php foreach ( $types as $k => $label ) : ?>
+					<label class="request-tab"><input type="radio" name="type" value="<?php echo esc_attr( $k ); ?>"<?php checked( $type, $k ); ?>><span><?php echo esc_html( $label ); ?></span></label>
+				<?php endforeach; ?>
+			</fieldset>
+		<?php else : ?>
+			<input type="hidden" name="type" value="<?php echo esc_attr( $type ); ?>">
+		<?php endif; ?>
+
+		<div class="form__grid">
+			<?php if ( isset( $types['order'] ) ) : ?>
+				<div class="field field--full" data-for="order">
+					<label for="rq-product"><?php sm_e( 'Article', 'Item' ); ?></label>
+					<select id="rq-product" name="ref_id" data-request-product>
+						<option value=""><?php sm_e( 'Choisissez un article', 'Choose an item' ); ?></option>
+						<?php foreach ( $products as $p ) : ?>
+							<option value="<?php echo (int) $p['id']; ?>"<?php selected( $product_id, (int) $p['id'] ); ?>><?php echo esc_html( $p['title'] ); ?></option>
+						<?php endforeach; ?>
+					</select>
+					<?php echo smt_field_error( 'sm_enquiry', 'ref_id' ); // phpcs:ignore ?>
+				</div>
+				<div class="field" data-for="order">
+					<label for="rq-qty"><?php sm_e( 'Quantité', 'Quantity' ); ?></label>
+					<input id="rq-qty" name="qty" type="number" min="1" max="99" inputmode="numeric" value="<?php echo esc_attr( $old( 'qty' ) ? $old( 'qty' ) : '1' ); ?>">
+					<?php echo smt_field_error( 'sm_enquiry', 'qty' ); // phpcs:ignore ?>
+				</div>
+			<?php endif; ?>
+			<?php if ( isset( $types['booking'] ) ) : ?>
+				<div class="field" data-for="booking">
+					<label for="rq-guests"><?php sm_e( 'Nombre de personnes', 'Number of guests' ); ?></label>
+					<input id="rq-guests" name="guests" type="number" min="1" max="30" inputmode="numeric" value="<?php echo esc_attr( $old( 'guests' ) ? $old( 'guests' ) : '2' ); ?>">
+					<?php echo smt_field_error( 'sm_enquiry', 'guests' ); // phpcs:ignore ?>
+				</div>
+			<?php endif; ?>
+			<?php if ( isset( $types['order'] ) || isset( $types['booking'] ) ) : ?>
+				<div class="field" data-for="order booking">
+					<label for="rq-date"><span data-for="order"><?php sm_e( 'Date de retrait', 'Pick-up date' ); ?></span><span data-for="booking"><?php sm_e( 'Date', 'Date' ); ?></span></label>
+					<input id="rq-date" name="date" type="date" min="<?php echo esc_attr( $today ); ?>" max="<?php echo esc_attr( $max ); ?>" value="<?php echo esc_attr( $old( 'date' ) ); ?>">
+					<?php echo smt_field_error( 'sm_enquiry', 'date' ); // phpcs:ignore ?>
+				</div>
+				<div class="field" data-for="order booking">
+					<label for="rq-time"><?php sm_e( 'Heure', 'Time' ); ?></label>
+					<input id="rq-time" name="time" type="time" step="900" value="<?php echo esc_attr( $old( 'time' ) ); ?>">
+					<?php echo smt_field_error( 'sm_enquiry', 'time' ); // phpcs:ignore ?>
+				</div>
+			<?php endif; ?>
+			<div class="field">
+				<label for="rq-name"><?php sm_e( 'Nom', 'Name' ); ?></label>
+				<input id="rq-name" name="name" required autocomplete="name" value="<?php echo esc_attr( $old( 'name' ) ); ?>">
+				<?php echo smt_field_error( 'sm_enquiry', 'name' ); // phpcs:ignore ?>
+			</div>
+			<div class="field">
+				<label for="rq-phone"><?php sm_e( 'Téléphone / WhatsApp', 'Phone / WhatsApp' ); ?></label>
+				<input id="rq-phone" name="phone" type="tel" autocomplete="tel" placeholder="+237 6XX XX XX XX" value="<?php echo esc_attr( $old( 'phone' ) ); ?>">
+				<?php echo smt_field_error( 'sm_enquiry', 'phone' ); // phpcs:ignore ?>
+			</div>
+			<div class="field field--full">
+				<label for="rq-email"><?php sm_e( 'E-mail', 'Email' ); ?></label>
+				<input id="rq-email" name="email" type="email" autocomplete="email" value="<?php echo esc_attr( $old( 'email' ) ); ?>">
+				<?php echo smt_field_error( 'sm_enquiry', 'email' ); // phpcs:ignore ?>
+			</div>
+			<div class="field field--full">
+				<label for="rq-message"><span data-for="contact"><?php sm_e( 'Votre message', 'Your message' ); ?></span><span data-for="order booking"><?php sm_e( 'Précisions (facultatif)', 'Details (optional)' ); ?></span></label>
+				<textarea id="rq-message" name="message" rows="3"><?php echo esc_textarea( $old( 'message' ) ); ?></textarea>
+				<?php echo smt_field_error( 'sm_enquiry', 'message' ); // phpcs:ignore ?>
+			</div>
+		</div>
+		<p class="request-form__note" data-for="order booking"><?php sm_e( 'Aucun paiement en ligne : la boutique vous recontacte pour confirmer la disponibilité, le prix et l’horaire.', 'No online payment: the store contacts you to confirm availability, price and time.' ); ?></p>
+		<label class="consent"><input type="checkbox" name="consent" value="1" required> <?php sm_e( 'J’accepte que mes coordonnées soient transmises à cette boutique pour qu’elle me réponde.', 'I agree that my details are sent to this store so it can reply.' ); ?></label>
+		<?php echo smt_field_error( 'sm_enquiry', 'consent' ); // phpcs:ignore ?>
+		<button class="btn btn--primary btn--lg" type="submit">
+			<span data-for="order"><?php sm_e( 'Envoyer la commande', 'Send the order' ); ?></span>
+			<span data-for="booking"><?php sm_e( 'Demander la réservation', 'Request the booking' ); ?></span>
+			<span data-for="contact"><?php sm_e( 'Envoyer le message', 'Send the message' ); ?></span>
+		</button>
+	</form>
+	<?php
+}
+
+/** Monogram for a store without a logo. */
+function smt_monogram( string $name ): string {
+	$words = preg_split( '/[\s\-]+/u', trim( preg_replace( '/[^\p{L}\p{N}\s\-]/u', '', $name ) ) );
+	$out   = '';
+	foreach ( array_slice( array_filter( $words ), 0, 2 ) as $w ) {
+		$out .= mb_strtoupper( mb_substr( $w, 0, 1 ) );
+	}
+	return '' !== $out ? $out : '★';
 }

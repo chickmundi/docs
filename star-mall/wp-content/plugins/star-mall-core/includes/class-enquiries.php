@@ -28,6 +28,8 @@ final class Enquiries {
 			'service' => array( 'Service', 'Service' ),
 			'event'   => array( 'Inscription événement', 'Event registration' ),
 			'promotion' => array( 'Promotion', 'Promotion' ),
+			'order'   => array( 'Commande', 'Order' ),
+			'booking' => array( 'Réservation', 'Booking' ),
 		);
 		return isset( $l[ $t ] ) ? sm_t( $l[ $t ][0], $l[ $t ][1] ) : $t;
 	}
@@ -50,7 +52,11 @@ final class Enquiries {
 		if ( false === $phone ) {
 			$errors['phone'] = sm_t( 'Numéro camerounais attendu.', 'Cameroon number expected.' );
 		}
-		if ( mb_strlen( $msg ) < 5 ) {
+		$kind = in_array( $in['type'] ?? '', array( 'order', 'booking' ), true ) ? (string) $in['type'] : '';
+		if ( $kind ) {
+			$details = self::request_details( $kind, $in, $errors );
+			$msg     = trim( $details . ( '' !== $msg ? "\n\n" . $msg : '' ) );
+		} elseif ( mb_strlen( $msg ) < 5 ) {
 			$errors['message'] = sm_t( 'Écrivez votre message.', 'Write your message.' );
 		}
 		if ( empty( $in['consent'] ) ) {
@@ -75,7 +81,11 @@ final class Enquiries {
 		if ( $errors ) {
 			throw new Validation_Error( $errors );
 		}
-		$type = in_array( $in['type'] ?? '', array( 'contact', 'product', 'service', 'event', 'promotion' ), true ) ? $in['type'] : ( $ref_type ? $ref_type : 'contact' );
+		$type = in_array( $in['type'] ?? '', array( 'contact', 'product', 'service', 'event', 'promotion', 'order', 'booking' ), true ) ? $in['type'] : ( $ref_type ? $ref_type : 'contact' );
+		if ( $kind && ! $store_id ) {
+			$errors['store'] = sm_t( 'Boutique introuvable.', 'Store not found.' );
+			throw new Validation_Error( $errors );
+		}
 		global $wpdb;
 		$now = current_time( 'mysql', true );
 		$wpdb->insert(
@@ -112,6 +122,56 @@ final class Enquiries {
 			Notifications::to_mall( $msg_data + array( 'link' => home_url( '/mall-management/enquiries/' ) ) );
 		}
 		return $id;
+	}
+
+	/**
+	 * Order or table-booking request: validated details turned into the first lines
+	 * of the message the store receives (no payment, the store confirms).
+	 */
+	private static function request_details( string $kind, array $in, array &$errors ): string {
+		$tz    = new \DateTimeZone( 'Africa/Douala' );
+		$date  = sanitize_text_field( $in['date'] ?? '' );
+		$time  = sanitize_text_field( $in['time'] ?? '' );
+		$when  = null;
+		if ( '' === $date ) {
+			$errors['date'] = 'booking' === $kind ? sm_t( 'Choisissez une date.', 'Choose a date.' ) : '';
+		} else {
+			$when = \DateTime::createFromFormat( 'Y-m-d H:i', $date . ' ' . ( preg_match( '/^\d{2}:\d{2}$/', $time ) ? $time : '12:00' ), $tz );
+			$today = new \DateTime( 'today', $tz );
+			if ( ! $when || $when < $today ) {
+				$errors['date'] = sm_t( 'Choisissez une date à venir.', 'Choose an upcoming date.' );
+			} elseif ( $when > ( clone $today )->modify( '+90 days' ) ) {
+				$errors['date'] = sm_t( 'Date trop lointaine (90 jours maximum).', 'Date too far ahead (90 days maximum).' );
+			}
+		}
+		if ( 'booking' === $kind && ! preg_match( '/^\d{2}:\d{2}$/', $time ) ) {
+			$errors['time'] = sm_t( 'Choisissez une heure.', 'Choose a time.' );
+		}
+		$errors = array_filter( $errors );
+		$lines  = array();
+		$fmt    = static fn( \DateTime $d ): string => wp_date( 'l j F Y', $d->getTimestamp(), $d->getTimezone() );
+		if ( 'booking' === $kind ) {
+			$guests = (int) ( $in['guests'] ?? 0 );
+			if ( $guests < 1 || $guests > 30 ) {
+				$errors['guests'] = sm_t( 'Entre 1 et 30 personnes.', 'Between 1 and 30 people.' );
+			}
+			$lines[] = sm_t( 'Demande de réservation', 'Booking request' ) . ' : ' . sprintf( sm_t( '%d personne(s)', '%d guest(s)' ), max( 0, $guests ) );
+		} else {
+			$qty  = (int) ( $in['qty'] ?? 1 );
+			$pid  = (int) ( $in['ref_id'] ?? 0 );
+			$item = $pid && Post_Types::PRODUCT === get_post_type( $pid ) && 'publish' === get_post_status( $pid ) ? sm_field( $pid, 'title' ) : sanitize_text_field( $in['subject'] ?? '' );
+			if ( $qty < 1 || $qty > 99 ) {
+				$errors['qty'] = sm_t( 'Quantité entre 1 et 99.', 'Quantity between 1 and 99.' );
+			}
+			if ( '' === $item ) {
+				$errors['ref_id'] = sm_t( 'Choisissez un article.', 'Choose an item.' );
+			}
+			$lines[] = sm_t( 'Demande de commande', 'Order request' ) . ' : ' . max( 0, $qty ) . ' × ' . $item;
+		}
+		if ( $when ) {
+			$lines[] = ( 'booking' === $kind ? sm_t( 'Le', 'On' ) : sm_t( 'Retrait souhaité le', 'Pick-up wanted on' ) ) . ' ' . $fmt( $when ) . ( preg_match( '/^\d{2}:\d{2}$/', $time ) ? ' ' . sm_t( 'à', 'at' ) . ' ' . $time : '' );
+		}
+		return implode( "\n", $lines );
 	}
 
 	/** Enquiries of the current tenant's store. */
