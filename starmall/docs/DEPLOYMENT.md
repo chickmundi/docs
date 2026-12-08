@@ -11,6 +11,8 @@
 | `STAR_ASSISTANT_MODEL` | with the key | The Claude model ID the assistant uses. Pick a current one from Anthropic's model overview at docs.claude.com. If either AI variable is empty, the assistant runs in rule-based mode. |
 | `SEED_ADMIN_EMAIL` | for `npm run seed` | Email of the first super administrator. |
 | `SEED_ADMIN_PASSWORD` | for `npm run seed` | Its initial password. If empty, a random one is generated and printed once. |
+| `AUTO_SEED` | no | `base` or `demo`: seed on first start when the database has no users (hosts without a shell). `demo` loads demo accounts and content: previews only. |
+| `DEMO_PASSWORD` | with `AUTO_SEED=demo` | Password of the demo accounts. Required for `AUTO_SEED=demo`; use a private value on any public preview. |
 | `COOKIE_SECURE` | no | Set to `false` only to test a production build over plain HTTP. |
 
 Copy `.env.example` to `.env.local` (development) or set these variables in the host's environment (production). Never commit real values.
