@@ -67,6 +67,7 @@ wp starmall demo clean --yes
 
 - [ ] Final domain chosen and pointed; HTTPS valid; `siteurl` and `home` updated (`wp search-replace` from the preview URL).
 - [ ] `wp starmall demo clean --yes` run; no `[DÉMO]` content left (`wp post list --meta_key=_sm_demo`).
+- [ ] Homepage sample offer ("Exemple d’offre" in the new-store spotlight) turned off: `add_filter( 'smt_spotlight_sample', '__return_false' );` or a real offer published for the store.
 - [ ] "Discourage search engines" unticked; `/robots.txt` lists the sitemap.
 - [ ] Opening hours, address, phone confirmed by the mall; hours marked confirmed.
 - [ ] Legal notice and privacy policy written and approved by the operator.

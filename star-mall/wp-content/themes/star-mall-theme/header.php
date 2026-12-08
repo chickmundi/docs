@@ -32,7 +32,7 @@ $smt_other = 'en' === sm_lang() ? 'fr' : 'en';
 <header class="site-header" data-header>
 	<div class="site-header__inner">
 		<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( sm_t( 'STAR Mall, accueil', 'STAR Mall, home' ) ); ?>">
-			<span class="brand__star">STAR</span><span class="brand__mall">Mall</span>
+			<?php smt_logo(); ?>
 		</a>
 		<nav class="site-nav" id="site-nav" aria-label="<?php sm_e( 'Navigation principale', 'Main navigation' ); ?>">
 			<ul>

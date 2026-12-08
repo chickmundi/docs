@@ -4,6 +4,22 @@
 
 	var cfg = window.SMT || {};
 	var doc = document;
+	doc.documentElement.classList.add('js');
+
+	/* ------------------------------------------------------ Reveal on scroll */
+	var reveals = doc.querySelectorAll('[data-reveal]');
+	if (reveals.length) {
+		if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			var io = new IntersectionObserver(function (entries) {
+				entries.forEach(function (en) {
+					if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+				});
+			}, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+			reveals.forEach(function (el) { io.observe(el); });
+		} else {
+			reveals.forEach(function (el) { el.classList.add('is-in'); });
+		}
+	}
 
 	/* ---------------------------------------------------------------- Header */
 	var header = doc.querySelector('[data-header]');

@@ -13,7 +13,7 @@ $smt_wa    = (string) Settings::get( 'whatsapp' );
 <footer class="site-footer">
 	<div class="wrap site-footer__grid">
 		<div class="site-footer__brand">
-			<a class="brand brand--footer" href="<?php echo esc_url( home_url( '/' ) ); ?>"><span class="brand__star">STAR</span><span class="brand__mall">Mall</span></a>
+			<a class="brand brand--footer" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php smt_logo( 'brand__logo', false ); ?></a>
 			<p><?php echo esc_html( Settings::localized( 'tagline' ) ); ?></p>
 			<?php smt_social_links( 'social social--footer' ); ?>
 		</div>

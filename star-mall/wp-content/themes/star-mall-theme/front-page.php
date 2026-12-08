@@ -27,6 +27,15 @@ $merge = static function ( array $placed, array $rest, int $limit ): array {
 	return array_slice( $ids, 0, $limit );
 };
 
+/** New sections are on unless switched off explicitly in the settings. */
+$on_default = static function ( string $k ): bool {
+	$sections = (array) Settings::get( 'home_sections', array() );
+	return ! array_key_exists( $k, $sections ) || ! empty( $sections[ $k ] );
+};
+
+$events     = $on( 'events' ) ? $merge( Placements::active_ids( 'home_events', 'event' ), Events::query( 'upcoming', '', 6 ), 4 ) : array();
+$all_stores = array_map( array( Stores::class, 'card' ), Stores::query_public() );
+
 get_header();
 ?>
 <main id="main">
@@ -48,7 +57,11 @@ get_header();
 			<p class="hero__text"><?php echo esc_html( Settings::localized( 'hero_text' ) ); ?></p>
 			<div class="hero__actions">
 				<a class="btn btn--primary btn--lg" href="<?php echo esc_url( home_url( '/stores/' ) ); ?>"><?php sm_e( 'Explorer les boutiques', 'Explore the stores' ); ?></a>
-				<a class="btn btn--glass btn--lg" href="<?php echo esc_url( home_url( '/events/' ) ); ?>"><?php sm_e( 'Que se passe-t-il aujourd’hui ?', 'What’s on today?' ); ?></a>
+				<?php if ( $events ) : ?>
+					<a class="btn btn--glass btn--lg" href="<?php echo esc_url( home_url( '/events/' ) ); ?>"><?php sm_e( 'Que se passe-t-il aujourd’hui ?', 'What’s on today?' ); ?></a>
+				<?php else : ?>
+					<a class="btn btn--glass btn--lg" href="<?php echo esc_url( home_url( '/offers/' ) ); ?>"><?php sm_e( 'Voir les offres du moment', 'See current offers' ); ?></a>
+				<?php endif; ?>
 			</div>
 			<?php
 			// Main highlight booked in Mall management → Placements (first live object wins).
@@ -78,16 +91,78 @@ get_header();
 		</div>
 	</section>
 
-	<?php if ( $on( 'discover' ) ) : ?>
+	<?php if ( $on( 'brands' ) && $all_stores ) : ?>
+	<section class="marquee" aria-labelledby="marquee-title">
+		<h2 class="sr-only" id="marquee-title"><?php sm_e( 'Nos enseignes', 'Our brands' ); ?></h2>
+		<ul class="sr-only">
+			<?php foreach ( $all_stores as $c ) : ?>
+				<li><a href="<?php echo esc_url( $c['url'] ); ?>"><?php echo esc_html( $c['name'] ); ?></a></li>
+			<?php endforeach; ?>
+		</ul>
+		<?php
+		$rows = array(
+			array( 'marquee__row marquee__row--blue', $all_stores ),
+			array( 'marquee__row marquee__row--light marquee__row--reverse', array_reverse( $all_stores ) ),
+		);
+		foreach ( $rows as $row ) :
+			?>
+			<div class="<?php echo esc_attr( $row[0] ); ?>" aria-hidden="true">
+				<div class="marquee__track">
+					<?php for ( $copy = 0; $copy < 2; $copy++ ) : ?>
+						<ul class="marquee__group">
+							<?php foreach ( $row[1] as $i => $c ) : ?>
+								<li>
+									<a class="marquee__item<?php echo $i % 2 ? ' is-outline' : ''; ?>" href="<?php echo esc_url( $c['url'] ); ?>" tabindex="-1">
+										<?php if ( $c['logo'] ) : ?><img src="<?php echo esc_url( $c['logo'] ); ?>" alt="" loading="lazy"><?php else : ?><?php echo esc_html( $c['name'] ); ?><?php endif; ?>
+									</a>
+									<?php echo smt_icon( 'sparkle' ); // phpcs:ignore ?>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endfor; ?>
+				</div>
+			</div>
+		<?php endforeach; ?>
+	</section>
+	<?php endif; ?>
+
+	<?php
+	if ( $on( 'discover' ) ) :
+		$cat_count = count( get_terms( array( 'taxonomy' => 'sm_store_cat', 'hide_empty' => true, 'fields' => 'ids' ) ) );
+		$img       = SMT_URL . '/assets/img/';
+		?>
 	<section class="section discover" aria-labelledby="discover-title">
 		<div class="wrap discover__grid">
-			<h2 class="t-display-s" id="discover-title"><?php echo esc_html( Settings::localized( 'about_title' ) ); ?></h2>
-			<div class="discover__text">
+			<div class="discover__media" data-reveal>
+				<picture class="discover__main">
+					<source type="image/webp" srcset="<?php echo esc_url( $img . 'about-facade-520.webp' ); ?> 520w, <?php echo esc_url( $img . 'about-facade-900.webp' ); ?> 900w" sizes="(min-width: 960px) 520px, 92vw">
+					<img src="<?php echo esc_url( $img . 'about-facade-900.jpg' ); ?>" width="900" height="870" alt="<?php sm_e( 'L’entrée principale de STAR Mall, avec SPAR, Censa Coffee et Cold Stone', 'The main entrance of STAR Mall, with SPAR, Censa Coffee and Cold Stone' ); ?>" loading="lazy">
+				</picture>
+				<picture class="discover__detail">
+					<source type="image/webp" srcset="<?php echo esc_url( $img . 'about-detail-560.webp' ); ?>">
+					<img src="<?php echo esc_url( $img . 'about-detail-560.jpg' ); ?>" width="560" height="365" alt="" loading="lazy">
+				</picture>
+				<div class="discover__stat">
+					<strong><?php echo (int) count( $all_stores ); ?></strong>
+					<span><?php sm_e( 'enseignes', 'brands' ); ?><br><?php printf( esc_html( sm_t( 'dans %d univers', 'across %d worlds' ) ), (int) $cat_count ); ?></span>
+				</div>
+				<svg class="discover__seal" viewBox="0 0 120 120" aria-hidden="true">
+					<defs><path id="seal-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+					<text><textPath href="#seal-circle">STAR MALL ✦ YAOUNDÉ ✦ BASTOS ✦ </textPath></text>
+					<path class="discover__seal-star" d="M60 44c.9 7.1 4.5 10.7 11.6 11.6-7.1.9-10.7 4.5-11.6 11.6-.9-7.1-4.5-10.7-11.6-11.6 7.1-.9 10.7-4.5 11.6-11.6Z"/>
+				</svg>
+				<?php if ( Settings::get( 'hero_image_is_render' ) ) : ?>
+					<span class="discover__credit"><?php sm_e( 'Illustration', 'Illustration' ); ?></span>
+				<?php endif; ?>
+			</div>
+			<div class="discover__text" data-reveal>
+				<p class="eyebrow"><?php echo smt_icon( 'sparkle' ); // phpcs:ignore ?><?php sm_e( 'Bienvenue à STAR Mall', 'Welcome to STAR Mall' ); ?></p>
+				<h2 class="t-display-s" id="discover-title"><?php echo esc_html( Settings::localized( 'about_title' ) ); ?></h2>
 				<p class="lede"><?php echo esc_html( Settings::localized( 'about_text' ) ); ?></p>
 				<ul class="pillars">
-					<li><a href="<?php echo esc_url( home_url( '/stores/' ) ); ?>"><strong><?php sm_e( 'Shopping', 'Shopping' ); ?></strong><span><?php sm_e( 'Mode, électronique, voyage, supermarché', 'Fashion, electronics, travel, supermarket' ); ?></span></a></li>
-					<li><a href="<?php echo esc_url( home_url( '/dining/' ) ); ?>"><strong><?php sm_e( 'Gastronomie', 'Dining' ); ?></strong><span><?php sm_e( 'Boulangerie, cafés, glaces et desserts', 'Bakery, cafés, ice cream and desserts' ); ?></span></a></li>
-					<li><a href="<?php echo esc_url( home_url( '/events/' ) ); ?>"><strong><?php sm_e( 'Art de vivre', 'Lifestyle' ); ?></strong><span><?php sm_e( 'Animations, lancements et rendez-vous', 'Activities, launches and gatherings' ); ?></span></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/stores/' ) ); ?>"><em>01</em><strong><?php sm_e( 'Shopping', 'Shopping' ); ?></strong><span><?php sm_e( 'Mode, électronique, voyage, supermarché', 'Fashion, electronics, travel, supermarket' ); ?></span><?php echo smt_icon( 'arrow' ); // phpcs:ignore ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/dining/' ) ); ?>"><em>02</em><strong><?php sm_e( 'Gastronomie', 'Dining' ); ?></strong><span><?php sm_e( 'Boulangerie, cafés, glaces et desserts', 'Bakery, cafés, ice cream and desserts' ); ?></span><?php echo smt_icon( 'arrow' ); // phpcs:ignore ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/offers/' ) ); ?>"><em>03</em><strong><?php sm_e( 'Art de vivre', 'Lifestyle' ); ?></strong><span><?php sm_e( 'Offres, lancements et rendez-vous', 'Offers, launches and gatherings' ); ?></span><?php echo smt_icon( 'arrow' ); // phpcs:ignore ?></a></li>
 				</ul>
 			</div>
 		</div>
@@ -96,8 +171,8 @@ get_header();
 
 	<?php
 	if ( $on( 'stores' ) ) :
-		$ids  = $merge( Placements::active_ids( 'home_stores', 'store' ), Stores::query_public( array( 'featured' => 1 ) ), 8 );
-		$ids  = $ids ? $ids : wp_list_pluck( Stores::query_public( array( 'limit' => 8 ) ), 'ID' );
+		// Featured stores first, then the others, so the grid fills whole rows (10 = 5 × 2 or 2 × 5).
+		$ids  = $merge( array_merge( Placements::active_ids( 'home_stores', 'store' ), Stores::query_public( array( 'featured' => 1 ) ) ), Stores::query_public(), 10 );
 		$cats = get_terms( array( 'taxonomy' => 'sm_store_cat', 'hide_empty' => true ) );
 		?>
 	<section class="section stores-home" aria-labelledby="stores-title">
@@ -116,38 +191,89 @@ get_header();
 	<?php endif; ?>
 
 	<?php
-	if ( $on( 'promotions' ) ) :
-		$promos = $merge( Placements::active_ids( 'home_promotions', 'promotion' ), array_merge( Promotions::active( array( 'featured' => 1 ) ), Promotions::active( array( 'limit' => 8 ) ) ), 4 );
-		$promos = array_values( array_filter( $promos, array( Promotions::class, 'is_live' ) ) );
+	/*
+	 * Newest store spotlight. The store is chosen with the `smt_spotlight_store` filter
+	 * (slug, default Maison Kayser). Its live offer is shown; with none, a sample offer
+	 * labelled "Exemple" shows the layout. Turn the sample off with
+	 * add_filter( 'smt_spotlight_sample', '__return_false' ) before launch.
+	 */
+	$spot_post = $on_default( 'spotlight' ) ? get_page_by_path( (string) apply_filters( 'smt_spotlight_store', 'maison-kayser' ), OBJECT, Post_Types::STORE ) : null;
+	if ( $spot_post && 'publish' === $spot_post->post_status ) :
+		$spot       = Stores::card( $spot_post );
+		$spot_promo = Promotions::active( array( 'store_id' => $spot['id'], 'limit' => 1 ) );
+		$spot_promo = $spot_promo ? Promotions::card( $spot_promo[0] ) : null;
+		$sample     = ! $spot_promo && apply_filters( 'smt_spotlight_sample', true );
+		$spot_text  = $spot['excerpt'] ? $spot['excerpt'] : sm_t( 'Boulangerie artisanale d’inspiration parisienne : pains au levain, viennoiseries dorées et pâtisseries fines, à déguster sur place ou à emporter.', 'Parisian-inspired artisan bakery: sourdough breads, golden pastries and fine cakes, to enjoy in or take away.' );
 		?>
-	<section class="section section--stone promos-home" aria-labelledby="promos-title">
-		<div class="wrap">
-			<?php smt_section_head( sm_t( 'Offres du moment', 'Current offers' ), sm_t( 'Voir toutes les offres', 'See all offers' ), home_url( '/offers/' ), 'promos-title' ); ?>
-			<?php if ( $promos ) : ?>
-				<div class="promo-grid">
-					<?php foreach ( $promos as $id ) { smt_promo_card( Promotions::card( $id ) ); } ?>
+	<section class="section spotlight" aria-labelledby="spotlight-title">
+		<div class="wrap spotlight__grid">
+			<div class="spotlight__card" data-reveal>
+				<p class="spotlight__badge"><span class="pulse" aria-hidden="true"></span><?php sm_e( 'Nouvelle boutique', 'New store' ); ?></p>
+				<p class="spotlight__kicker"><?php sm_e( 'Dernière arrivée à STAR Mall', 'Latest arrival at STAR Mall' ); ?></p>
+				<h2 class="spotlight__name" id="spotlight-title"><?php echo esc_html( $spot['name'] ); ?></h2>
+				<?php if ( $spot['category'] ) : ?><p class="spotlight__cat"><?php echo esc_html( $spot['category'] ); ?></p><?php endif; ?>
+				<p class="spotlight__text"><?php echo esc_html( $spot_text ); ?></p>
+				<div class="spotlight__actions">
+					<a class="btn btn--cream" href="<?php echo esc_url( $spot['url'] ); ?>"><?php sm_e( 'Découvrir la boutique', 'Visit the store' ); ?><?php echo smt_icon( 'arrow' ); // phpcs:ignore ?></a>
 				</div>
-			<?php else : ?>
-				<p class="empty-line"><?php sm_e( 'Aucune offre en cours pour le moment. Inscrivez-vous à la newsletter pour être prévenu(e) des prochaines.', 'No offers running right now. Join the newsletter to hear about the next ones.' ); ?> <a href="#newsletter"><?php sm_e( 'S’inscrire', 'Subscribe' ); ?></a></p>
+				<span class="spotlight__word" aria-hidden="true"><?php echo esc_html( $spot['name'] ); ?></span>
+			</div>
+
+			<?php if ( $spot_promo || $sample ) : ?>
+				<?php
+				$t = $spot_promo ? array(
+					'url'   => $spot_promo['url'],
+					'big'   => $spot_promo['highlight'] ? $spot_promo['highlight'] : $spot_promo['type'],
+					'title' => $spot_promo['title'],
+					'meta'  => $spot_promo['end'] ? sprintf( sm_t( 'Jusqu’au %s', 'Until %s' ), sm_date( $spot_promo['end'], 'd M' ) ) : '',
+				) : array(
+					'url'   => $spot['url'],
+					'big'   => '-20 %',
+					'title' => sm_t( 'Formule petit-déjeuner : café + viennoiserie', 'Breakfast deal: coffee + pastry' ),
+					'meta'  => sm_t( 'Du lundi au vendredi, de 7 h à 10 h', 'Monday to Friday, 7 to 10 am' ),
+				);
+				?>
+				<a class="ticket<?php echo $sample ? ' ticket--sample' : ''; ?>" href="<?php echo esc_url( $t['url'] ); ?>" data-reveal<?php echo $spot_promo ? ' data-track="promo_click" data-type="promotion" data-id="' . (int) $spot_promo['id'] . '"' : ''; ?>>
+					<?php if ( $sample ) : ?><span class="ticket__sample"><?php sm_e( 'Exemple d’offre', 'Sample offer' ); ?></span><?php endif; ?>
+					<span class="ticket__top">
+						<span class="ticket__label"><?php echo smt_icon( 'sparkle' ); // phpcs:ignore ?><?php sm_e( 'Offre de bienvenue', 'Welcome offer' ); ?></span>
+						<span class="ticket__big"><?php echo esc_html( $t['big'] ); ?></span>
+					</span>
+					<span class="ticket__body">
+						<span class="ticket__store"><?php echo esc_html( $spot['name'] ); ?></span>
+						<span class="ticket__title"><?php echo esc_html( $t['title'] ); ?></span>
+						<?php if ( $t['meta'] ) : ?><span class="ticket__meta"><?php echo smt_icon( 'clock' ); // phpcs:ignore ?><?php echo esc_html( $t['meta'] ); ?></span><?php endif; ?>
+						<span class="ticket__cta"><?php echo $spot_promo ? esc_html( sm_t( 'Voir l’offre', 'See the offer' ) ) : esc_html( sm_t( 'Voir la boutique', 'See the store' ) ); ?><?php echo smt_icon( 'arrow' ); // phpcs:ignore ?></span>
+					</span>
+				</a>
 			<?php endif; ?>
 		</div>
 	</section>
 	<?php endif; ?>
 
 	<?php
-	if ( $on( 'events' ) ) :
-		$events = $merge( Placements::active_ids( 'home_events', 'event' ), Events::query( 'upcoming', '', 6 ), 4 );
+	$promos = $on( 'promotions' ) ? $merge( Placements::active_ids( 'home_promotions', 'promotion' ), array_merge( Promotions::active( array( 'featured' => 1 ) ), Promotions::active( array( 'limit' => 8 ) ) ), 4 ) : array();
+	$promos = array_values( array_filter( $promos, array( Promotions::class, 'is_live' ) ) );
+	// With no live offer the section is hidden: the spotlight and the newsletter cover it.
+	if ( $promos ) :
 		?>
+	<section class="section section--stone promos-home" aria-labelledby="promos-title">
+		<div class="wrap">
+			<?php smt_section_head( sm_t( 'Offres du moment', 'Current offers' ), sm_t( 'Voir toutes les offres', 'See all offers' ), home_url( '/offers/' ), 'promos-title' ); ?>
+			<div class="promo-grid">
+				<?php foreach ( $promos as $id ) { smt_promo_card( Promotions::card( $id ) ); } ?>
+			</div>
+		</div>
+	</section>
+	<?php endif; ?>
+
+	<?php if ( $events ) : ?>
 	<section class="section events-home" aria-labelledby="events-title">
 		<div class="wrap">
 			<?php smt_section_head( sm_t( 'Événements à venir', 'Upcoming events' ), sm_t( 'Tous les événements', 'All events' ), home_url( '/events/' ), 'events-title' ); ?>
-			<?php if ( $events ) : ?>
-				<div class="event-list">
-					<?php foreach ( $events as $id ) { smt_event_row( Events::card( $id ) ); } ?>
-				</div>
-			<?php else : ?>
-				<p class="empty-line"><?php sm_e( 'Le programme des prochaines animations sera publié ici.', 'The programme of upcoming activities will be published here.' ); ?></p>
-			<?php endif; ?>
+			<div class="event-list">
+				<?php foreach ( $events as $id ) { smt_event_row( Events::card( $id ) ); } ?>
+			</div>
 		</div>
 	</section>
 	<?php endif; ?>
@@ -172,21 +298,6 @@ get_header();
 			<ul class="dining-list">
 				<?php foreach ( $dining as $d ) : ?>
 					<li><a href="<?php echo esc_url( $d['url'] ); ?>"><span class="dining-list__name"><?php echo esc_html( $d['name'] ); ?></span><span class="dining-list__cat"><?php echo esc_html( $d['category'] ); ?></span></a></li>
-				<?php endforeach; ?>
-			</ul>
-		</div>
-	</section>
-	<?php endif; ?>
-
-	<?php if ( $on( 'brands' ) ) : ?>
-	<section class="section brands-home" aria-labelledby="brands-title">
-		<div class="wrap">
-			<?php smt_section_head( sm_t( 'Les enseignes', 'Our brands' ), '', '', 'brands-title' ); ?>
-			<ul class="brand-wall">
-				<?php foreach ( Stores::query_public() as $s ) : $c = Stores::card( $s ); ?>
-					<li><a href="<?php echo esc_url( $c['url'] ); ?>">
-						<?php if ( $c['logo'] ) : ?><img src="<?php echo esc_url( $c['logo'] ); ?>" alt="<?php echo esc_attr( $c['name'] ); ?>" loading="lazy"><?php else : ?><span><?php echo esc_html( $c['name'] ); ?></span><?php endif; ?>
-					</a></li>
 				<?php endforeach; ?>
 			</ul>
 		</div>

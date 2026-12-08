@@ -20,6 +20,7 @@ function smt_icon( string $name ): string {
 		'globe'     => '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17" fill="none" stroke="currentColor" stroke-width="1.6"/>',
 		'mail'      => '<rect x="3.5" y="5.5" width="17" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 6.5 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6"/>',
 		'arrow'     => '<path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'sparkle'   => '<path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5Z" fill="currentColor"/>',
 		'search'    => '<circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
 		'instagram' => '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/>',
 		'facebook'  => '<path d="M14 8.5h2.5V5H14a4 4 0 0 0-4 4v2H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V9.5a1 1 0 0 1 1-1Z" fill="currentColor"/>',
@@ -38,6 +39,16 @@ function smt_section_head( string $title, string $link_label = '', string $link_
 		echo '<a class="link-more" href="' . esc_url( $link_url ) . '">' . esc_html( $link_label ) . smt_icon( 'arrow' ) . '</a>'; // phpcs:ignore -- icon is static markup.
 	}
 	echo '</div>';
+}
+
+/** STAR Mall logo (theme asset). */
+function smt_logo( string $class = 'brand__logo', bool $eager = true ): void {
+	printf(
+		'<picture><source srcset="%1$s.webp" type="image/webp"><img class="%2$s" src="%1$s.png" width="560" height="278" alt="STAR Mall"%3$s></picture>',
+		esc_url( SMT_URL . '/assets/img/logo-star-mall' ),
+		esc_attr( $class ),
+		$eager ? ' fetchpriority="high"' : ' loading="lazy"'
+	);
 }
 
 /** Default hero picture (theme asset) or the image chosen in mall settings. */
