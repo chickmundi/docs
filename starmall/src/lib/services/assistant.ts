@@ -352,14 +352,15 @@ const SCHEMA = {
   },
 } as const;
 
+/** The AI layer is used only when both the key and the model are configured on the server. */
 export function aiConfigured() {
-  return !!process.env.ANTHROPIC_API_KEY;
+  return !!process.env.ANTHROPIC_API_KEY && !!process.env.STAR_ASSISTANT_MODEL;
 }
 
 async function claudeAnswer(history: ChatMessage[], question: string, locale: Locale, snap: Snapshot): Promise<AssistantReply | null> {
   const { default: Anthropic } = await import("@anthropic-ai/sdk");
   const client = new Anthropic({ timeout: 30_000, maxRetries: 1 });
-  const model = process.env.STAR_ASSISTANT_MODEL || "claude-opus-5-5";
+  const model = process.env.STAR_ASSISTANT_MODEL as string;
   const request = {
     model,
     max_tokens: 2000,

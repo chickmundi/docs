@@ -31,7 +31,7 @@ export default async function Config() {
         <section className="panel">
           <h2>État du système</h2>
           <ul className="list-plain small">
-            <li>Assistant : {aiConfigured() ? "modèle d'IA connecté (clé côté serveur)" : "mode règles (aucune clé d'IA configurée) — réponses fondées sur les données du site"}</li>
+            <li>Assistant : {aiConfigured() ? "modèle d'IA connecté (clé côté serveur)" : "mode règles (clé ou modèle d'IA non configuré) — réponses fondées sur les données du site"}</li>
             <li>Base de données : {databasePath()}</li>
             <li>Envoi d&apos;e-mails : aucun fournisseur configuré — les messages sont conservés dans la file ci-dessous.</li>
           </ul>

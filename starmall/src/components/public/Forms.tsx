@@ -22,7 +22,7 @@ export function NewsletterForm({ locale, d: nl, consentText }: { locale: Locale;
           {d.newsletter.email}
         </label>
         <input id="nl-email" name="email" type="email" required autoComplete="email" placeholder={d.newsletter.email} aria-invalid={!!state?.fields?.email} />
-        <button className="btn btn-amber" disabled={pending}>
+        <button type="submit" className="btn btn-amber" disabled={pending}>
           {d.newsletter.subscribe}
         </button>
       </div>
@@ -89,7 +89,7 @@ export function EnquiryForm({ locale, d: c, tenantSlug, defaultSubject }: { loca
         </p>
       )}
       <div>
-        <button className="btn btn-primary" disabled={pending}>
+        <button type="submit" className="btn btn-primary" disabled={pending}>
           {d.contact.send}
         </button>
       </div>
