@@ -4,6 +4,7 @@
  * live offers (approved, started, not ended), see Promotions::filter_archive().
  */
 
+use StarMall\Placements;
 use StarMall\Promotions;
 
 defined( 'ABSPATH' ) || exit;
@@ -37,9 +38,19 @@ get_header();
 		<div class="page-body">
 			<?php
 			$smt_cards = array();
+			$smt_seen  = array();
+			// Offers placed on "Offers page — top" come first (first page, all types only).
+			if ( ! $smt_term && ! is_paged() ) {
+				foreach ( Placements::active_ids( 'offers_top', 'promotion' ) as $pid ) {
+					if ( Promotions::is_live( $pid ) && ! isset( $smt_seen[ $pid ] ) ) {
+						$smt_cards[]       = Promotions::card( $pid );
+						$smt_seen[ $pid ] = true;
+					}
+				}
+			}
 			while ( have_posts() ) {
 				the_post();
-				if ( Promotions::store_is_active( get_post() ) ) {
+				if ( Promotions::store_is_active( get_post() ) && ! isset( $smt_seen[ get_the_ID() ] ) ) {
 					$smt_cards[] = Promotions::card( get_post() );
 				}
 			}

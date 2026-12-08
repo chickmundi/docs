@@ -242,17 +242,16 @@ final class Router {
 				'products'   => array( sm_t( 'Produits & services', 'Products & services' ), 'sm_tenant_products', 0 ),
 				'promotions' => array( sm_t( 'Promotions', 'Promotions' ), 'sm_tenant_promotions', 0 ),
 				'events'     => array( sm_t( 'Animations', 'Activities' ), 'sm_tenant_events', 0 ),
-				'enquiries'  => array( sm_t( 'Demandes', 'Enquiries' ), 'sm_tenant_enquiries', Enquiries::count_new( $sid ) ),
+				'enquiries'  => array( sm_t( 'Demandes', 'Enquiries' ), 'sm_tenant_enquiries', static fn() => Enquiries::count_new( $sid ) ),
 				'team'       => array( sm_t( 'Équipe', 'Team' ), 'sm_tenant_team', 0 ),
 			);
 		} else {
-			$counts = Promotions::counts();
-			$items  = array(
+			$items = array(
 				'dashboard'    => array( sm_t( 'Tableau de bord', 'Dashboard' ), 'sm_access_management', 0 ),
 				'tenants'      => array( sm_t( 'Boutiques', 'Stores' ), 'sm_manage_tenants', 0 ),
-				'applications' => array( sm_t( 'Candidatures', 'Applications' ), 'sm_manage_tenants', count( Accounts::applications( 'pending' ) ) ),
-				'changes'      => array( sm_t( 'Modifications', 'Change requests' ), 'sm_manage_tenants', count( Stores::pending_changes() ) ),
-				'promotions'   => array( sm_t( 'Promotions', 'Promotions' ), 'sm_review_content', (int) ( $counts['pending'] ?? 0 ) ),
+				'applications' => array( sm_t( 'Candidatures', 'Applications' ), 'sm_manage_tenants', static fn() => count( Accounts::applications( 'pending' ) ) ),
+				'changes'      => array( sm_t( 'Modifications', 'Change requests' ), 'sm_manage_tenants', static fn() => count( Stores::pending_changes() ) ),
+				'promotions'   => array( sm_t( 'Promotions', 'Promotions' ), 'sm_review_content', static fn() => (int) ( Promotions::counts()['pending'] ?? 0 ) ),
 				'events'       => array( sm_t( 'Événements', 'Events' ), 'sm_review_content', 0 ),
 				'products'     => array( sm_t( 'Produits', 'Products' ), 'sm_review_content', 0 ),
 				'enquiries'    => array( sm_t( 'Demandes', 'Enquiries' ), 'sm_manage_enquiries', 0 ),
@@ -264,6 +263,12 @@ final class Router {
 				'settings'     => array( sm_t( 'Contenu & réglages', 'Content & settings' ), 'sm_manage_content', 0 ),
 			);
 		}
-		return array_filter( $items, static fn( $i ) => user_can( $u, $i[1] ) );
+		// Counts are computed only for sections this user may open: the services
+		// behind them enforce their own capability and refuse everyone else.
+		$items = array_filter( $items, static fn( $i ) => user_can( $u, $i[1] ) );
+		foreach ( $items as $k => $i ) {
+			$items[ $k ][2] = is_callable( $i[2] ) ? (int) call_user_func( $i[2] ) : (int) $i[2];
+		}
+		return $items;
 	}
 }

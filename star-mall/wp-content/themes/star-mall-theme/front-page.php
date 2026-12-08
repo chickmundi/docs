@@ -50,6 +50,31 @@ get_header();
 				<a class="btn btn--primary btn--lg" href="<?php echo esc_url( home_url( '/stores/' ) ); ?>"><?php sm_e( 'Explorer les boutiques', 'Explore the stores' ); ?></a>
 				<a class="btn btn--glass btn--lg" href="<?php echo esc_url( home_url( '/events/' ) ); ?>"><?php sm_e( 'Que se passe-t-il aujourd’hui ?', 'What’s on today?' ); ?></a>
 			</div>
+			<?php
+			// Main highlight booked in Mall management → Placements (first live object wins).
+			$smt_spot = null;
+			foreach ( array( 'promotion', 'event', 'store' ) as $smt_type ) {
+				foreach ( Placements::active_ids( 'home_hero', $smt_type ) as $smt_pid ) {
+					$ok = 'promotion' === $smt_type ? Promotions::is_live( $smt_pid ) : ( 'publish' === get_post_status( $smt_pid ) && ( 'event' !== $smt_type || 'past' !== Events::phase( get_post( $smt_pid ) ) ) );
+					if ( $ok ) {
+						$smt_spot = array( $smt_type, $smt_pid );
+						break 2;
+					}
+				}
+			}
+			if ( $smt_spot ) :
+				$smt_labels = array(
+					'promotion' => sm_t( 'Offre à la une', 'Featured offer' ),
+					'event'     => sm_t( 'À ne pas manquer', 'Don’t miss' ),
+					'store'     => sm_t( 'Boutique à la une', 'Featured store' ),
+				);
+				?>
+				<a class="hero__spot" href="<?php echo esc_url( get_permalink( $smt_spot[1] ) ); ?>"<?php echo 'promotion' === $smt_spot[0] ? ' data-track="promo_click" data-type="promotion" data-id="' . (int) $smt_spot[1] . '"' : ''; ?>>
+					<span class="hero__spot-label"><?php echo esc_html( $smt_labels[ $smt_spot[0] ] ); ?></span>
+					<span class="hero__spot-title"><?php echo esc_html( sm_field( $smt_spot[1], 'title' ) ); ?></span>
+					<?php echo smt_icon( 'arrow' ); // phpcs:ignore ?>
+				</a>
+			<?php endif; ?>
 		</div>
 	</section>
 

@@ -4,6 +4,7 @@
  * Filters work without JavaScript (GET); the search box also filters live.
  */
 
+use StarMall\Placements;
 use StarMall\Stores;
 
 defined( 'ABSPATH' ) || exit;
@@ -89,6 +90,20 @@ get_header();
 				?>
 				<a href="<?php echo esc_url( $smt_base ); ?>"><?php sm_e( 'Effacer les filtres', 'Clear filters' ); ?></a>
 			</p>
+		<?php endif; ?>
+
+		<?php
+		if ( $smt_term && ! $smt_q && ! $smt_letter && ! $smt_brand ) :
+			$smt_placed = array_values( array_filter( Placements::active_ids( 'category', 'store', (int) $smt_term->term_id ), static fn( $id ) => 'publish' === get_post_status( $id ) ) );
+			if ( $smt_placed ) :
+				?>
+			<section class="directory-featured" aria-labelledby="featured-title">
+				<h2 id="featured-title"><?php sm_e( 'À la une dans cette catégorie', 'Featured in this category' ); ?></h2>
+				<div class="store-grid">
+					<?php foreach ( $smt_placed as $id ) { smt_store_tile( Stores::card( $id ) ); } ?>
+				</div>
+			</section>
+			<?php endif; ?>
 		<?php endif; ?>
 
 		<?php

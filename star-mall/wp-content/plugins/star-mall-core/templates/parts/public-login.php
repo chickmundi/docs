@@ -68,11 +68,18 @@ get_header();
 								<option value="<?php echo (int) $tid; ?>" <?php selected( (string) $tid, Flash::old( 'sm_apply', 'category_id' ) ); ?>><?php echo esc_html( $tname ); ?></option>
 							<?php endforeach; ?>
 						</select>
+						<?php $err = Flash::field_error( 'sm_apply', 'category_id' ); ?>
+						<?php if ( $err ) : ?><p class="field__error"><?php echo esc_html( $err ); ?></p><?php endif; ?>
 					</div>
 					<div class="field">
 						<label for="ap-description"><?php sm_e( 'Présentez votre activité', 'Describe your business' ); ?></label>
-						<textarea id="ap-description" name="description" rows="4"><?php echo esc_textarea( Flash::old( 'sm_apply', 'description' ) ); ?></textarea>
+						<?php $err = Flash::field_error( 'sm_apply', 'description' ); ?>
+						<textarea id="ap-description" name="description" rows="4" minlength="20" required aria-describedby="ap-description-hint"<?php echo $err ? ' aria-invalid="true"' : ''; ?>><?php echo esc_textarea( Flash::old( 'sm_apply', 'description' ) ); ?></textarea>
+						<p class="field__hint" id="ap-description-hint"><?php sm_e( 'Quelques phrases : ce que vous vendez, depuis quand vous êtes à STAR Mall.', 'A few sentences: what you sell, since when you are at STAR Mall.' ); ?></p>
+						<?php if ( $err ) : ?><p class="field__error"><?php echo esc_html( $err ); ?></p><?php endif; ?>
 					</div>
+					<?php $err = Flash::field_error( 'sm_apply', 'logo' ); ?>
+					<?php if ( $err ) : ?><p class="field__error"><?php echo esc_html( $err ); ?></p><?php endif; ?>
 					<div class="field">
 						<label for="ap-logo"><?php sm_e( 'Logo (facultatif)', 'Logo (optional)' ); ?></label>
 						<input id="ap-logo" name="logo" type="file" accept="image/jpeg,image/png,image/webp">

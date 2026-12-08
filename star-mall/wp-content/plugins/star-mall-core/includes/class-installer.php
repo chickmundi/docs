@@ -188,18 +188,6 @@ final class Installer {
 			KEY store_status (store_id,status)
 		) $c;";
 
-		$sql[] = 'CREATE TABLE ' . sm_table( 'social' ) . " (
-			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-			image_id bigint(20) unsigned NOT NULL DEFAULT 0,
-			url varchar(255) NOT NULL DEFAULT '',
-			network varchar(20) NOT NULL DEFAULT 'instagram',
-			caption_fr varchar(255) NOT NULL DEFAULT '',
-			caption_en varchar(255) NOT NULL DEFAULT '',
-			sort int(11) NOT NULL DEFAULT 10,
-			active tinyint(1) NOT NULL DEFAULT 1,
-			created_at datetime NOT NULL,
-			PRIMARY KEY  (id)
-		) $c;";
 
 		foreach ( $sql as $statement ) {
 			dbDelta( $statement );

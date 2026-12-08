@@ -7,6 +7,10 @@
 
 	/* ---------------------------------------------------------------- Header */
 	var header = doc.querySelector('[data-header]');
+	var demoBar = doc.querySelector('.demo-bar');
+	if (demoBar) {
+		doc.documentElement.style.setProperty('--demo-h', demoBar.offsetHeight + 'px');
+	}
 	if (header) {
 		doc.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
 		if (doc.body.classList.contains('has-hero')) {

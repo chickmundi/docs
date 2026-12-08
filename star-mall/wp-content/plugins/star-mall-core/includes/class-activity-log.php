@@ -73,6 +73,7 @@ final class Activity_Log {
 			'user.status'           => array( 'Statut utilisateur modifié', 'User status changed' ),
 			'user.role'             => array( 'Rôle modifié', 'Role changed' ),
 			'user.password'         => array( 'Mot de passe modifié', 'Password changed' ),
+			'newsletter.exported'   => array( 'Export des abonnés newsletter', 'Newsletter subscribers exported' ),
 			'promotion.saved'       => array( 'Promotion enregistrée', 'Promotion saved' ),
 			'promotion.submitted'   => array( 'Promotion soumise', 'Promotion submitted' ),
 			'promotion.approved'    => array( 'Promotion approuvée', 'Promotion approved' ),

@@ -142,7 +142,8 @@ address { font-style: normal; }
 
 /* Over the hero, the header is transparent until the page scrolls. */
 .has-hero .site-header { position: fixed; left: 0; right: 0; background: transparent; border-color: transparent; color: #fff; transition: background-color .3s var(--ease), color .3s, border-color .3s; }
-.has-hero .demo-bar + .site-header { top: auto; }
+.has-hero .demo-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 41; }
+.has-hero .demo-bar + .site-header { top: var(--demo-h, 34px); }
 .has-hero .site-header .brand__star, .has-hero .site-header .brand__mall { color: #fff; }
 .has-hero .site-header .site-nav__extra { border-color: rgba(255, 255, 255, .35); }
 .has-hero .site-header.is-solid { background: var(--paper); color: var(--text); border-color: var(--line); }
@@ -492,3 +493,10 @@ address { font-style: normal; }
 [hidden] { display: none !important; }
 .store-grid__item { background: var(--paper); }
 .store-grid__item .store-tile { height: 100%; }
+
+/* Hero highlight booked in Placements */
+.hero__spot { display: inline-flex; align-items: center; gap: .9rem; margin-top: 1.75rem; padding: .75rem 1rem; max-width: 100%; border-left: 3px solid var(--lamp); background: rgba(20, 20, 26, .45); backdrop-filter: blur(6px); color: #fff; text-decoration: none; }
+.hero__spot:hover { color: #fff; background: rgba(20, 20, 26, .7); }
+.hero__spot-label { font-size: var(--fs-xs); font-weight: 700; color: var(--lamp); white-space: nowrap; }
+.hero__spot-title { font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) { .hero__spot { animation: hero-rise .9s var(--ease) both; animation-delay: 1s; } }
