@@ -30,6 +30,7 @@ final class Enquiries {
 			'promotion' => array( 'Promotion', 'Promotion' ),
 			'order'   => array( 'Commande', 'Order' ),
 			'booking' => array( 'Réservation', 'Booking' ),
+			'leasing' => array( 'Location d’espace', 'Space leasing' ),
 		);
 		return isset( $l[ $t ] ) ? sm_t( $l[ $t ][0], $l[ $t ][1] ) : $t;
 	}
@@ -53,7 +54,10 @@ final class Enquiries {
 			$errors['phone'] = sm_t( 'Numéro camerounais attendu.', 'Cameroon number expected.' );
 		}
 		$kind = in_array( $in['type'] ?? '', array( 'order', 'booking' ), true ) ? (string) $in['type'] : '';
-		if ( $kind ) {
+		if ( 'leasing' === ( $in['type'] ?? '' ) ) {
+			$in['store'] = '';
+			$msg         = trim( Leasing::details( $in, $errors ) . ( '' !== $msg ? "\n\n" . sm_t( 'Message', 'Message' ) . ' : ' . $msg : '' ) );
+		} elseif ( $kind ) {
 			$details = self::request_details( $kind, $in, $errors );
 			$msg     = trim( $details . ( '' !== $msg ? "\n\n" . $msg : '' ) );
 		} elseif ( mb_strlen( $msg ) < 5 ) {
@@ -81,7 +85,7 @@ final class Enquiries {
 		if ( $errors ) {
 			throw new Validation_Error( $errors );
 		}
-		$type = in_array( $in['type'] ?? '', array( 'contact', 'product', 'service', 'event', 'promotion', 'order', 'booking' ), true ) ? $in['type'] : ( $ref_type ? $ref_type : 'contact' );
+		$type = in_array( $in['type'] ?? '', array( 'contact', 'product', 'service', 'event', 'promotion', 'order', 'booking', 'leasing' ), true ) ? $in['type'] : ( $ref_type ? $ref_type : 'contact' );
 		if ( $kind && ! $store_id ) {
 			$errors['store'] = sm_t( 'Boutique introuvable.', 'Store not found.' );
 			throw new Validation_Error( $errors );

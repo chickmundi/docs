@@ -30,6 +30,7 @@ the_post();
 					<div class="info-block"><h2><?php echo smt_icon( 'mail' ); // phpcs:ignore ?><?php sm_e( 'E-mail', 'Email' ); ?></h2><p><a href="mailto:<?php echo esc_attr( Settings::get( 'email' ) ); ?>"><?php echo esc_html( Settings::get( 'email' ) ); ?></a></p></div>
 				<?php endif; ?>
 				<?php smt_social_links(); ?>
+				<a class="lease-cta" href="<?php echo esc_url( home_url( '/leasing/' ) ); ?>"><strong><?php sm_e( 'Ouvrir votre boutique à STAR Mall ?', 'Open your store at STAR Mall?' ); ?></strong><span><?php sm_e( 'Configurez votre projet en 3 minutes', 'Set up your project in 3 minutes' ); ?></span><?php echo smt_icon( 'arrow' ); // phpcs:ignore ?></a>
 				<div class="info-block"><h2><?php sm_e( 'Vous êtes une enseigne ?', 'Are you a tenant?' ); ?></h2><p><a href="<?php echo esc_url( home_url( '/tenant-portal/' ) ); ?>"><?php sm_e( 'Accéder à l’espace enseignes', 'Go to the tenant portal' ); ?></a></p></div>
 			</div>
 			<div class="form-card" id="contact">

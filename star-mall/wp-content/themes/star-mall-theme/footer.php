@@ -42,7 +42,7 @@ $smt_wa    = (string) Settings::get( 'whatsapp' );
 			<ul class="site-footer__links">
 				<li><a href="<?php echo esc_url( home_url( '/tenant-portal/' ) ); ?>"><?php sm_e( 'Espace boutique', 'Store portal' ); ?></a></li>
 				<li><a href="<?php echo esc_url( home_url( '/tenant-portal/#apply' ) ); ?>"><?php sm_e( 'Demander un accès boutique', 'Request store access' ); ?></a></li>
-				<li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php sm_e( 'Louer un espace', 'Lease a space' ); ?></a></li>
+				<li><a href="<?php echo esc_url( home_url( '/leasing/' ) ); ?>"><?php sm_e( 'Louer un espace', 'Lease a space' ); ?></a></li>
 			</ul>
 		</div>
 	</div>

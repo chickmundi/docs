@@ -104,3 +104,16 @@ wp starmall demo clean --yes
   `wp-config.php`: `define( 'SM_ANTHROPIC_API_KEY', 'sk-ant-…' );` (model `claude-opus-5-5`,
   low effort, short answers). The chat notice then says answers are AI-generated and that
   messages are sent to Anthropic; mention it in the privacy policy.
+
+## Lease a space (2026-12-09)
+
+- Page `/leasing/` ("Louer un espace", template `templates/page-leasing.php`), linked from the
+  footer and the contact page. A 4-step form: business, space, timing & visibility, contact,
+  with a live summary. Requests arrive in **Mall management → Enquiries** as type
+  *Location d’espace*, with all the answers in the message.
+- The unit formats (kiosk 9 m², S 30 m², M 60 m², L 120 m², food 90 m², flagship 250 m²),
+  marketing budget tiers and options are **demo values** in
+  `plugins/star-mall-core/includes/class-leasing.php` (filter `sm_leasing_options`). Replace
+  them with the mall's real offer.
+- On an existing install, create the page with `tools/sm-setup-pages.php` (one-shot
+  must-use plugin) or by re-activating the plugin.

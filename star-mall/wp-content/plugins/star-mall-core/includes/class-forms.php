@@ -77,8 +77,17 @@ final class Forms {
 	}
 
 	private static function old_input( array $in ): array {
-		$keep = array( 'name', 'email', 'phone', 'subject', 'message', 'business_name', 'contact_name', 'description', 'info', 'category_id' );
-		return array_map( static fn( $v ) => is_string( $v ) ? mb_substr( $v, 0, 2000 ) : '', array_intersect_key( $in, array_flip( $keep ) ) );
+		$keep = array(
+			'name', 'email', 'phone', 'subject', 'message', 'business_name', 'contact_name', 'description', 'info', 'category_id',
+			// Store order / booking form.
+			'type', 'ref_id', 'qty', 'date', 'time', 'guests',
+			// Leasing wizard.
+			'business', 'brand', 'company', 'activity', 'website', 'stores_count', 'unit', 'level', 'opening', 'duration', 'budget', 'role', 'needs', 'marketing',
+		);
+		return array_map(
+			static fn( $v ) => is_array( $v ) ? implode( ',', array_map( 'sanitize_key', array_filter( $v, 'is_string' ) ) ) : ( is_string( $v ) ? mb_substr( $v, 0, 2000 ) : '' ),
+			array_intersect_key( $in, array_flip( $keep ) )
+		);
 	}
 
 	private static function redirect_flash( string $back, string $anchor, string $form, array $data ): void {

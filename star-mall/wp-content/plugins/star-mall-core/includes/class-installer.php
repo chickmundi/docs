@@ -328,6 +328,7 @@ final class Installer {
 		array( 'dining', 'Restaurants & cafés', 'Dining', 'templates/page-dining.php' ),
 		array( 'visit', 'Préparer votre visite', 'Plan your visit', 'templates/page-visit.php' ),
 		array( 'contact', 'Contact', 'Contact', 'templates/page-contact.php' ),
+		array( 'leasing', 'Louer un espace', 'Lease a space', 'templates/page-leasing.php' ),
 		array( 'privacy-policy', 'Politique de confidentialité', 'Privacy policy', 'templates/page-legal.php' ),
 		array( 'legal-notice', 'Mentions légales', 'Legal notice', 'templates/page-legal.php' ),
 	);

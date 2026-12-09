@@ -93,10 +93,7 @@ get_header();
 
 	<?php if ( $on( 'brands' ) && $all_stores ) : ?>
 	<section class="logos" aria-labelledby="logos-title">
-		<div class="wrap logos__head">
-			<h2 class="logos__title" id="logos-title"><?php sm_e( 'Nos enseignes', 'Our brands' ); ?></h2>
-			<a class="link-more" href="<?php echo esc_url( home_url( '/stores/' ) ); ?>"><?php sm_e( 'Toutes les boutiques', 'All stores' ); ?><?php echo smt_icon( 'arrow' ); // phpcs:ignore ?></a>
-		</div>
+		<h2 class="sr-only" id="logos-title"><?php sm_e( 'Nos enseignes', 'Our brands' ); ?></h2>
 		<div class="logos__viewport">
 			<div class="logos__track">
 				<?php for ( $copy = 0; $copy < 2; $copy++ ) : ?>
@@ -163,27 +160,6 @@ get_header();
 	<?php endif; ?>
 
 	<?php
-	if ( $on( 'stores' ) ) :
-		// Featured stores first, then the others, so the grid fills whole rows (10 = 5 × 2 or 2 × 5).
-		$ids  = $merge( array_merge( Placements::active_ids( 'home_stores', 'store' ), Stores::query_public( array( 'featured' => 1 ) ) ), Stores::query_public(), 10 );
-		$cats = get_terms( array( 'taxonomy' => 'sm_store_cat', 'hide_empty' => true ) );
-		?>
-	<section class="section stores-home" aria-labelledby="stores-title">
-		<div class="wrap">
-			<?php smt_section_head( sm_t( 'Explorer les boutiques', 'Explore the stores' ), sm_t( 'Toutes les boutiques', 'All stores' ), home_url( '/stores/' ), 'stores-title' ); ?>
-			<ul class="chips" aria-label="<?php sm_e( 'Catégories', 'Categories' ); ?>">
-				<?php foreach ( $cats as $c ) : ?>
-					<li><a class="chip" href="<?php echo esc_url( get_term_link( $c ) ); ?>"><?php echo esc_html( sm_term_name( $c ) ); ?> <span><?php echo (int) $c->count; ?></span></a></li>
-				<?php endforeach; ?>
-			</ul>
-			<div class="store-grid">
-				<?php foreach ( $ids as $id ) { smt_store_tile( Stores::card( $id ) ); } ?>
-			</div>
-		</div>
-	</section>
-	<?php endif; ?>
-
-	<?php
 	/*
 	 * Newest store spotlight. The store is chosen with the `smt_spotlight_store` filter
 	 * (slug, default Maison Kayser). Its live offer is shown; with none, a sample offer
@@ -240,6 +216,27 @@ get_header();
 					</span>
 				</a>
 			<?php endif; ?>
+		</div>
+	</section>
+	<?php endif; ?>
+
+	<?php
+	if ( $on( 'stores' ) ) :
+		// Featured stores first, then the others, so the grid fills whole rows (10 = 5 × 2 or 2 × 5).
+		$ids  = $merge( array_merge( Placements::active_ids( 'home_stores', 'store' ), Stores::query_public( array( 'featured' => 1 ) ) ), Stores::query_public(), 10 );
+		$cats = get_terms( array( 'taxonomy' => 'sm_store_cat', 'hide_empty' => true ) );
+		?>
+	<section class="section stores-home" aria-labelledby="stores-title">
+		<div class="wrap">
+			<?php smt_section_head( sm_t( 'Explorer les boutiques', 'Explore the stores' ), sm_t( 'Toutes les boutiques', 'All stores' ), home_url( '/stores/' ), 'stores-title' ); ?>
+			<ul class="chips" aria-label="<?php sm_e( 'Catégories', 'Categories' ); ?>">
+				<?php foreach ( $cats as $c ) : ?>
+					<li><a class="chip" href="<?php echo esc_url( get_term_link( $c ) ); ?>"><?php echo esc_html( sm_term_name( $c ) ); ?> <span><?php echo (int) $c->count; ?></span></a></li>
+				<?php endforeach; ?>
+			</ul>
+			<div class="store-grid">
+				<?php foreach ( $ids as $id ) { smt_store_tile( Stores::card( $id ) ); } ?>
+			</div>
 		</div>
 	</section>
 	<?php endif; ?>

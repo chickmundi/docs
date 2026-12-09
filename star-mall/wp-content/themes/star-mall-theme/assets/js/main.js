@@ -375,3 +375,160 @@
 		send(input.value);
 	});
 })();
+
+/* ------------------------------------------------------------ Leasing wizard */
+(function () {
+	'use strict';
+	var form = document.querySelector('[data-wizard]');
+	if (!form) { return; }
+	var en = (document.documentElement.lang || '').indexOf('en') === 0;
+	var steps = [].slice.call(form.querySelectorAll('.wizard__step'));
+	var navBtns = [].slice.call(form.querySelectorAll('[data-goto]'));
+	var bar = form.querySelector('.wizard__bar span');
+	var prev = form.querySelector('[data-prev]');
+	var next = form.querySelector('[data-next]');
+	var submit = form.querySelector('[data-submit]');
+	var count = form.querySelector('[data-count]');
+	var current = 1;
+	var reached = 1;
+	form.classList.add('is-enhanced');
+
+	function stepValid(n, report) {
+		var step = steps[n - 1];
+		var ok = true;
+		var seen = {};
+		step.querySelectorAll('input[required], textarea[required], select[required]').forEach(function (el) {
+			if (el.type === 'radio') {
+				if (seen[el.name]) { return; }
+				seen[el.name] = true;
+				if (!step.querySelector('input[name="' + el.name + '"]:checked')) {
+					ok = false;
+					if (report) { flag(el.closest('.tiles, .segmented, .budget, .field') || el, en ? 'Please choose an option.' : 'Choisissez une option.'); }
+				}
+				return;
+			}
+			if (el.type === 'checkbox') {
+				if (!el.checked) { ok = false; if (report) { flag(el.closest('label'), en ? 'Required.' : 'Obligatoire.'); } }
+				return;
+			}
+			if (!el.value.trim() || (el.minLength > 0 && el.value.trim().length < el.minLength)) {
+				ok = false;
+				if (report) { flag(el, en ? 'Required.' : 'Champ à compléter.'); }
+			}
+		});
+		if (n === 1) {
+			var act = form.querySelector('#ls-activity');
+			if (act && act.value.trim().length < 10) { ok = false; if (report) { flag(act, en ? 'A few more words, please.' : 'Quelques mots de plus, s’il vous plaît.'); } }
+		}
+		if (n === 4) {
+			var em = form.querySelector('#ls-email'), ph = form.querySelector('#ls-phone');
+			if (!em.value.trim() && !ph.value.trim()) { ok = false; if (report) { flag(ph, en ? 'Leave a phone number or an email.' : 'Laissez un téléphone ou un e-mail.'); } }
+		}
+		return ok;
+	}
+	function flag(el, msg) {
+		var group = el.classList && (el.classList.contains('tiles') || el.classList.contains('segmented') || el.classList.contains('budget'));
+		var host = group ? el.parentElement : (el.closest('.field') || el.closest('label') || el.parentElement);
+		if (!host || host.querySelector(':scope > .wizard__err') || (group && el.nextElementSibling && el.nextElementSibling.classList.contains('wizard__err'))) { return; }
+		var p = document.createElement('p');
+		p.className = 'field__error wizard__err';
+		p.textContent = msg;
+		if (group) { el.insertAdjacentElement('afterend', p); } else if (host.tagName === 'LABEL') { host.insertAdjacentElement('afterend', p); } else { host.appendChild(p); }
+	}
+	function clearFlags() { form.querySelectorAll('.wizard__err').forEach(function (e) { e.remove(); }); }
+
+	function show(n, focus) {
+		current = Math.max(1, Math.min(steps.length, n));
+		reached = Math.max(reached, current);
+		steps.forEach(function (s, i) { s.classList.toggle('is-current', i + 1 === current); });
+		navBtns.forEach(function (b, i) {
+			var li = b.parentElement;
+			li.classList.toggle('is-current', i + 1 === current);
+			li.classList.toggle('is-done', i + 1 < current || (i + 1 <= reached && stepValid(i + 1, false) && i + 1 !== current));
+			b.setAttribute('aria-current', i + 1 === current ? 'step' : 'false');
+		});
+		bar.style.width = ((current - 1) / (steps.length - 1) * 100) + '%';
+		prev.hidden = current === 1;
+		next.hidden = current === steps.length;
+		submit.hidden = current !== steps.length;
+		count.textContent = (en ? 'Step ' : 'Étape ') + current + ' / ' + steps.length;
+		if (focus) {
+			form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			var f = steps[current - 1].querySelector('input:not([type=hidden]), textarea');
+			if (f) { setTimeout(function () { f.focus({ preventScroll: true }); }, 350); }
+		}
+	}
+	next.addEventListener('click', function () {
+		clearFlags();
+		if (stepValid(current, true)) { show(current + 1, true); }
+	});
+	prev.addEventListener('click', function () { clearFlags(); show(current - 1, true); });
+	navBtns.forEach(function (b, i) {
+		b.addEventListener('click', function () {
+			clearFlags();
+			var target = i + 1;
+			for (var s = 1; s < target; s++) { if (!stepValid(s, false)) { target = s; stepValid(s, true); break; } }
+			show(target, true);
+		});
+	});
+	form.addEventListener('submit', function (e) {
+		clearFlags();
+		for (var s = 1; s <= steps.length; s++) {
+			if (!stepValid(s, true)) { e.preventDefault(); show(s, true); return; }
+		}
+	});
+
+	/* Live summary + visibility meter */
+	var $ = function (sel) { return document.querySelector(sel); };
+	var levels = en ? ['Discreet', 'Good', 'Strong', 'Very strong', 'Maximum'] : ['Discrète', 'Bonne', 'Forte', 'Très forte', 'Maximale'];
+	function labelOf(name) {
+		var el = form.querySelector('input[name="' + name + '"]:checked');
+		if (!el) { return ''; }
+		var l = el.closest('label');
+		var s = l.querySelector('strong') || l.querySelector('span');
+		return s ? s.textContent.trim() : '';
+	}
+	function sync() {
+		var brand = form.querySelector('[name=brand]').value.trim();
+		$('[data-sum-brand]').textContent = brand || (en ? 'Your brand' : 'Votre enseigne');
+		$('[data-sum-business]').textContent = labelOf('business') || '—';
+		var unit = form.querySelector('input[name=unit]:checked');
+		$('[data-sum-unit]').textContent = unit ? labelOf('unit') + ' · ' + unit.getAttribute('data-m2') + ' m²' : '—';
+		$('[data-sum-level]').textContent = labelOf('level') || '—';
+		var op = form.querySelector('[name=opening]').value;
+		var m = /^(\d{4})-(\d{2})$/.exec(op);
+		$('[data-sum-opening]').textContent = m ? new Date(+m[1], +m[2] - 1, 1).toLocaleDateString(en ? 'en-GB' : 'fr-FR', { month: 'long', year: 'numeric' }) : '—';
+		$('[data-sum-duration]').textContent = labelOf('duration') || '—';
+		$('[data-sum-budget]').textContent = labelOf('budget') || '—';
+		var plan = $('[data-sum-plan]');
+		if (unit) {
+			var m2 = +unit.getAttribute('data-m2');
+			var side = Math.sqrt(m2 / 250) * 100;
+			plan.style.width = Math.max(14, side) + '%';
+			plan.style.height = Math.max(14, side) + '%';
+			$('[data-sum-m2]').textContent = m2 + ' m²';
+		}
+		var b = form.querySelector('input[name=budget]:checked');
+		var reach = form.querySelector('[data-reach]');
+		if (b) {
+			var idx = [].indexOf.call(form.querySelectorAll('input[name=budget]'), b);
+			var chans = form.querySelectorAll('input[name="marketing[]"]:checked').length;
+			var score = Math.min(100, 12 + idx * 16 + chans * 4);
+			reach.style.setProperty('--reach', score + '%');
+			reach.querySelector('[data-reach-value]').textContent = levels[Math.min(4, Math.floor(score / 21))];
+			reach.classList.add('is-on');
+		}
+	}
+	form.addEventListener('input', sync);
+	form.addEventListener('change', sync);
+	sync();
+
+	// After a server-side error, open the first step that has one.
+	var firstErr = form.querySelector('.field__error');
+	var start = 1;
+	if (firstErr) {
+		var st = firstErr.closest('.wizard__step');
+		if (st) { start = +st.getAttribute('data-step'); reached = 4; }
+	}
+	show(start, !!firstErr);
+})();
