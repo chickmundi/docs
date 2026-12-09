@@ -803,3 +803,6 @@ address { font-style: normal; }
 	.product-card__actions .btn { min-height: 38px; padding: .4rem .6rem; font-size: var(--fs-xs); }
 	.product-card__ph .icon { width: 32px; height: 32px; }
 }
+.photo-credits { margin: 0 auto; padding-block: 1rem 2rem; font-size: .72rem; color: var(--text-3); }
+.logo-card { padding: .6rem 1rem; } .logo-card img { max-height: 70px; }
+.profile-avatar.has-logo { padding: 18px; } @media (max-width: 600px) { .profile-avatar.has-logo { padding: 12px; } }

@@ -136,6 +136,7 @@ add_action(
 					$aid = $attach( $pimg, $pid, $t_fr );
 					if ( $aid ) {
 						set_post_thumbnail( $pid, $aid );
+						update_post_meta( $pid, '_sm_image_credit', sanitize_text_field( (string) ( $credits[ $slug . '-p' . ( $i + 1 ) ] ?? '' ) ) );
 					}
 				}
 				++$n;

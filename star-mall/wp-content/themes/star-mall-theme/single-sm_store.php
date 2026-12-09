@@ -233,6 +233,9 @@ $smt_ref   = in_array( $smt_ref, wp_list_pluck( $smt_products, 'id' ), true ) ? 
 		</section>
 	<?php endif; ?>
 
+	<?php
+	$smt_credits = array_filter( array_merge( array( $smt_credit ), array_map( static fn( $pc ) => (string) get_post_meta( $pc['id'], '_sm_image_credit', true ), $smt_products ) ) );
+	?>
 	<section class="store-section" id="reserve" aria-labelledby="reserve-title">
 		<div class="wrap reserve__grid">
 			<div class="reserve__intro">
@@ -271,6 +274,9 @@ $smt_ref   = in_array( $smt_ref, wp_list_pluck( $smt_products, 'id' ), true ) ? 
 			</div>
 		</div>
 	</section>
+	<?php if ( $smt_credits ) : ?>
+		<p class="wrap photo-credits"><?php sm_e( 'Crédits photos (illustrations, Wikimedia Commons) :', 'Photo credits (illustrations, Wikimedia Commons):' ); ?> <?php echo esc_html( implode( ' · ', array_unique( $smt_credits ) ) ); ?></p>
+	<?php endif; ?>
 </main>
 <?php
 get_footer();
