@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SMT_VERSION', '1.3.1' );
+define( 'SMT_VERSION', '1.4.1' );
 define( 'SMT_DIR', get_template_directory() );
 define( 'SMT_URL', get_template_directory_uri() );
 

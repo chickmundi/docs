@@ -27,8 +27,9 @@
 }
 
 :root {
-	--facade: #d2232a;
-	--facade-deep: #a8161d;
+	/* Brand: the blue of the STAR Mall logo (no red accents). */
+	--facade: #1f6db5;
+	--facade-deep: #17528c;
 	--star: #1d4e9e;
 	--glass: #1c1d22;
 	--glass-2: #2a2c33;
@@ -168,7 +169,7 @@ address { font-style: normal; }
 .hero__title { font-size: var(--fs-hero); line-height: .9; font-weight: 800; font-stretch: 75%; letter-spacing: -.02em; text-transform: uppercase; margin: 0 0 1.4rem; max-width: 13ch; }
 .hero__brand { display: block; font-size: .32em; font-stretch: 100%; font-weight: 600; letter-spacing: .02em; color: #fff; margin-bottom: .55em; padding-left: .1em; border-left: .3em solid var(--facade); padding-left: .45em; line-height: 1; }
 .hero__line { display: block; }
-.hero__line:last-child { color: #ffd9da; }
+.hero__line:last-child { color: #b9dbff; }
 .hero__text { font-size: var(--fs-l); max-width: 44ch; color: rgba(255, 255, 255, .88); margin-bottom: 2rem; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
@@ -248,7 +249,7 @@ address { font-style: normal; }
 .event-row__img { width: 148px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-s); }
 .event-row__link:hover .event-row__title { color: var(--facade); }
 .live { display: inline-flex; align-items: center; gap: .35rem; color: var(--facade-deep); font-weight: 700; margin-right: .5rem; }
-.live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--facade); box-shadow: 0 0 0 3px rgba(210, 35, 42, .2); }
+.live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--facade); box-shadow: 0 0 0 3px rgba(31, 109, 181, .2); }
 
 /* Dining */
 .dining-home__grid { display: grid; gap: 2.5rem; }
@@ -539,7 +540,7 @@ address { font-style: normal; }
 .discover__stat { position: absolute; left: -1rem; top: 1.75rem; display: flex; align-items: center; gap: .8rem; padding: .9rem 1.2rem .9rem 1rem; background: var(--paper); border-radius: 16px; box-shadow: 0 18px 40px -16px rgba(28, 29, 34, .35); }
 .discover__stat strong { font-family: var(--display); font-size: 2.8rem; font-weight: 800; font-stretch: 76%; line-height: .9; color: var(--logo-blue); }
 .discover__stat span { font-size: var(--fs-xs); font-weight: 600; line-height: 1.3; color: var(--text-2); }
-.discover__seal { position: absolute; right: -1.6rem; top: -1.8rem; width: 118px; height: 118px; background: var(--facade); border-radius: 50%; padding: 4px; box-shadow: 0 14px 30px -12px rgba(210, 35, 42, .6); }
+.discover__seal { position: absolute; right: -1.6rem; top: -1.8rem; width: 118px; height: 118px; background: var(--facade); border-radius: 50%; padding: 4px; box-shadow: 0 14px 30px -12px rgba(31, 109, 181, .6); }
 .discover__seal text { font-family: var(--body); font-size: 11.4px; font-weight: 700; letter-spacing: .21em; fill: #fff; }
 .discover__seal-star { fill: var(--gold); }
 .discover__credit { position: absolute; left: .9rem; bottom: .8rem; font-size: .72rem; color: rgba(255, 255, 255, .85); background: rgba(0, 0, 0, .35); padding: .15rem .5rem; border-radius: 99px; }
@@ -662,7 +663,7 @@ address { font-style: normal; }
 .store-page[data-cat="restaurants"] { --cat: var(--kayser-2); }
 .store-page[data-cat="fashion"] { --cat: #6b3fa0; }
 .store-page[data-cat="shoes-sportswear"] { --cat: #0e8a6a; }
-.store-page[data-cat="electronics"] { --cat: var(--facade); }
+.store-page[data-cat="electronics"] { --cat: #0f3a66; }
 .store-page[data-cat="travel-accessories"] { --cat: #1f6f8b; }
 .store-page[data-cat="supermarket"] { --cat: #138a3e; }
 .profile-banner__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
@@ -844,7 +845,7 @@ address { font-style: normal; }
 .wizard__nav button { display: flex; align-items: center; gap: .5rem; width: 100%; padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-xs); font-weight: 700; color: var(--text-3); text-align: left; cursor: pointer; }
 .wizard__nav button span { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1.5px solid var(--stone-2); background: #fff; font-size: .8rem; transition: all .25s var(--ease); }
 .wizard__nav .is-current button { color: var(--text); }
-.wizard__nav .is-current button span { border-color: var(--facade); background: var(--facade); color: #fff; box-shadow: 0 0 0 4px rgba(210, 35, 42, .15); }
+.wizard__nav .is-current button span { border-color: var(--facade); background: var(--facade); color: #fff; box-shadow: 0 0 0 4px rgba(31, 109, 181, .15); }
 .wizard__nav .is-done button span { border-color: var(--glass); background: var(--glass); color: #fff; }
 .wizard__bar { height: 4px; margin-bottom: 1.8rem; border-radius: 99px; background: var(--stone); overflow: hidden; }
 .wizard__bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--facade), var(--gold)); transition: width .45s var(--ease); }
@@ -867,14 +868,14 @@ address { font-style: normal; }
 .tile__box .icon { width: 26px; height: 26px; color: var(--logo-blue); }
 .tile__box strong { font-size: var(--fs-s); line-height: 1.25; }
 .tile:hover .tile__box { border-color: var(--stone-2); transform: translateY(-2px); }
-.tile input:checked + .tile__box { border-color: var(--facade); box-shadow: 0 0 0 3px rgba(210, 35, 42, .14), 0 14px 28px -20px rgba(210, 35, 42, .6); }
+.tile input:checked + .tile__box { border-color: var(--facade); box-shadow: 0 0 0 3px rgba(31, 109, 181, .14), 0 14px 28px -20px rgba(31, 109, 181, .6); }
 .tile input:checked + .tile__box .icon { color: var(--facade); }
 .tile input:focus-visible + .tile__box { outline: 3px solid var(--star); outline-offset: 2px; }
 .unit__plan { position: relative; display: grid; place-items: center; height: 86px; border-radius: 10px; background:
 	linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 12px 12px,
 	linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 12px 12px, #fbfaf8; }
 .unit__plan i { display: block; min-width: 14%; min-height: 14%; border: 2px solid var(--logo-blue); border-radius: 3px; background: rgba(40, 120, 191, .12); transition: background-color .2s, border-color .2s; }
-.tile input:checked + .tile__box .unit__plan i { border-color: var(--facade); background: rgba(210, 35, 42, .16); }
+.tile input:checked + .tile__box .unit__plan i { border-color: var(--facade); background: rgba(31, 109, 181, .16); }
 .unit__m2 { font-family: var(--display); font-weight: 800; font-stretch: 78%; font-size: 1.9rem; line-height: 1; }
 .unit__m2 small { margin-left: .15rem; font-size: .9rem; color: var(--text-3); }
 .unit__desc { font-size: var(--fs-xs); color: var(--text-2); line-height: 1.4; }
@@ -936,3 +937,50 @@ address { font-style: normal; }
 	.lease-summary { padding: 1rem 1.2rem; }
 }
 .budget { grid-template-columns: repeat(3, minmax(0, 1fr)); } @media (max-width: 520px) { .budget { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ------------------------------------------------ New-store poster (spotlight) */
+.spotlight { background: var(--paper); }
+.poster { --poster-bg: #fb5b01; position: relative; overflow: hidden; border-radius: 26px; background: var(--poster-bg); box-shadow: 0 40px 80px -45px rgba(28, 29, 34, .55); isolation: isolate; }
+.poster--plain { --poster-bg: var(--star); }
+.poster__img img { display: block; width: 100%; height: auto; }
+.poster__content { position: relative; z-index: 1; padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 1.25rem; color: #2a1104; }
+.poster__badge { display: inline-flex; align-items: center; gap: .55rem; margin: 0 0 .8rem; padding: .38rem .85rem .38rem .7rem; border-radius: 99px; background: #fff; color: var(--star); font-size: var(--fs-xs); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .35); }
+.poster__badge .pulse { background: var(--logo-blue); }
+.poster__badge .pulse::after { border-color: var(--logo-blue); }
+.poster__title { margin: 0 0 .5rem; font-size: clamp(1.9rem, 1.1rem + 2.4vw, 3rem); font-weight: 800; font-stretch: 76%; line-height: .98; letter-spacing: -.005em; text-transform: uppercase; color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .06); }
+.poster__text { max-width: 46ch; margin: 0 0 1.1rem; font-size: var(--fs-m); font-weight: 500; line-height: 1.45; color: #2a1104; }
+.poster__actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.poster__actions .btn .icon { width: 18px; }
+.poster__actions .btn--primary { background: var(--star); border-color: var(--star); }
+.poster__actions .btn--primary:hover { background: #12366f; border-color: #12366f; }
+.poster__actions .btn--light:hover { color: var(--poster-bg); }
+.poster .ticket { --notch: var(--poster-bg); margin: 0 clamp(1.25rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 2rem); max-width: 340px; }
+.ticket--compact .ticket__top { min-height: 0; padding: 1.2rem 1.3rem 1.4rem; }
+.ticket--compact .ticket__big { font-size: clamp(3rem, 2rem + 3vw, 4.2rem); }
+.ticket--compact .ticket__body { padding: 1.2rem 1.3rem 1.1rem; }
+.ticket--compact .ticket__title { font-size: var(--fs-m); }
+.ticket__store { color: var(--star); }
+.ticket__cta { color: var(--logo-blue); }
+@media (min-width: 1180px) {
+	.poster__content { position: absolute; left: 30.5%; top: 49%; right: 28%; bottom: 4%; padding: 0; display: flex; flex-direction: column; justify-content: center; }
+	.poster .ticket { position: absolute; z-index: 2; right: 2.6%; bottom: 6%; width: 250px; margin: 0; transform: rotate(2.5deg); }
+	.poster .ticket:hover { transform: rotate(0deg) translateY(-4px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+	.poster.is-in .poster__badge, .poster.is-in .poster__title, .poster.is-in .poster__text, .poster.is-in .poster__actions { animation: hero-rise .8s var(--ease) both; }
+	.poster.is-in .poster__title { animation-delay: .12s; }
+	.poster.is-in .poster__text { animation-delay: .22s; }
+	.poster.is-in .poster__actions { animation-delay: .32s; }
+}
+.poster__badge { align-self: flex-start; }
+@media (min-width: 1180px) {
+	.poster__content { left: 31%; right: 27%; }
+	.poster .ticket { bottom: 5%; width: 236px; }
+	.poster .ticket__top { padding: .8rem 1.1rem .9rem; }
+	.poster .ticket__big { font-size: 2.7rem; margin-top: .1rem; }
+	.poster .ticket__body { padding: .9rem 1.1rem .85rem; gap: .2rem; }
+	.poster .ticket__meta { display: none; }
+	.poster .ticket__cta { margin-top: .35rem; }
+	.poster .ticket__title { font-size: var(--fs-s); }
+	.poster .ticket__sample { top: .6rem; right: .6rem; font-size: .64rem; }
+}

@@ -174,19 +174,38 @@ get_header();
 		$sample     = ! $spot_promo && apply_filters( 'smt_spotlight_sample', true );
 		$spot_text  = $spot['excerpt'] ? $spot['excerpt'] : sm_t( 'Boulangerie artisanale d’inspiration parisienne : pains au levain, viennoiseries dorées et pâtisseries fines, à déguster sur place ou à emporter.', 'Parisian-inspired artisan bakery: sourdough breads, golden pastries and fine cakes, to enjoy in or take away.' );
 		?>
+	<?php
+	// Opening poster and date (filterable per store).
+	$spot_poster  = (string) apply_filters( 'smt_spotlight_poster', 'maison-kayser' === $spot['slug'] ? 'kayser-opening' : '', $spot['slug'] );
+	$spot_open    = (string) apply_filters( 'smt_spotlight_opening', 'maison-kayser' === $spot['slug'] ? '2026-12-03' : '', $spot['slug'] );
+	$spot_open_ts = $spot_open ? strtotime( $spot_open . ' 00:00:00 Africa/Douala' ) : 0;
+	$spot_date    = $spot_open_ts ? wp_date( 'en' === sm_lang() ? 'j F Y' : 'j F Y', $spot_open_ts, new DateTimeZone( 'Africa/Douala' ) ) : '';
+	$spot_head    = $spot_open_ts
+		? ( time() < $spot_open_ts ? sprintf( sm_t( 'Ouverture le %s', 'Opening on %s' ), $spot_date ) : sprintf( sm_t( 'Ouvert depuis le %s', 'Open since %s' ), $spot_date ) )
+		: sm_t( 'Dernière arrivée à STAR Mall', 'Latest arrival at STAR Mall' );
+	$spot_mode    = Stores::meta( $spot['id'], 'order_mode' );
+	$img          = SMT_URL . '/assets/img/';
+	?>
 	<section class="section spotlight" aria-labelledby="spotlight-title">
-		<div class="wrap spotlight__grid">
-			<div class="spotlight__card" data-reveal>
-				<p class="spotlight__badge"><span class="pulse" aria-hidden="true"></span><?php sm_e( 'Nouvelle boutique', 'New store' ); ?></p>
-				<p class="spotlight__kicker"><?php sm_e( 'Dernière arrivée à STAR Mall', 'Latest arrival at STAR Mall' ); ?></p>
-				<h2 class="spotlight__name" id="spotlight-title"><?php echo esc_html( $spot['name'] ); ?></h2>
-				<?php if ( $spot['category'] ) : ?><p class="spotlight__cat"><?php echo esc_html( $spot['category'] ); ?></p><?php endif; ?>
-				<p class="spotlight__text"><?php echo esc_html( $spot_text ); ?></p>
-				<div class="spotlight__actions">
-					<a class="btn btn--cream" href="<?php echo esc_url( $spot['url'] ); ?>"><?php sm_e( 'Découvrir la boutique', 'Visit the store' ); ?><?php echo smt_icon( 'arrow' ); // phpcs:ignore ?></a>
+		<div class="wrap">
+			<div class="poster<?php echo $spot_poster ? '' : ' poster--plain'; ?>" data-reveal>
+				<?php if ( $spot_poster ) : ?>
+					<picture class="poster__img">
+						<source type="image/webp" srcset="<?php echo esc_url( $img . $spot_poster . '-900.webp' ); ?> 900w, <?php echo esc_url( $img . $spot_poster . '-1600.webp' ); ?> 1600w" sizes="(min-width: 1280px) 1240px, 100vw">
+						<img src="<?php echo esc_url( $img . $spot_poster . '-1600.jpg' ); ?>" width="1600" height="768" alt="<?php echo esc_attr( sprintf( sm_t( '%s, artisan boulanger à Paris : le goût de Paris arrive à Yaoundé. Boulangerie, pâtisserie, café.', '%s, artisan baker from Paris: the taste of Paris comes to Yaoundé. Bakery, patisserie, café.' ), $spot['name'] ) ); ?>" loading="lazy">
+					</picture>
+				<?php endif; ?>
+				<div class="poster__content">
+					<p class="poster__badge"><span class="pulse" aria-hidden="true"></span><?php sm_e( 'Nouvelle boutique', 'New store' ); ?></p>
+					<h2 class="poster__title" id="spotlight-title"><span class="sr-only"><?php echo esc_html( $spot['name'] ); ?> : </span><?php echo esc_html( $spot_head ); ?></h2>
+					<p class="poster__text"><?php echo esc_html( $spot_text ); ?></p>
+					<div class="poster__actions">
+						<a class="btn btn--primary" href="<?php echo esc_url( $spot['url'] ); ?>"><?php sm_e( 'Découvrir la boutique', 'Visit the store' ); ?><?php echo smt_icon( 'arrow' ); // phpcs:ignore ?></a>
+						<?php if ( in_array( $spot_mode, array( 'book', 'both' ), true ) ) : ?>
+							<a class="btn btn--light" href="<?php echo esc_url( add_query_arg( 'do', 'booking', $spot['url'] ) . '#reserve' ); ?>"><?php sm_e( 'Réserver une table', 'Book a table' ); ?></a>
+						<?php endif; ?>
+					</div>
 				</div>
-				<span class="spotlight__word" aria-hidden="true"><?php echo esc_html( $spot['name'] ); ?></span>
-			</div>
 
 			<?php if ( $spot_promo || $sample ) : ?>
 				<?php
@@ -202,7 +221,7 @@ get_header();
 					'meta'  => sm_t( 'Du lundi au vendredi, de 7 h à 10 h', 'Monday to Friday, 7 to 10 am' ),
 				);
 				?>
-				<a class="ticket<?php echo $sample ? ' ticket--sample' : ''; ?>" href="<?php echo esc_url( $t['url'] ); ?>" data-reveal<?php echo $spot_promo ? ' data-track="promo_click" data-type="promotion" data-id="' . (int) $spot_promo['id'] . '"' : ''; ?>>
+				<a class="ticket ticket--compact<?php echo $sample ? ' ticket--sample' : ''; ?>" href="<?php echo esc_url( $t['url'] ); ?>"<?php echo $spot_promo ? ' data-track="promo_click" data-type="promotion" data-id="' . (int) $spot_promo['id'] . '"' : ''; ?>>
 					<?php if ( $sample ) : ?><span class="ticket__sample"><?php sm_e( 'Exemple d’offre', 'Sample offer' ); ?></span><?php endif; ?>
 					<span class="ticket__top">
 						<span class="ticket__label"><?php echo smt_icon( 'sparkle' ); // phpcs:ignore ?><?php sm_e( 'Offre de bienvenue', 'Welcome offer' ); ?></span>
@@ -216,6 +235,7 @@ get_header();
 					</span>
 				</a>
 			<?php endif; ?>
+			</div>
 		</div>
 	</section>
 	<?php endif; ?>
