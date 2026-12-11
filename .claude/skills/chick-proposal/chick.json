@@ -1,0 +1,25 @@
+{
+  "agency": "Chick",
+  "tagline": "Sites web et commerce en ligne",
+  "website": "chickservice.com",
+  "email": "contact@chickservice.com",
+  "signer_name": "[Votre nom]",
+  "phone": "[Votre téléphone ou WhatsApp]",
+  "specialty": "boutiques en ligne pour les épiceries africaines et antillaises au Canada",
+  "reference": {
+    "name": "Marché Chemin-du-Roy",
+    "city": "Trois-Rivières",
+    "url": "marchecheminduroy.com",
+    "summary": "Épicerie africaine et produits de beauté : plus de 1 100 produits en ligne, en français et en anglais, avec paiement, livraison, commande WhatsApp et application de gestion.",
+    "metrics": {
+      "measured": "décembre 2026",
+      "home_mobile_score": 97,
+      "home_mobile_lcp_s": 2.5,
+      "home_mobile_kb": 655,
+      "shop_mobile_score": 98,
+      "shop_mobile_lcp_s": 2.4,
+      "shop_mobile_kb": 474,
+      "server_s": 0.8
+    }
+  }
+}

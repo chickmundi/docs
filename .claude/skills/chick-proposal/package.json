@@ -1,0 +1,9 @@
+{
+  "name": "chick-proposal",
+  "private": true,
+  "description": "Tools for the chick-proposal skill: collect site facts, build the proposal PDF.",
+  "dependencies": {
+    "lighthouse": "12.8.2",
+    "qrcode": "1.5.4"
+  }
+}

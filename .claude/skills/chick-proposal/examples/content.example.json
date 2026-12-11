@@ -1,0 +1,170 @@
+{
+  "type": "ecommerce",
+  "outputs": ["pdf", "email", "whatsapp"],
+  "client": { "name": "Épicerie FAA", "full_name": "Épicerie Fontaine d’Afrique et des Antilles", "address_short": "35B, boul. d’Anjou, Châteauguay", "domain": "epiceriefaa.com" },
+  "file_name": "FAA-proposition-nouveau-site",
+  "date_label": "Décembre 2026",
+  "eval_date": "11 décembre 2026",
+  "brand": { "dark": "#1c2a17", "accent": "#d8631a", "accent2": "#2f8a3b", "sun": "#f5b81c", "cream": "#fcf8f0" },
+  "logo": { "file": "src/logo.png" },
+
+  "cover": {
+    "kick": "Fontaine d’Afrique et des Antilles · Châteauguay",
+    "lead": "Vos clients voient les prix, remplissent leur panier, paient et choisissent la livraison ou la cueillette, en quelques minutes sur leur téléphone.",
+    "chips": ["Prix en ligne", "Site plus rapide", "Commande WhatsApp", "Alertes de commande", "Ventes éclair"]
+  },
+
+  "about": {
+    "lead": "Chick conçoit et gère des boutiques en ligne pour les épiceries africaines et antillaises du Canada. Nous connaissons ce commerce de l’intérieur : des produits qui viennent d’Afrique et des Caraïbes, une clientèle de la diaspora et de curieux du goût, et des commandes qui passent souvent par WhatsApp.",
+    "route": ["D’Afrique et des Antilles", "au Canada"],
+    "points": [
+      { "title": "Votre métier, notre spécialité", "text": "Attiéké, ndolé, njansang, malta, huile de palme : nous savons présenter vos rayons, en français et en anglais." },
+      { "title": "Des outils faits pour vendre", "text": "Paiement en ligne, livraison calculée, commande WhatsApp, ventes éclair et application de gestion : déjà en service chez nos clients." },
+      { "title": "Un seul interlocuteur", "text": "Conception, transfert du catalogue, hébergement, formation et suivi : vous vous occupez du magasin, nous nous occupons du site." }
+    ]
+  },
+
+  "audit": {
+    "h2_html": "Une belle vitrine,<br>mais <em>rien à acheter en ligne.</em>",
+    "lead": "Nous avons visité epiceriefaa.com comme un client, puis avec les outils de Google : les 81 produits en ligne, les pages de la boutique, la vitesse et les textes.",
+    "shot": { "file": "img/old-product.jpg", "crop": [40, 460, 2840, 1600], "caption": "Votre fiche « Tartina » telle qu’un client la voit : pas de prix et pas de bouton d’achat." },
+    "keep": ["Votre logo et « Les goûts exotiques sur vos papilles ! »", "Vos photos de produits, de la façade et des rayons", "Vos heures : 7 jours sur 7, de 10 h à 20 h", "Votre service de transfert Ria", "Votre page Facebook et votre infolettre"],
+    "issues": [
+      { "title_html": "<span class=\"big\">Aucun prix</span> en ligne", "text": "Les 81 produits sont à 0 $ et sans bouton d’achat. L’accueil demande de vous appeler pour connaître les prix." },
+      { "title_html": "Seulement <span class=\"big\">81 produits</span>", "text": "Vos rayons en magasin sont pleins, mais en ligne « Poissons », « Fruits et légumes » et « Accessoires » n’ont que 2 produits chacun." },
+      { "title_html": "Un accueil lent : <span class=\"big\">7,2 s</span>", "text": "Sur téléphone, le contenu principal apparaît après 7,2 s. L’accueil pèse 1,9 Mo et charge 142 fichiers." },
+      { "title_html": "Mal placé sur Google", "text": "« Châteaugay » est écrit sans le u sur l’accueil et la page Contact, et la description pour Google dit « à Montréal »." },
+      { "title_html": "Textes techniques visibles", "text": "« Translation missing: fr.accessibility.menu.toggler » et « Slide 1 » apparaissent à l’écran." },
+      { "title_html": "Livraison absente du site", "text": "Votre façade annonce « Cueillette et livraison », mais le site n’en dit pas un mot." },
+      { "title_html": "Un blogue vide", "text": "La page « Blog » du menu n’a aucun article. Le diaporama de l’accueil répète trois fois le même texte." },
+      { "title_html": "Français seulement", "text": "Pas de version anglaise pour vos clients anglophones, et 29 produits sans description." }
+    ]
+  },
+
+  "plus": {
+    "lead": "Chaque nouveauté agit sur une étape de l’achat. Voici ce qu’elle change pour vos ventes.",
+    "items": [
+      { "stage": 1, "title": "Trouvé à Châteauguay", "text": "Le bon nom de ville, votre adresse et vos heures, bien lus par Google et Google Maps.", "effect": "Les gens des environs vous trouvent." },
+      { "stage": 1, "title": "Français et anglais", "text": "Tout le site dans les deux langues, pour toute la communauté.", "effect": "Les clients anglophones commandent aussi." },
+      { "stage": 2, "title": "Prix affichés, bouton +", "text": "Chaque produit avec son prix, ajouté au panier en un geste.", "effect": "Plus besoin d’appeler pour un prix." },
+      { "stage": 2, "title": "Site plus rapide", "text": "Accueil affiché en 2,5 s au lieu de 7,2 s sur téléphone.", "effect": "Moins de visiteurs qui partent." },
+      { "stage": 2, "title": "Tout le magasin en ligne", "text": "Votre équipe ajoute un produit en le photographiant depuis l’application.", "effect": "Bien plus que 81 produits à vendre." },
+      { "stage": 3, "title": "Paiement en ligne", "text": "Carte, Apple Pay, Google Pay, ou au magasin.", "effect": "Commandes payées dès qu’elles arrivent." },
+      { "stage": 3, "title": "Commande par WhatsApp", "text": "Le client envoie son panier sur WhatsApp, sans compte ni carte.", "effect": "Le canal que vos clients utilisent déjà." },
+      { "stage": 3, "title": "Livraison ou cueillette", "text": "Prix de livraison calculé à l’adresse ; cueillette à l’heure choisie.", "effect": "La livraison de votre vitrine, enfin en ligne." },
+      { "stage": 4, "title": "Promos et ventes éclair", "text": "Rabais de la semaine et ventes de quelques heures, créés depuis votre téléphone.", "effect": "Une raison de revenir chaque semaine." },
+      { "stage": 4, "title": "Roue, parrainage et rappels", "text": "Cadeau de 1re commande, invitations entre amis, panier oublié rappelé.", "effect": "Plus de premières commandes et de paniers récupérés." },
+      { "stage": 5, "title": "Alerte de commande instantanée", "text": "Le téléphone du magasin sonne à chaque nouvelle commande.", "effect": "Réponse rapide, aucune commande oubliée." },
+      { "stage": 5, "title": "Application mobile de gestion", "text": "Commandes, clients, promos, prix et stock dans la poche.", "effect": "Plus de temps pour vendre en magasin." }
+    ]
+  },
+
+  "mockup": {
+    "lead": "Une maquette faite avec votre logo, votre slogan et vos propres photos de produits et de rayons. Propre, rapide et pensée d’abord pour le téléphone.",
+    "bar_html": "Ouvert <b>7 jours sur 7</b>, de 10 h à 20 h<span class=\"lg\"> · 35B, boulevard d’Anjou, Châteauguay · Livraison ou cueillette</span>",
+    "search": "Rechercher : attiéké, ndolé, malta…",
+    "nav": ["Promotions", "Épices et huiles", "Surgelés", "Boissons", "Produits secs", "Poissons", "Fruits et légumes", "Tartinades", "Accessoires"],
+    "hero": { "kick": "Épicerie africaine et antillaise · Châteauguay", "h1_html": "Les goûts exotiques <em>sur vos papilles.</em>", "p": "Épices, farines, poissons, surgelés et boissons d’Afrique et des Antilles. Commandez en quelques minutes, faites-vous livrer ou passez au magasin.", "btn1": "Faire mon épicerie", "btn2": "Nos promotions" },
+    "tiles": [
+      { "img": "src/site4.png", "tag": "Votre magasin", "title": "Des rayons bien remplis", "text": "Le même choix qu’en magasin, en ligne." },
+      { "img": "src/p22.jpg", "fit": "product", "tag": "Antilles", "title": "Island Soda, Old Jamaica", "text": "Les boissons d’ici et de là-bas." }
+    ],
+    "rayons": [
+      { "img": "src/p05.jpg", "label": "Épices" }, { "img": "src/p01.jpg", "label": "Tartinades" }, { "img": "src/p20.jpg", "label": "Boissons" },
+      { "img": "src/p13.jpg", "label": "Produits secs" }, { "img": "src/p09.jpg", "label": "Poissons" }, { "img": "src/p08.jpg", "label": "Fruits" }, { "img": "src/p18.jpg", "label": "Sirops" }
+    ],
+    "products": [
+      { "img": "src/p08.jpg", "name": "Banane plantain mûre", "unit": "Fruits et légumes", "price": null },
+      { "img": "src/p06.png", "name": "Goya Adobo", "unit": "226 g", "price": null },
+      { "img": "src/p17.jpg", "name": "Arôme Maggi", "unit": "160 ml", "price": null },
+      { "img": "src/p13.jpg", "name": "Arachides sèches", "unit": "1 kg", "price": null },
+      { "img": "src/p18.jpg", "name": "Sirop de gingembre", "unit": "450 ml", "price": null }
+    ],
+    "band": { "title": "Commandez aussi par WhatsApp", "text": "Envoyez votre panier en un message, sans créer de compte.", "btn": "Commander sur WhatsApp" },
+    "trust": [
+      { "b": "Paiement sécurisé", "t": "Carte, Apple Pay, Google Pay ou en magasin" },
+      { "b": "Livraison calculée", "t": "Prix exact selon votre adresse" },
+      { "b": "Cueillette en magasin", "t": "Choisissez votre heure" },
+      { "b": "Transfert d’argent Ria", "t": "Au magasin, 7 jours sur 7" }
+    ],
+    "callouts": [
+      { "b": "Heures et adresse", "t": "Toujours visibles en haut de chaque page." },
+      { "b": "Recherche instantanée", "t": "« ado… » trouve l’adobo dès les premières lettres." },
+      { "b": "Prix et bouton +", "t": "Sur chaque produit, sans appeler le magasin." },
+      { "b": "Afrique et Antilles", "t": "Vos deux univers, avec des rayons clairs." },
+      { "b": "Français · English", "t": "Tout le site, en un clic." },
+      { "b": "Commande WhatsApp", "t": "Un bouton sur l’accueil, chaque produit et le panier." }
+    ],
+    "foot": "Maquette à titre d’exemple : photos tirées de votre site ; « Votre prix » sera remplacé par vos prix réels."
+  },
+
+  "speed": {
+    "lead": "Votre serveur répond vite (0,1 à 0,3 s). Ce qui ralentit, c’est le poids des pages : un diaporama, des photos lourdes et des scripts de paiement chargés dès l’accueil. Nous avons mesuré votre site et celui que nous avons construit pour le Marché Chemin-du-Roy.",
+    "how": [
+      { "title": "Photos au bon format", "text": "Chaque photo est compressée et affichée à la bonne taille, sans perte visible." },
+      { "title": "Seulement l’utile", "text": "Pas de diaporama ; les scripts de paiement (383 Ko) ne se chargent qu’au moment de payer." }
+    ]
+  },
+
+  "online": {
+    "lead": "Aujourd’hui, le client doit vous appeler pour connaître un prix. Demain, il fait son épicerie, voit le prix exact de sa livraison et paie.",
+    "map_note": "Pour vous, la carte serait centrée sur le 35B, boulevard d’Anjou."
+  },
+
+  "grow": {
+    "unique": [
+      { "b": "Afrique et Antilles", "t": "Bounga et feuilles de corosol à côté de Grace, Goya et Old Jamaica : un choix rare." },
+      { "b": "Votre magasin en photos", "t": "Façade et rayons mis en avant, pour donner envie de venir." },
+      { "b": "Ouvert 7 jours sur 7", "t": "De 10 h à 20 h, affiché sur chaque page." },
+      { "b": "Transfert Ria", "t": "Votre service d’envoi d’argent, avec ses infos utiles." }
+    ]
+  },
+
+  "manage": {
+    "bullets": [
+      { "b": "Tout le catalogue en ligne.", "t": "Votre équipe photographie un produit en rayon ; il est recadré et publié avec son prix." },
+      { "b": "Des fiches bien écrites.", "t": "Un outil d’intelligence artificielle propose titres et descriptions en français et en anglais ; vous validez avant la publication." },
+      { "b": "Conforme à la Loi 25.", "t": "Bandeau de consentement aux témoins, politique de confidentialité à jour." },
+      { "b": "Protégé.", "t": "Sauvegardes régulières, connexion sécurisée et paiements gérés par un service certifié." }
+    ],
+    "table": [
+      ["Prix", "Sur demande, par téléphone", "Affichés sur chaque produit"],
+      ["Achat", "Aucun bouton d’achat", "Panier, paiement ou WhatsApp"],
+      ["Catalogue", "81 produits en ligne", "Tout le magasin"],
+      ["Vitesse", "Accueil en 7,2 s sur téléphone", "Environ 2,5 s"],
+      ["Google", "« Châteaugay », « à Montréal »", "Châteauguay, adresse et heures"],
+      ["Langue", "Français seulement", "Français et anglais"],
+      ["Livraison", "Sur la vitrine, pas sur le site", "Calculée à l’adresse"],
+      ["Alertes", "—", "Le téléphone sonne à chaque commande"]
+    ]
+  },
+
+  "how": {
+    "steps": [
+      { "title": "Vous demandez la démo", "tag": "5 minutes", "text": "Un courriel suffit. Nous vous posons quelques questions : zones de livraison, paiements à offrir, liste de prix." },
+      { "title": "Nous construisons votre démo", "tag": "Gratuit", "text": "Vos produits, vos photos, votre logo et vos couleurs, sur une adresse de test privée." },
+      { "title": "Vous l’essayez sur votre téléphone", "text": "Nous la parcourons ensemble : passer une commande, recevoir l’alerte, la préparer. Vous nous dites ce que vous voulez changer." },
+      { "title": "Si elle vous plaît, on la met en ligne", "text": "Sur votre adresse epiceriefaa.com, sans couper le site actuel. Votre équipe est formée et nous restons disponibles." }
+    ],
+    "wedo": [
+      { "b": "Transfert du catalogue", "t": "Vos 81 produits et leurs photos repris, rayons réorganisés." },
+      { "b": "Vos prix en ligne", "t": "Vous nous envoyez votre liste de prix ; nous l’importons." },
+      { "b": "Version anglaise", "t": "Noms, descriptions et pages traduits, que vous relisez." },
+      { "b": "Taxes du Québec", "t": "TPS et TVQ réglées selon les produits taxables ou non." },
+      { "b": "Hébergement et suivi", "t": "Mises à jour, sauvegardes et sécurité." },
+      { "b": "Formation", "t": "Votre équipe apprend à gérer commandes et produits." }
+    ]
+  },
+
+  "cta": {
+    "code": "Démo FAA",
+    "lead": "Voyez epiceriefaa.com transformé, avec vos propres produits, avant de prendre la moindre décision.",
+    "sig_right": "Proposition préparée pour l’Épicerie FAA, 35B, boul. d’Anjou, Châteauguay"
+  },
+
+  "email": {
+    "subject": "Votre site web, Épicerie FAA",
+    "body": "Bonjour,\n\nJe m’appelle [Votre nom] et je dirige Chick, une agence qui crée des boutiques en ligne pour les épiceries africaines et antillaises au Canada.\n\nJ’ai visité epiceriefaa.com : votre logo, vos photos de rayons et vos heures 7 jours sur 7 donnent vraiment envie de passer au magasin. En ligne par contre, vos 81 produits sont affichés à 0 $ sans bouton d’achat, et l’accueil met 7,2 secondes à s’afficher sur téléphone.\n\nJe vous ai préparé une courte proposition (PDF ci-joint) avec une maquette faite à partir de vos propres photos : prix en ligne, paiement, livraison ou cueillette, et commande par WhatsApp.\n\nSi l’idée vous plaît, je peux vous préparer une démo gratuite avec vos vrais produits, sans engagement. Répondez simplement « Démo FAA » à ce courriel.\n\nAu plaisir,"
+  },
+  "whatsapp_msg": "Bonjour ! Ici [Votre nom] de Chick (chickservice.com). Nous créons des boutiques en ligne pour les épiceries africaines et antillaises au Canada. J’ai regardé epiceriefaa.com et préparé une courte proposition gratuite pour l’Épicerie FAA : prix en ligne, livraison ou cueillette et commande par WhatsApp. Je peux vous l’envoyer ici en PDF ?"
+}
