@@ -100,8 +100,8 @@ const P = {
  <p class="lead">${esc(a.lead)}</p>
  <div class="route"><span>${esc((a.route || [])[0] || 'D’Afrique')}<small>${esc((a.route_sub || [])[0] || 'Vos produits, vos marques, vos saveurs')}</small></span><i></i><span>${esc((a.route || [])[1] || 'au Canada')}<small>${esc((a.route_sub || [])[1] || 'Vos clients, sur leur téléphone, 7 jours sur 7')}</small></span></div>
  <div class="about">${(a.points || []).slice(0, 3).map((p, i) => `<div><span class="num">${i + 1}</span><b>${esc(p.title)}</b><p>${esc(p.text)}</p></div>`).join('')}</div>
- <div class="ref"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(ref_.url)}</span></div><img src="${ref('mcr-desktop.jpg')}" alt=""></div>
-  <div><p class="kick" style="color:var(--g7)">Notre référence</p><h3>${esc(ref_.name)}, ${esc(ref_.city)}</h3><p>${esc(ref_.summary)} Les captures de cette proposition viennent de ce site.</p><p style="font-weight:700;color:var(--g9);margin:0">Visitez-le : ${esc(ref_.url)}</p></div></div>
+ ${(CH.references || []).length > 1 ? `<p class="kick" style="color:var(--g7);margin-top:5mm">Nos références</p><div class="refs" style="margin-top:2mm">${CH.references.slice(0, 2).map(r => `<div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(r.url)}</span></div><img src="${ref(r.shot)}" alt=""></div><h3>${esc(r.name)}, ${esc(r.city)}</h3><p>${esc(r.summary)}</p><p class="u">${esc(r.url)}</p></div>`).join('')}</div>` : `<div class="ref"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(ref_.url)}</span></div><img src="${ref('mcr-desktop.jpg')}" alt=""></div>
+  <div><p class="kick" style="color:var(--g7)">Notre référence</p><h3>${esc(ref_.name)}, ${esc(ref_.city)}</h3><p>${esc(ref_.summary)} Les captures de cette proposition viennent de ce site.</p><p style="font-weight:700;color:var(--g9);margin:0">Visitez-le : ${esc(ref_.url)}</p></div></div>`}
  ${foot(`${CH.agency} · ${CH.website} · ${CH.email}`)}</section>`; },
 
   audit: () => { const a = C.audit || {}; return `<section class="page page--cream"><div class="kente"></div>${kick(a.kick || 'Votre site aujourd’hui')}

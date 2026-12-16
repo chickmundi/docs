@@ -198,3 +198,5 @@ p{margin:0 0 3mm;font-size:10pt;line-height:1.55;color:var(--txt)}
 .route small{display:block;font-size:8pt;color:{{onDark75}};font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;margin-top:1mm}
 .ref{display:grid;grid-template-columns:112mm 1fr;gap:6mm;align-items:center}
 .ref h3{font-size:12pt}.ref p{font-size:9.2pt}
+
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:5mm}.refs .kick{margin:0 0 2mm}.refs h3{font-size:11pt;margin:3mm 0 1mm}.refs p{font-size:8.6pt;margin:0 0 1mm}.refs .u{font-weight:700;color:var(--g9)}

@@ -60,4 +60,4 @@ Paths: `SKILL=/home/user/docs/.claude/skills/chick-proposal`, output folder `OUT
 - `scripts/build.cjs` — content.json + facts.json → mockup, PDF, preview, email, WhatsApp.
 - `templates/proposal.css`, `templates/mock.css` — designs with `{{colour}}` tokens derived from `brand`.
 - `assets/ref/` — reference screenshots (Chick features in service), `assets/fonts.css`.
-- `chick.json` — Chick's details and reference metrics (update the metrics when re-measured).
+- `chick.json` — Chick's details, `references` (shown on the « Qui sommes-nous » page: Marché Chemin-du-Roy and La Cuisine de Carole, screenshots in `assets/ref/`) and the speed metrics of the main reference (update when re-measured).
