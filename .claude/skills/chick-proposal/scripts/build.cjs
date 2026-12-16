@@ -107,7 +107,7 @@ const P = {
   audit: () => { const a = C.audit || {}; return `<section class="page page--cream"><div class="kente"></div>${kick(a.kick || 'Votre site aujourd’hui')}
  <h2>${html(a.h2_html)}</h2><p class="lead">${esc(a.lead)}</p>
  <div class="top">${auditShot ? `<figure style="margin:0"><div class="alert"><img src="${imgUrl(auditShot)}" alt=""></div><figcaption>${esc(a.shot.caption)}</figcaption></figure>` : '<div></div>'}
-  <div class="keep"><h3>Ce que nous gardons</h3><ul>${(a.keep || []).slice(0, 5).map(k => `<li>${esc(k)}</li>`).join('')}</ul></div></div>
+  <div class="keep"><h3>${esc(a.keep_title || 'Ce que nous gardons')}</h3><ul>${(a.keep || []).slice(0, 5).map(k => `<li>${esc(k)}</li>`).join('')}</ul></div></div>
  <div class="issues">${(a.issues || []).slice(0, 8).map((s, i) => `<div class="iss"><span class="n">${i + 1}</span><div><h3>${html(s.title_html)}</h3><p>${esc(s.text)}</p></div></div>`).join('')}</div>
  ${foot(a.foot || `Évaluation du site public faite le ${C.eval_date}`)}</section>`; },
 
@@ -194,8 +194,8 @@ const P = {
  <h2>${html(m.h2_html || 'Simple pour votre équipe,<br><em>sûr pour vos clients.</em>')}</h2>
  <div class="split"><div><div class="phone"><img src="${ref('a-products.jpg')}" alt=""></div><p class="cap" style="margin-top:2.5mm">Les produits dans l’application : recherche, stock bas, ruptures, promos.</p></div>
   <div><ul class="list">${(m.bullets || []).slice(0, 4).map(b => `<li><b>${esc(b.b)}</b> ${esc(b.t)}</li>`).join('')}</ul></div></div>
- <h3 style="margin-top:4mm">Avant et après, en un coup d’œil</h3>
- <table class="vs"><tr><th></th><th>Aujourd’hui</th><th class="n">Nouveau site</th></tr>${(m.table || []).slice(0, 8).map(r => `<tr><td>${esc(r[0])}</td><td class="o">${esc(r[1])}</td><td class="y">${esc(r[2])}</td></tr>`).join('')}</table>
+ <h3 style="margin-top:4mm">${esc(m.table_title || 'Avant et après, en un coup d’œil')}</h3>
+ <table class="vs"><tr><th>${esc((m.table_head || [])[0] || '')}</th><th>${esc((m.table_head || [])[1] || 'Aujourd’hui')}</th><th class="n">${esc((m.table_head || [])[2] || 'Nouveau site')}</th></tr>${(m.table || []).slice(0, 8).map(r => `<tr><td>${esc(r[0])}</td><td class="${m.table_head ? '' : 'o'}">${esc(r[1])}</td><td class="y">${esc(r[2])}</td></tr>`).join('')}</table>
  ${foot()}</section>`; },
 
   // generic page for business sites (or any extra topic): cards + optional table
