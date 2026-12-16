@@ -104,12 +104,12 @@ const P = {
   <div><p class="kick" style="color:var(--g7)">Notre référence</p><h3>${esc(ref_.name)}, ${esc(ref_.city)}</h3><p>${esc(ref_.summary)} Les captures de cette proposition viennent de ce site.</p><p style="font-weight:700;color:var(--g9);margin:0">Visitez-le : ${esc(ref_.url)}</p></div></div>
  ${foot(`${CH.agency} · ${CH.website} · ${CH.email}`)}</section>`; },
 
-  audit: () => { const a = C.audit || {}; return `<section class="page page--cream"><div class="kente"></div>${kick('Votre site aujourd’hui')}
+  audit: () => { const a = C.audit || {}; return `<section class="page page--cream"><div class="kente"></div>${kick(a.kick || 'Votre site aujourd’hui')}
  <h2>${html(a.h2_html)}</h2><p class="lead">${esc(a.lead)}</p>
  <div class="top">${auditShot ? `<figure style="margin:0"><div class="alert"><img src="${imgUrl(auditShot)}" alt=""></div><figcaption>${esc(a.shot.caption)}</figcaption></figure>` : '<div></div>'}
   <div class="keep"><h3>Ce que nous gardons</h3><ul>${(a.keep || []).slice(0, 5).map(k => `<li>${esc(k)}</li>`).join('')}</ul></div></div>
  <div class="issues">${(a.issues || []).slice(0, 8).map((s, i) => `<div class="iss"><span class="n">${i + 1}</span><div><h3>${html(s.title_html)}</h3><p>${esc(s.text)}</p></div></div>`).join('')}</div>
- ${foot(`Évaluation du site public faite le ${C.eval_date}`)}</section>`; },
+ ${foot(a.foot || `Évaluation du site public faite le ${C.eval_date}`)}</section>`; },
 
   plus: () => { const p = C.plus || {}; const st = p.stages || ['Être trouvé', 'Choisir', type === 'ecommerce' ? 'Payer' : 'Contacter', 'Revenir'];
     return `<section class="page"><div class="kente"></div>${kick('Ce que nous apportons de plus')}
@@ -208,7 +208,7 @@ const P = {
 
   how: () => { const h = C.how || {}; return `<section class="page"><div class="kente"></div>${kick('Comment ça se passe')}
  <h2>Vous voyez votre site<br><em>avant de décider.</em></h2>
- <p class="lead">La démo est un vrai site qui fonctionne, ${type === 'ecommerce' ? 'avec vos produits' : 'avec vos textes et vos photos'}, sur une adresse de test. Votre site actuel reste en ligne pendant tout ce temps.</p>
+ <p class="lead">${h.lead ? esc(h.lead) : `La démo est un vrai site qui fonctionne, ${type === 'ecommerce' ? 'avec vos produits' : 'avec vos textes et vos photos'}, sur une adresse de test. Votre site actuel reste en ligne pendant tout ce temps.`}</p>
  <div class="steps">${(h.steps || []).slice(0, 4).map((s, i) => `<div class="st"><span class="n">${i + 1}</span><div><h3>${esc(s.title)}${s.tag ? ` <span class="tag">${esc(s.tag)}</span>` : ''}</h3><p>${esc(s.text)}</p></div></div>`).join('')}</div>
  <h3>Ce que nous faisons pour vous</h3><div class="weDo">${(h.wedo || []).slice(0, 6).map(w => `<div><b>${esc(w.b)}</b>${esc(w.t)}</div>`).join('')}</div>
  ${foot()}</section>`; },
@@ -218,7 +218,7 @@ const P = {
  <div class="card"><div><h2>Écrivez-nous « ${esc(c.code || 'Démo')} »</h2><p class="contact"><span>Courriel</span>${esc(CH.email)}</p><p class="contact"><span>Site web</span>${esc(CH.website)}</p>
    <p style="margin:4mm 0 0;font-size:9.4pt">Indiquez le nom d’une personne à joindre et le meilleur moment pour vous appeler. Nous vous répondons en français ou en anglais.</p></div>
   <div class="qr"><img src="${imgUrl('qr.png')}" alt="">Scannez pour nous écrire</div></div>
- <div class="promise"><div><b>Sans engagement</b>Vous voyez la démo, puis vous décidez.</div><div><b>${type === 'ecommerce' ? 'Avec vos vrais produits' : 'Avec vos vrais contenus'}</b>Pas un modèle vide : votre ${type === 'ecommerce' ? 'magasin' : 'entreprise'}.</div><div><b>Votre site reste en ligne</b>Rien ne change tant que vous n’avez pas dit oui.</div></div>
+ <div class="promise"><div><b>Sans engagement</b>Vous voyez la démo, puis vous décidez.</div><div><b>${type === 'ecommerce' ? 'Avec vos vrais produits' : 'Avec vos vrais contenus'}</b>Pas un modèle vide : votre ${type === 'ecommerce' ? 'magasin' : 'entreprise'}.</div><div><b>${esc((c.promise3 || {}).b || 'Votre site reste en ligne')}</b>${esc((c.promise3 || {}).t || 'Rien ne change tant que vous n’avez pas dit oui.')}</div></div>
  <div class="sig"><span><b>${esc(CH.agency)}</b> · ${esc(CH.tagline)} · ${esc(CH.website)}</span><span>${esc(c.sig_right || `Proposition préparée pour ${client.name}`)}</span></div></section>`; },
 };
 
