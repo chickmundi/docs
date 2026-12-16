@@ -142,7 +142,9 @@ add_action('wp_head', function () {
         return;
     }
     $title = wp_get_document_title();
-    $img = $img ?: (string) (get_site_icon_url(512) ?: '');
+    // Pages without their own image (home, shop, categories…) show a photo of the store in link previews (WhatsApp, Facebook…).
+    $shop_photo = !$img && is_readable(MCR_DIR . 'assets/og-boutique.jpg');
+    $img = $img ?: ($shop_photo ? MCR_URL . 'assets/og-boutique.jpg?v=' . MCR_VERSION : (string) (get_site_icon_url(512) ?: ''));
     echo '<meta property="og:type" content="' . esc_attr($type) . '">' . "\n";
     echo '<meta property="og:site_name" content="' . esc_attr((string) mcr_setting('store', 'name')) . '">' . "\n";
     echo '<meta property="og:title" content="' . esc_attr($title) . '">' . "\n";
@@ -151,6 +153,11 @@ add_action('wp_head', function () {
     echo '<meta property="og:locale" content="' . ($en ? 'en_CA' : 'fr_CA') . '">' . "\n";
     if ($img) {
         echo '<meta property="og:image" content="' . esc_url($img) . '">' . "\n";
+        if ($shop_photo) {
+            echo '<meta property="og:image:width" content="1200">' . "\n" . '<meta property="og:image:height" content="630">' . "\n";
+            echo '<meta property="og:image:alt" content="' . esc_attr($en ? 'African grocery aisle at Marché Chemin-du-Roy' : 'Rayon d’épicerie africaine au Marché Chemin-du-Roy') . '">' . "\n";
+        }
+        echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
     }
 }, 4);
 
