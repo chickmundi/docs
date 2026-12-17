@@ -1,0 +1,98 @@
+<?php
+/**
+ * Plugin Name: Chick Commerce
+ * Description: Boutique WooCommerce complète pour commerces locaux : français et anglais, livraison selon la distance, retrait en magasin, lots et péremption, attributs épicerie et cheveux, WhatsApp, rapports par département, page d'accueil.
+ * Version: 1.0.0
+ * Author: CHICK Service
+ * Author URI: https://chickservice.com
+ * Plugin URI: https://chickservice.com
+ * Text Domain: chk
+ * Requires at least: 6.5
+ * Requires PHP: 8.1
+ * WC requires at least: 9.0
+ */
+
+defined('ABSPATH') || exit;
+
+define('CHK_VERSION', '1.0.0');
+define('CHK_FILE', __FILE__);
+define('CHK_DIR', plugin_dir_path(__FILE__));
+define('CHK_URL', plugin_dir_url(__FILE__));
+
+// WooCommerce feature compatibility (order tables).
+add_action('before_woocommerce_init', function () {
+    if (class_exists(\Automattic\WooCommerce\Utilities\FeaturesUtil::class)) {
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('custom_order_tables', CHK_FILE, true);
+    }
+});
+
+require_once CHK_DIR . 'includes/settings.php';
+require_once CHK_DIR . 'includes/golive.php';
+require_once CHK_DIR . 'includes/i18n.php';
+require_once CHK_DIR . 'includes/catalog.php';
+
+add_action('plugins_loaded', function () {
+    if (!class_exists('WooCommerce')) {
+        add_action('admin_notices', function () {
+            echo '<div class="notice notice-error"><p>Chick Commerce nécessite WooCommerce.</p></div>';
+        });
+        return;
+    }
+    // Shop core: always on.
+    require_once CHK_DIR . 'includes/roles.php';
+    require_once CHK_DIR . 'includes/search.php';
+    require_once CHK_DIR . 'includes/license.php';
+    require_once CHK_DIR . 'includes/delivery.php';
+    require_once CHK_DIR . 'includes/orders.php';
+    require_once CHK_DIR . 'includes/checkout.php';
+    require_once CHK_DIR . 'includes/pickup-slots.php';
+    require_once CHK_DIR . 'includes/webpush.php';
+    require_once CHK_DIR . 'includes/app.php';
+    require_once CHK_DIR . 'includes/app-manage.php';
+    require_once CHK_DIR . 'includes/seo.php';
+    require_once CHK_DIR . 'includes/whatsapp-order.php';
+    require_once CHK_DIR . 'includes/image-protect.php';
+    require_once CHK_DIR . 'includes/rewards-guard.php';
+    require_once CHK_DIR . 'includes/consent.php';
+    // Extra modules: switched on by the subscription (Chick Commerce > Abonnement).
+    $modules = [
+        'promotions' => ['promotions.php', 'promotions-admin.php'],
+        'flash' => ['flash.php', 'flash-admin.php'],
+        'fbt' => ['fbt.php', ''],
+        'reminders' => ['reminders.php', 'reminders-admin.php'],
+        'wagroup' => ['wa-group.php', ''],
+        'rewards' => ['rewards.php', 'rewards-admin.php'],
+        'ai' => ['', 'ai-optimizer.php'],
+    ];
+    foreach ($modules as $id => [$front, $admin]) {
+        if (!chk_module_on($id)) {
+            continue;
+        }
+        if ($front) {
+            require_once CHK_DIR . 'includes/' . $front;
+        }
+        if ($admin && is_admin()) {
+            require_once CHK_DIR . 'includes/' . $admin;
+        }
+    }
+    // Daily Facebook posts: part of the Promotions module (marketing).
+    if (chk_module_on('promotions')) {
+        require_once CHK_DIR . 'includes/social.php';
+        if (is_admin()) {
+            require_once CHK_DIR . 'includes/social-admin.php';
+        }
+    }
+    if (is_admin()) {
+        require_once CHK_DIR . 'includes/admin-settings.php';
+        require_once CHK_DIR . 'includes/setup-pages.php';
+        require_once CHK_DIR . 'includes/reports.php';
+        require_once CHK_DIR . 'includes/translations.php';
+    }
+}, 20);
+
+register_activation_hook(__FILE__, function () {
+    chk_register_department_taxonomy();
+    chk_ensure_departments();
+    chk_settings_install_defaults();
+    flush_rewrite_rules();
+});
