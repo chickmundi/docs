@@ -1,5 +1,15 @@
 /* Chick Theme Shop: plan buttons preselect the plan, and the trial form is sent without reloading. */
 (function () {
+	// Catalog filters (Themes, Plugins…).
+	var filters = document.querySelectorAll('.cts-filter');
+	filters.forEach(function (b) {
+		b.addEventListener('click', function () {
+			var k = b.getAttribute('data-filter');
+			filters.forEach(function (o) { o.classList.toggle('is-on', o === b); o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+			document.querySelectorAll('.cts-grid .cts-card[data-kind]').forEach(function (c) { c.hidden = k !== '' && c.getAttribute('data-kind') !== k; });
+		});
+	});
+
 	var form = document.getElementById('cts-form');
 	if (!form || !window.CTS) return;
 	var msg = form.querySelector('.cts-form__msg');
@@ -24,11 +34,11 @@
 
 	function check() {
 		var bad = [];
-		var v = function (n) { return (form.elements[n].value || '').trim(); };
+		var v = function (n) { return form.elements[n] ? (form.elements[n].value || '').trim() : null; };
 		if (!v('name')) bad.push('name');
 		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) bad.push('email');
-		if (!v('business')) bad.push('business');
-		if (!form.querySelector('input[name=type]:checked')) bad.push('type');
+		if (v('business') === '') bad.push('business');
+		if (form.querySelector('input[name=type][data-required]') && !form.querySelector('input[name=type]:checked')) bad.push('type');
 		if (!form.elements.consent.checked) bad.push('consent');
 		return bad;
 	}

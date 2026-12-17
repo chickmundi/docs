@@ -1,6 +1,6 @@
 <?php
 /**
- * Sales page for Chick Commerce, inside the site theme's header and footer.
+ * Product page of Chick Commerce (layout "commerce"), inside the site theme's header and footer.
  * Uses the theme's own building blocks (page-hero, section, eyebrow, h2, btn, faq, cta-band)
  * and adds a few of its own in assets/shop.css (classes starting with cts-).
  */
@@ -14,7 +14,8 @@ $plus = '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 $eyebrow = fn(string $num, string $text, bool $dark = false) => '<p class="eyebrow' . ($dark ? ' eyebrow--dark' : '') . '"><span class="eyebrow__num">' . esc_html($num) . '</span><span class="eyebrow__line"></span><span>' . esc_html($text) . '</span></p>';
 $plans = cts_plans();
 $labels = cts_module_labels();
-$days = cts_trial_days();
+$item = cts_current_item();
+$days = cts_item_trial_days($item) ?: 30;
 $case = home_url('/work/marche-chemin-du-roy/');
 
 get_header();
@@ -24,7 +25,7 @@ get_header();
 <section class="page-hero cts-hero">
 	<div class="hero__bg" aria-hidden="true"><span class="blob blob--a"></span><span class="blob blob--b"></span><span class="grid-lines"></span></div>
 	<div class="container page-hero__inner">
-		<nav class="crumbs" aria-label="<?php echo esc_attr(cts_t('Breadcrumb', 'Fil d’Ariane')); ?>"><a href="<?php echo esc_url(home_url('/')); ?>"><?php echo esc_html(cts_t('Home', 'Accueil')); ?></a><span>/</span><a href="<?php echo esc_url(home_url('/services/wordpress-themes-plugins/')); ?>"><?php echo esc_html(cts_t('WordPress themes and plugins', 'Thèmes et plugins WordPress')); ?></a><span>/</span><span aria-current="page">Chick Commerce</span></nav>
+		<?php echo cts_crumbs($item); // phpcs:ignore ?>
 		<?php echo $eyebrow('05', cts_t('Ready-made WordPress store · theme + plugin', 'Boutique WordPress clé en main · thème + plugin'), true); // phpcs:ignore ?>
 		<h1 class="page-hero__title reveal"><?php echo $fr ? 'Votre boutique en ligne, <span class="hl">prête à vendre.</span>' : 'Your online store, <span class="hl">ready to sell.</span>'; // phpcs:ignore ?></h1>
 		<p class="page-hero__lead reveal"><?php echo esc_html(cts_t(
@@ -215,38 +216,7 @@ get_header();
 				<li><?php echo $check . esc_html(cts_t('Help in French and English', 'Accompagnement en français et en anglais')); // phpcs:ignore ?></li>
 			</ul>
 		</div>
-		<form class="cts-form" id="cts-form" novalidate>
-			<div class="cts-form__grid">
-				<label class="cts-field"><span><?php echo esc_html(cts_t('Your name', 'Votre nom')); ?> *</span><input name="name" autocomplete="name" required></label>
-				<label class="cts-field"><span><?php echo esc_html(cts_t('Email', 'Courriel')); ?> *</span><input name="email" type="email" autocomplete="email" required></label>
-				<label class="cts-field"><span><?php echo esc_html(cts_t('Business name', 'Nom du commerce')); ?> *</span><input name="business" autocomplete="organization" required></label>
-				<label class="cts-field"><span><?php echo esc_html(cts_t('Phone or WhatsApp', 'Téléphone ou WhatsApp')); ?></span><input name="phone" type="tel" autocomplete="tel"></label>
-				<label class="cts-field cts-field--wide"><span><?php echo esc_html(cts_t('Current website, if any', 'Site actuel, s’il y en a un')); ?></span><input name="site" type="url" inputmode="url" placeholder="https://"></label>
-			</div>
-			<fieldset class="cts-choice" data-field="type">
-				<legend><?php echo esc_html(cts_t('Type of business', 'Type de commerce')); ?> *</legend>
-				<?php foreach (cts_store_types() as $k => $l) : ?>
-					<label class="cts-pill"><input type="radio" name="type" value="<?php echo esc_attr($k); ?>"><span><?php echo esc_html($fr ? $l[1] : $l[0]); ?></span></label>
-				<?php endforeach; ?>
-			</fieldset>
-			<fieldset class="cts-choice">
-				<legend><?php echo esc_html(cts_t('Plan you are thinking of', 'Forfait envisagé')); ?></legend>
-				<?php foreach ($plans as $k => $p) : ?>
-					<label class="cts-pill"><input type="radio" name="plan" value="<?php echo esc_attr($k); ?>"><span><?php echo esc_html($p['name'] . ' · ' . $p['price']); ?></span></label>
-				<?php endforeach; ?>
-				<label class="cts-pill"><input type="radio" name="plan" value="" checked><span><?php echo esc_html(cts_t('Not sure yet', 'Je ne sais pas encore')); ?></span></label>
-			</fieldset>
-			<label class="cts-field cts-field--wide"><span><?php echo esc_html(cts_t('Anything we should know?', 'Quelque chose à nous dire ?')); ?></span><textarea name="note" rows="4" placeholder="<?php echo esc_attr(cts_t('Number of products, delivery area, a feature you need…', 'Nombre de produits, zone de livraison, une fonction dont vous avez besoin…')); ?>"></textarea></label>
-			<label class="cts-consent" data-field="consent"><input type="checkbox" name="consent" value="1"><span><?php echo esc_html(cts_t('I agree that Chick uses these details to reply to my request. They are not shared or used for anything else.', 'J’accepte que Chick utilise ces renseignements pour répondre à ma demande. Ils ne sont ni partagés ni utilisés à d’autres fins.')); ?> *</span></label>
-			<p class="cts-hp" aria-hidden="true"><label>Company URL <input name="company_url_confirm" tabindex="-1" autocomplete="off"></label></p>
-			<input type="hidden" name="t" value="<?php echo esc_attr((string) time()); ?>">
-			<p class="cts-form__msg" role="status" aria-live="polite"></p>
-			<button class="btn btn--dark" type="submit"><span><?php echo esc_html(cts_t('Send my trial request', 'Envoyer ma demande d’essai')); ?></span><?php echo $arrow; // phpcs:ignore ?></button>
-			<div class="cts-form__ok" hidden>
-				<strong><?php echo esc_html(cts_t('Thank you, your request is in.', 'Merci, votre demande est bien reçue.')); ?></strong>
-				<p><?php echo esc_html(cts_t('We will reply by email with your licence key and the files. Check your spam folder if you don’t see us.', 'Nous vous répondrons par courriel avec votre clé de licence et les fichiers. Vérifiez vos indésirables si vous ne nous voyez pas.')); ?></p>
-			</div>
-		</form>
+		<?php include CTS_DIR . 'templates/parts/request-form.php'; ?>
 	</div>
 </section>
 
