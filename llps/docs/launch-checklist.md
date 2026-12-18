@@ -26,7 +26,14 @@ Not run: Lighthouse on the demo (this build container cannot reach demo.chickser
 3. Install an SMTP plugin and send a test lead to office@ and sales@.
 4. Point llps.ca to the new hosting (domain, SSL), set Home and Site URL to https://www.llps.ca and run `wp search-replace` from the demo URL.
 5. Clear the email override and turn indexing on. Submit the sitemap in Google Search Console and update the Google Business Profile website link.
-6. Check the old Wix URLs redirect (`/lawn-care`, `/snow-removal`, `/services-3`, `/post/...`).
+6. Make sure HTML is not cached by browsers. Hostinger's default WordPress `.htaccess` sets `ExpiresDefault "access plus 1 weeks"`, which makes browsers keep pages for 7 days. Add this above `# BEGIN WordPress`:
+   ```
+   <IfModule mod_expires.c>
+   	ExpiresActive On
+   	ExpiresByType text/html "access plus 0 seconds"
+   </IfModule>
+   ```
+7. Check the old Wix URLs redirect (`/lawn-care`, `/snow-removal`, `/services-3`, `/post/...`).
 
 ## Open questions for LLPS
 1. Founding year: 2014 or 2015? (Both appear on llps.ca.) The site shows no year until confirmed.
