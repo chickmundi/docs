@@ -102,7 +102,7 @@
 		var input = el( 'textarea', 'llps-chat__input' );
 		input.rows = 1;
 		input.maxLength = cfg.maxChars || 800;
-		input.placeholder = 'Type your question…';
+		input.placeholder = 'Ask a question or type "book"…';
 		input.setAttribute( 'aria-label', 'Your message' );
 		var btn = el( 'button', 'llps-chat__send' );
 		btn.type = 'submit';
@@ -161,11 +161,30 @@
 		els.log.appendChild( b );
 	}
 
+	/* Quick replies under the latest bot message. */
+	function quick( list ) {
+		var old = els.log.querySelector( '.llps-chat__quick' );
+		if ( old ) { old.remove(); }
+		if ( ! list || ! list.length ) { return; }
+		var wrap = el( 'div', 'llps-chat__quick' );
+		wrap.setAttribute( 'role', 'group' );
+		wrap.setAttribute( 'aria-label', 'Quick replies' );
+		list.forEach( function ( t ) {
+			var b = el( 'button', 'llps-chat__chip', t );
+			b.type = 'button';
+			b.addEventListener( 'click', function () { send( t ); } );
+			wrap.appendChild( b );
+		} );
+		els.log.appendChild( wrap );
+	}
+
 	function render() {
 		els.log.innerHTML = '';
 		bubble( 'bot', cfg.welcome );
 		state.messages.forEach( function ( m ) { bubble( m.role, m.text, m.sources ); } );
 		els.chips.hidden = state.messages.length > 0;
+		var last = state.messages[ state.messages.length - 1 ];
+		if ( last && last.role === 'bot' ) { quick( last.chips ); }
 		scroll();
 	}
 
@@ -185,6 +204,7 @@
 		els.input.value = '';
 		els.input.style.height = 'auto';
 		els.chips.hidden = true;
+		quick( [] );
 		state.messages.push( { role: 'user', text: text } );
 		save();
 		bubble( 'user', text );
@@ -203,7 +223,7 @@
 			.then( function ( r ) { return r.json(); } )
 			.then( function ( j ) {
 				var reply = j && j.reply ? j.reply : 'Sorry, something went wrong. Please call us at ' + cfg.phone + '.';
-				state.messages.push( { role: 'bot', text: reply, sources: j.sources || [] } );
+				state.messages.push( { role: 'bot', text: reply, sources: j.sources || [], chips: j.chips || [] } );
 				if ( j.lead && window.dataLayer ) { window.dataLayer.push( { event: 'llps_lead', form: 'chatbot' } ); }
 			} )
 			.catch( function () {
@@ -213,6 +233,7 @@
 				typing.remove();
 				var last = state.messages[ state.messages.length - 1 ];
 				bubble( 'bot', last.text, last.sources );
+				quick( last.chips );
 				save();
 				scroll();
 				busy = false;

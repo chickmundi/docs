@@ -195,7 +195,7 @@ final class LLPS_AI {
 			'max_tokens'   => 600,
 			'temperature'  => 0.3,
 			'welcome'      => 'Hello! Welcome to LLPS. How can we help transform or maintain your property today?',
-			'suggestions'  => "Explore our services\nRequest a quote\nCheck service areas\nTalk to our team",
+			'suggestions'  => "Book a service\nWhat services do you offer?\nWhich areas do you serve?\nTalk to our team",
 			'extra_rules'  => '',
 			'rate_hour'    => 30,
 			'max_chars'    => 800,

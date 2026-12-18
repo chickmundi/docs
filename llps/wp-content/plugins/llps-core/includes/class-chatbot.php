@@ -132,7 +132,8 @@ class LLPS_Chatbot {
 		if ( $state['turns'] >= self::MAX_TURNS ) {
 			return rest_ensure_response( array( 'reply' => sprintf( __( 'This conversation has reached its limit. Please restart the chat, or call %s to speak with our team.', 'llps-core' ), llps_get( 'phone' ) ), 'sources' => array() ) );
 		}
-		$out = self::respond( $session, $message, $state['history'], false, $state['lead'] );
+		$flow = LLPS_Chat_Flow::booking( $message, $state, $session );
+		$out  = $flow ? $flow + array( 'sources' => array(), 'mode' => 'flow' ) : self::respond( $session, $message, $state['history'], false, $state['lead'] );
 
 		$state['history'][] = array( 'role' => 'user', 'content' => $message );
 		$state['history'][] = array( 'role' => 'assistant', 'content' => $out['reply'] );
@@ -220,8 +221,12 @@ TXT;
 	 * @return array{reply:string,sources:array,lead?:bool,lead_id?:int,mode:string}
 	 */
 	public static function respond( string $session, string $message, array $history, bool $debug = false, int $existing_lead = 0 ): array {
-		$query    = $message . ' ' . implode( ' ', array_column( array_slice( array_filter( $history, static fn( $m ) => 'user' === $m['role'] ), -2 ), 'content' ) );
-		$passages = LLPS_Knowledge_Base::search( $query, 6 );
+		// Search on the message itself first; fold in recent turns only for short follow-ups ("and in winter?").
+		$passages = LLPS_Knowledge_Base::search( $message, 6 );
+		if ( str_word_count( $message ) <= 4 && ( ! $passages || $passages[0]['coverage'] < 0.5 ) && $history ) {
+			$query    = $message . ' ' . implode( ' ', array_column( array_slice( array_filter( $history, static fn( $m ) => 'user' === $m['role'] ), -2 ), 'content' ) );
+			$passages = LLPS_Knowledge_Base::search( $query, 6 ) ?: $passages;
+		}
 		$sources  = array();
 		foreach ( $passages as $p ) {
 			if ( $p['url'] && ! isset( $sources[ $p['url'] ] ) && count( $sources ) < 3 ) {
@@ -233,7 +238,10 @@ TXT;
 
 		if ( ! $provider || LLPS_AI::over_cap() ) {
 			$out = self::fallback( $message, $passages );
-			return $out + array( 'sources' => $sources, 'mode' => 'fallback' ) + ( $debug ? array( 'passages' => $passages ) : array() );
+			// Source links only belong under answers that came from a retrieved passage.
+			$src = empty( $out['_src'] ) ? array() : $sources;
+			unset( $out['_src'] );
+			return $out + array( 'sources' => $src, 'mode' => 'fallback' ) + ( $debug ? array( 'passages' => $passages ) : array() );
 		}
 
 		$system   = self::system_prompt( $passages );
@@ -245,7 +253,9 @@ TXT;
 				return array( 'reply' => $first->get_error_message(), 'sources' => array(), 'mode' => 'error' );
 			}
 			$out = self::fallback( $message, $passages );
-			return $out + array( 'sources' => $sources, 'mode' => 'fallback' );
+			$src = empty( $out['_src'] ) ? array() : $sources;
+			unset( $out['_src'] );
+			return $out + array( 'sources' => $src, 'mode' => 'fallback' );
 		}
 		LLPS_AI::track( $first['usage'] );
 		$reply   = $first['text'];
@@ -318,38 +328,32 @@ TXT;
 
 	/** Retrieval-only answers when no AI key is configured, the provider is down or the monthly cap is reached. */
 	public static function fallback( string $message, array $passages ): array {
-		$m     = strtolower( $message );
-		$phone = llps_get( 'phone' );
-		if ( preg_match( '/\b(price|pricing|cost|how much|rate|rates|estimate|charge)\b/', $m ) ) {
-			return array( 'reply' => sprintf( __( 'Pricing depends on your property and the scope of work, so we provide a quote after reviewing the details. You can [request a quote](%1$s) (photos welcome) or call us at %2$s.', 'llps-core' ), home_url( '/contact/#quote' ), $phone ) );
+		$intent = LLPS_Chat_Flow::intents( $message );
+		if ( $intent ) {
+			return $intent;
 		}
-		if ( preg_match( '/\b(person|human|someone|talk|speak|call)\b/', $m ) ) {
-			return array( 'reply' => sprintf( __( 'You can reach our team at %1$s or by email at %2$s. You can also [send a quote request](%3$s) and we\'ll get back to you.', 'llps-core' ), $phone, llps_get( 'email_public' ), home_url( '/contact/#quote' ) ) );
-		}
-		if ( preg_match( '/\b(hours|open|close|closed)\b/', $m ) && ! preg_match( '/\b(snow|clear|driveway)\b/', $m ) ) {
-			$hours = llps_hours();
-			$text  = $hours ? __( 'Our business hours are:', 'llps-core' ) . "\n" . implode( "\n", array_map( static fn( $r ) => '- ' . trim( $r[0] . ' ' . $r[1] ), $hours ) ) : __( 'We don\'t publish set office hours, but you can call us or send a quote request any time.', 'llps-core' );
-			return array( 'reply' => $text . "\n\n" . sprintf( __( 'Phone: %1$s · Email: %2$s', 'llps-core' ), $phone, llps_get( 'email_public' ) ) );
-		}
-		if ( preg_match( '/\b(what (do|does) (you|llps|they) (do|offer)|what services|explore (our|your)? ?services|services do you|who (is|are) (llps|you))\b/', $m ) ) {
-			$list = array();
-			foreach ( get_posts( array( 'post_type' => 'llps_service', 'post_status' => 'publish', 'numberposts' => 20, 'orderby' => 'menu_order', 'order' => 'ASC' ) ) as $s ) {
-				$list[] = '- [' . $s->post_title . '](' . get_permalink( $s ) . ')';
+		$m = LLPS_Chat_Flow::norm( $message );
+		// A bare service name ("snow removal", "sod") or a question about one.
+		$group = LLPS_Chat_Flow::detect_group( $m );
+		if ( $group && str_word_count( $m ) <= 3 ) {
+			$g = LLPS_Chat_Flow::service_group_reply( $group );
+			if ( $g ) {
+				return $g;
 			}
-			return array( 'reply' => sprintf( __( '%1$s is a family-owned landscaping and property services company in %2$s. We offer:', 'llps-core' ), llps_get( 'short_name' ), llps_get( 'city' ) ) . "\n" . implode( "\n", $list ) . "\n\n" . sprintf( __( 'We serve %s.', 'llps-core' ), implode( ', ', llps_areas() ) ) );
 		}
-		if ( preg_match( '/\b(service areas?|where do you (work|serve)|areas? (do )?you (serve|cover))\b/', $m ) ) {
-			return array( 'reply' => sprintf( __( 'We serve %1$s. If you\'re nearby but not listed, [send us a request](%2$s) and the team will let you know if we can help.', 'llps-core' ), implode( ', ', llps_areas() ), home_url( '/contact/#quote' ) ) );
-		}
-		// Only answer from a passage that clearly matches; otherwise hand off to the team.
-		if ( ! $passages || $passages[0]['score'] < 2 || $passages[0]['coverage'] < 0.5 ) {
-			return array( 'reply' => sprintf( __( 'I don\'t have a specific answer for that. Our team can help — call %1$s or [send us a request](%2$s).', 'llps-core' ), $phone, home_url( '/contact/#quote' ) ) );
+		if ( ! $passages || $passages[0]['score'] < 1 || $passages[0]['coverage'] < 0.34 ) {
+			if ( $group && 'other' !== $group ) {
+				$svc = get_posts( array( 'post_type' => 'llps_service', 'post_status' => 'publish', 'numberposts' => 1, 's' => llps_service_groups()[ $group ]['label'] ) );
+				$url = $svc ? get_permalink( $svc[0] ) : home_url( '/services/' );
+				return LLPS_Chat_Flow::reply( sprintf( __( 'Yes, we offer %1$s. You\'ll find the details on our [%2$s page](%3$s). Would you like me to set up a request?', 'llps-core' ), strtolower( llps_service_groups()[ $group ]['label'] ), $svc ? $svc[0]->post_title : __( 'services', 'llps-core' ), $url ), array( __( 'Book a service', 'llps-core' ), __( 'Talk to our team', 'llps-core' ) ) );
+			}
+			return LLPS_Chat_Flow::unknown();
 		}
 		$top  = $passages[0];
 		$text = preg_replace( '/^(Yes|No)\.\s+/', '', $top['text'] );
-		$text = wp_trim_words( preg_replace( '/\s+/', ' ', $text ), 45, '…' );
+		$text = wp_trim_words( preg_replace( '/\s+/', ' ', $text ), 60, '…' );
 		$link = $top['url'] ? ' ' . sprintf( __( '[Learn more](%s)', 'llps-core' ), $top['url'] ) : '';
-		return array( 'reply' => $text . $link . "\n\n" . sprintf( __( 'Want a quote? [Request one here](%s).', 'llps-core' ), home_url( '/contact/#quote' ) ) );
+		return LLPS_Chat_Flow::reply( $text . $link, array( __( 'Book a service', 'llps-core' ), __( 'Talk to our team', 'llps-core' ) ) ) + array( '_src' => true );
 	}
 
 	private static function log( string $session, string $message, array $out, string $page ): void {

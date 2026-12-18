@@ -236,3 +236,9 @@
 @media (prefers-reduced-motion: reduce) {
 	.llps-chat *, .llps-form * { animation: none !important; transition: none !important; }
 }
+.llps-chat__quick { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.1rem 0 .4rem; animation: llps-quick-in .35s ease both; }
+.llps-chat__quick .llps-chat__chip { min-height: 36px; text-align: left; }
+.llps-chat__msg ul { margin: .35rem 0; padding-left: 1.1rem; }
+.llps-chat__msg li { margin: .15rem 0; }
+@keyframes llps-quick-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .llps-chat__quick { animation: none; } }

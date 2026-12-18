@@ -105,6 +105,9 @@ class LLPS_Knowledge_Base {
 			)
 		);
 		foreach ( $posts as $p ) {
+			if ( 'page' === $p->post_type && in_array( $p->post_name, array( 'sample-page' ), true ) ) {
+				continue; // WordPress default content, not LLPS information.
+			}
 			$text = self::plain( $p->post_content );
 			$url  = in_array( $p->post_type, array( 'llps_service', 'page' ), true ) ? get_permalink( $p ) : '';
 			if ( 'llps_service' === $p->post_type ) {
