@@ -20,12 +20,14 @@ Not run: Lighthouse on the demo (this build container cannot reach demo.chickser
 - **LLPS › Business Info › "Testing: send ALL lead emails to"** is set to David's address so test leads do not reach LLPS. Clear it at launch.
 - **Settings › Reading › Discourage search engines** is on. Turn it off at launch.
 
+- **Google rating badge is a demo placeholder (4.9 stars, red "Demo" tag).** We found no Google reviews for LLPS online. Before launch, in LLPS › Business Info › Google rating badge: set it to **Hidden**, or to **Live** with LLPS's real rating, review count and Google Business Profile URL. Never launch with "Demo".
+
 ## Launch steps (need David's go-ahead; llps.ca is live on Wix)
 1. LLPS answers the open questions below. Update Business Info and content.
 2. Add the AI key to `wp-config.php` and run the test suite in LLPS › AI Assistant › Test.
 3. Install an SMTP plugin and send a test lead to office@ and sales@.
 4. Point llps.ca to the new hosting (domain, SSL), set Home and Site URL to https://www.llps.ca and run `wp search-replace` from the demo URL.
-5. Clear the email override and turn indexing on. Submit the sitemap in Google Search Console and update the Google Business Profile website link.
+5. Clear the email override, switch the Google rating badge off or to Live with real figures, and turn indexing on. Submit the sitemap in Google Search Console and update the Google Business Profile website link.
 6. Make sure HTML is not cached by browsers. Hostinger's default WordPress `.htaccess` sets `ExpiresDefault "access plus 1 weeks"`, which makes browsers keep pages for 7 days. Add this above `# BEGIN WordPress`:
    ```
    <IfModule mod_expires.c>
@@ -40,7 +42,7 @@ Not run: Lighthouse on the demo (this build container cannot reach demo.chickser
 2. Business hours and a street address (optional) for the contact page and Google schema.
 3. Snow guarantee wording: which snowfall amount triggers clearing? The site says "within 24 hours of a completed snowfall", as published.
 4. Do LLPS own the two photos marked "needs ownership confirmation" (stone patio, plow truck)?
-5. Real testimonials with permission, and the Google Business Profile URL.
+5. Real testimonials with permission, the Google Business Profile URL, and the real Google star rating and review count (for the hero badge).
 6. Photos of landscaping, hardscaping and concrete work (none on llps.ca today).
 7. Privacy policy review (PIPEDA/PIPA draft included).
 8. Which AI provider and key to use, and a monthly budget.

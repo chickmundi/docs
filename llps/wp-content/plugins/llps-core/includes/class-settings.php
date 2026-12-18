@@ -34,6 +34,9 @@ class LLPS_Settings {
 			'season'         => 'auto',
 			'snow_popup'     => 'yes',
 			'snow_popup_delay' => '8',
+			'review_badge'   => 'off',
+			'review_rating'  => '4.9',
+			'review_count'   => '',
 			'gbp_url'        => '',
 			'facebook'       => 'https://www.facebook.com/sherwoodparkllps/',
 			'instagram'      => 'https://www.instagram.com/labrecquelandscaping/',
@@ -82,6 +85,13 @@ class LLPS_Settings {
 				$out[ $key ] = sanitize_email( $val );
 			} elseif ( in_array( $key, $long, true ) ) {
 				$out[ $key ] = sanitize_textarea_field( $val );
+			} elseif ( 'review_badge' === $key ) {
+				$out[ $key ] = in_array( $val, array( 'off', 'demo', 'live' ), true ) ? $val : 'off';
+			} elseif ( 'review_rating' === $key ) {
+				$num         = (float) str_replace( ',', '.', $val );
+				$out[ $key ] = ( $num >= 1 && $num <= 5 ) ? number_format( $num, 1, '.', '' ) : '';
+			} elseif ( 'review_count' === $key ) {
+				$out[ $key ] = '' === trim( (string) $val ) ? '' : (string) absint( $val );
 			} elseif ( 'map_embed' === $key ) {
 				// Only a Google Maps embed URL is accepted, never raw HTML.
 				$out[ $key ] = preg_match( '#^https://www\.google\.com/maps/embed\?#', $val ) ? esc_url_raw( $val ) : '';
@@ -107,6 +117,12 @@ class LLPS_Settings {
 		} elseif ( 'season' === $type ) {
 			echo '<select id="llps-' . esc_attr( $key ) . '" name="' . esc_attr( $name ) . '">';
 			foreach ( array( 'auto' => __( 'Automatic (winter = November to April)', 'llps-core' ), 'winter' => __( 'Always winter', 'llps-core' ), 'summer' => __( 'Always summer', 'llps-core' ) ) as $k => $l ) {
+				echo '<option value="' . esc_attr( $k ) . '"' . selected( $val, $k, false ) . '>' . esc_html( $l ) . '</option>';
+			}
+			echo '</select>';
+		} elseif ( 'review_badge' === $type ) {
+			echo '<select id="llps-' . esc_attr( $key ) . '" name="' . esc_attr( $name ) . '">';
+			foreach ( array( 'off' => __( 'Hidden', 'llps-core' ), 'demo' => __( 'Demo placeholder (shows a "Demo" tag)', 'llps-core' ), 'live' => __( 'Live: real Google rating', 'llps-core' ) ) as $k => $l ) {
 				echo '<option value="' . esc_attr( $k ) . '"' . selected( $val, $k, false ) . '>' . esc_html( $l ) . '</option>';
 			}
 			echo '</select>';
@@ -137,6 +153,10 @@ class LLPS_Settings {
 		self::field( 'season', __( 'Season', 'llps-core' ), 'season', __( 'Winter features snow removal in the menu, the quote form and the top bar.', 'llps-core' ) );
 		self::field( 'snow_popup', __( 'Show the snow removal popup in winter?', 'llps-core' ), 'yesno', __( 'Shown once per visitor (again after 7 days), never on the contact or snow removal pages.', 'llps-core' ) );
 		self::field( 'snow_popup_delay', __( 'Popup delay (seconds)', 'llps-core' ), 'number' );
+		echo '</table><h2>' . esc_html__( 'Google rating badge (homepage hero)', 'llps-core' ) . '</h2><table class="form-table">';
+		self::field( 'review_badge', __( 'Rating badge', 'llps-core' ), 'review_badge', __( 'Only choose "Live" with LLPS\'s real Google Business Profile figures. "Demo" is for the preview site and must be switched off or made live before launch.', 'llps-core' ) );
+		self::field( 'review_rating', __( 'Star rating (1.0 to 5.0)', 'llps-core' ) );
+		self::field( 'review_count', __( 'Number of Google reviews', 'llps-core' ), 'number', __( 'Live mode shows this next to the stars. Leave empty to hide the count.', 'llps-core' ) );
 		echo '</table><h2>' . esc_html__( 'Contact', 'llps-core' ) . '</h2><table class="form-table">';
 		self::field( 'phone', __( 'Main phone', 'llps-core' ) );
 		self::field( 'phone_alt', __( 'Office / billing phone', 'llps-core' ) );

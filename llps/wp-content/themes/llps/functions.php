@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LLPS_THEME_VERSION', '1.1.0' );
+define( 'LLPS_THEME_VERSION', '1.2.0' );
 
 require_once get_template_directory() . '/inc/template-tags.php';
 require_once get_template_directory() . '/inc/customizer.php';

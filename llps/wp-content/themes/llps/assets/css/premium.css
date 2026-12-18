@@ -232,3 +232,119 @@ body.nav-open .site-header { backdrop-filter: none; -webkit-backdrop-filter: non
 	.snow-chip { font-size: .8rem; padding: .5rem .85rem .5rem .55rem; }
 	.snow-chip .icon { width: 26px; height: 26px; }
 }
+
+/* ==========================================================================
+   v1.2: pill eyebrows, arrow buttons, rating badge, about collage
+   ========================================================================== */
+
+/* Pill eyebrows with a dot (or a leaf icon) */
+.eyebrow { padding: .42rem .95rem .42rem .8rem; border-radius: 999px; background: rgba(77, 107, 66, .1); letter-spacing: .14em; }
+.eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: var(--llps-moss); box-shadow: 0 0 0 4px rgba(107, 143, 94, .18); }
+.eyebrow--light { background: rgba(255, 255, 255, .1); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+.eyebrow--light::before { background: var(--llps-sand); box-shadow: 0 0 0 4px rgba(216, 195, 160, .22); }
+.eyebrow--leaf::before { display: none; }
+.eyebrow--leaf .icon { width: 16px; height: 16px; color: var(--llps-moss); }
+.cta-band .eyebrow, .section--forest .eyebrow { background: rgba(255, 255, 255, .1); }
+
+/* Pill buttons with a round arrow */
+.btn--arrow { padding-right: .45rem; gap: .9rem; }
+.btn--lg.btn--arrow { padding-right: .5rem; }
+.btn__arrow { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--llps-forest); color: #fff; transition: transform .35s var(--ease), background .25s; }
+.btn--lg .btn__arrow { width: 44px; height: 44px; }
+.btn--primary .btn__arrow { background: var(--llps-sand); color: var(--llps-forest-3); }
+.btn__arrow .icon { width: 18px; height: 18px; transform: rotate(-45deg); transition: transform .35s var(--ease); }
+.btn--arrow:hover .btn__arrow { transform: scale(1.06); }
+.btn--arrow:hover .btn__arrow .icon { transform: rotate(0); }
+
+/* Header phone block */
+.header-phone { gap: .6rem; line-height: 1.15; }
+.header-phone .icon { background: var(--llps-forest); color: var(--llps-sand); width: 40px; height: 40px; padding: 10px; transition: transform .3s var(--ease); }
+.header-phone:hover .icon { transform: rotate(-12deg) scale(1.05); }
+.header-phone span { display: grid; }
+.header-phone small { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--llps-ink-2); }
+@media (max-width: 1100px) { .header-phone span { display: none; } }
+
+/* Hero proof row: rating badge + phone */
+.hero__proof { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
+.hero__proof > * { animation: rise .9s var(--ease) .4s both; }
+.hero__proof .hero__phone { margin: 0; gap: .75rem; line-height: 1.2; }
+.hero__phone > span:last-child { display: grid; font-size: 1.05rem; color: #fff; }
+.hero__phone small { font-size: .78rem; font-weight: 600; color: rgba(255, 255, 255, .78); }
+.hero__phone-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .4); transition: background .25s, color .25s; }
+.hero__phone:hover .hero__phone-icon { background: var(--llps-sand); color: var(--llps-forest-3); box-shadow: none; }
+
+.rating-badge { position: relative; display: inline-flex; align-items: center; gap: .8rem; padding: .6rem 1.1rem .6rem .6rem; border-radius: 999px; background: rgba(255, 255, 255, .96); color: var(--llps-ink); text-decoration: none; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .55); line-height: 1.15; }
+a.rating-badge:hover { color: var(--llps-ink); transform: translateY(-2px); }
+.rating-badge__g { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px var(--llps-line); }
+.rating-badge__body { display: grid; gap: .15rem; }
+.rating-badge__top { display: flex; align-items: center; gap: .5rem; }
+.rating-badge__top strong { font-family: var(--llps-font-display); font-size: 1.4rem; font-weight: 600; color: var(--llps-forest-3); }
+.rating-badge__label { font-size: .78rem; font-weight: 600; color: var(--llps-ink-2); }
+.stars { position: relative; display: inline-block; font-size: 1rem; letter-spacing: .08em; color: #d9d4c6; line-height: 1; }
+.stars__fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--rating, 5) / 5 * 100%); overflow: hidden; color: #f4b400; white-space: nowrap; }
+.rating-badge__demo { position: absolute; top: -10px; right: -6px; padding: .15rem .55rem; border-radius: 999px; background: #b3261e; color: #fff; font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .5); }
+.rating-badge--hero .stars__fill { animation: stars-fill 1.4s var(--ease) .9s both; }
+@keyframes stars-fill { from { width: 0; } }
+
+/* About collage */
+.intro__grid { grid-template-columns: 1.05fr 1fr; }
+.intro__media { padding: 0 0 56px; }
+.intro__media.has-second { padding-right: 18%; }
+.intro__main img, .intro__main .llps-placeholder { border-radius: 32px; aspect-ratio: 4 / 5; }
+.intro__second { position: absolute; right: 0; bottom: 0; width: 46%; border-radius: 26px; overflow: hidden; border: 8px solid var(--llps-paper); box-shadow: var(--llps-shadow-lg); }
+.intro__second img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0; transition: transform 1.2s var(--ease); }
+.intro__second:hover img { transform: scale(1.06); }
+.intro__seal { position: absolute; top: 28px; right: calc(18% - 58px); width: 128px; height: 128px; border-radius: 50%; background: var(--llps-sand); color: var(--llps-forest-3); display: grid; place-items: center; box-shadow: var(--llps-shadow-lg); }
+.intro__media:not(.has-second) .intro__seal { right: -24px; }
+.intro__seal svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: seal-spin 22s linear infinite; }
+.intro__seal text { font: 800 10.5px/1 var(--llps-font-body); letter-spacing: .2em; text-transform: uppercase; fill: var(--llps-forest-3); }
+.intro__seal-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--llps-forest); color: var(--llps-sand); }
+@keyframes seal-spin { to { transform: rotate(360deg); } }
+.intro__stat { position: absolute; left: -28px; bottom: 96px; display: flex; align-items: center; gap: .9rem; max-width: 290px; padding: 1.1rem 1.3rem 1.1rem 1.1rem; border-radius: 22px; background: var(--llps-forest-3); color: rgba(255, 255, 255, .82); font-size: .86rem; line-height: 1.35; box-shadow: var(--llps-shadow-lg); }
+.intro__stat strong { display: block; font-family: var(--llps-font-display); font-size: 2.1rem; font-weight: 500; line-height: 1; color: #fff; margin-bottom: .25rem; }
+.intro__stat-icon { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--llps-sand); color: var(--llps-forest-3); }
+.intro__badge { display: none; }
+
+.feature-card { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.75rem 0 2rem; padding: 1.4rem; border-radius: 22px; background: linear-gradient(135deg, #e7ecdf, #f1f3ea); box-shadow: inset 0 0 0 1px rgba(107, 143, 94, .18); }
+.feature-card__item { display: flex; gap: .85rem; align-items: flex-start; }
+.feature-card__icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--llps-forest); color: var(--llps-sand); transition: transform .4s var(--ease); }
+.feature-card__item:hover .feature-card__icon { transform: rotate(-8deg) scale(1.06); }
+.feature-card h3 { font-family: var(--llps-font-body); font-size: 1rem; font-weight: 800; margin: 0 0 .2rem; letter-spacing: 0; }
+.feature-card p { margin: 0; font-size: .9rem; line-height: 1.5; color: var(--llps-ink-2); }
+
+.intro__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+.ask-expert { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--llps-forest-3); font-weight: 800; line-height: 1.2; }
+.ask-expert > span:last-child { display: grid; }
+.ask-expert small { font-size: .78rem; font-weight: 600; color: var(--llps-ink-2); }
+.ask-expert__icon { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--llps-bone); color: var(--llps-forest); box-shadow: inset 0 0 0 1px var(--llps-line); transition: background .25s, color .25s; }
+.ask-expert:hover .ask-expert__icon { background: var(--llps-forest); color: var(--llps-sand); }
+
+@media (max-width: 860px) {
+	.intro__grid { grid-template-columns: 1fr; }
+	.intro__media.has-second { padding-right: 12%; }
+	.intro__seal { width: 104px; height: 104px; right: 6px; top: 14px; }
+	.intro__seal text { font-size: 9px; }
+	.intro__stat { left: 10px; bottom: 70px; max-width: 240px; }
+	.feature-card { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+	.intro__stat { position: relative; left: auto; bottom: auto; margin-top: -40px; max-width: none; }
+	.intro__media { padding-bottom: 0; }
+	.intro__second { width: 42%; bottom: 60px; }
+	.rating-badge { padding-right: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.intro__seal svg, .rating-badge--hero .stars__fill { animation: none; }
+}
+.intro__seal text { letter-spacing: 0; }
+.intro__seal-icon .icon { width: 24px; height: 24px; }
+
+/* Desktop: the rating floats as a card on the right of the hero, above the fold */
+@media (min-width: 1100px) {
+	.rating-badge--hero { position: absolute; right: calc(max(0px, (100% - var(--wrap) - var(--gutter) * 2) / 2) + var(--gutter)); top: calc(50% - 100px); flex-direction: column; text-align: center; gap: .55rem; padding: 1.4rem 1.6rem 1.25rem; border-radius: 26px; background: rgba(255, 255, 255, .94); backdrop-filter: blur(10px); animation: rise .9s var(--ease) .55s both; }
+	.rating-badge--hero .rating-badge__body { justify-items: center; }
+	.rating-badge--hero .rating-badge__top { flex-direction: column; gap: .35rem; }
+	.rating-badge--hero .rating-badge__top strong { font-size: 2.6rem; line-height: 1; }
+	.rating-badge--hero .stars { font-size: 1.25rem; }
+	.rating-badge--hero .rating-badge__demo { top: -11px; right: 50%; transform: translateX(50%); }
+}

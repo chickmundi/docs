@@ -27,5 +27,13 @@ Phone numbers, emails, service areas, hours, address, socials, the "Free quote" 
 - **Snow removal popup:** shown once per visitor after the delay (or when they scroll 45% down a page), then again after 7 days. It never appears on the Contact page or the snow removal pages. After it is closed, a small "Snow removal quote" button stays in the corner.
 - Turn the popup off with "Show the snow removal popup in winter?" = No.
 
+## Google rating badge (homepage hero)
+LLPS › Business Info › Google rating badge has three modes:
+- **Hidden**: no badge (the default).
+- **Demo placeholder**: shows the stars with a red "Demo" tag. Only for the preview site.
+- **Live**: shows the real rating and review count, linked to the Google Business Profile URL.
+
+Only use Live with the figures shown on LLPS's own Google Business Profile, and update them every month or so. The badge is never added to search-engine schema, so Google won't treat it as a review claim.
+
 ## After deploying changes
 Hostinger caches pages. After uploading new theme or plugin files, clear the cache (hPanel › Websites › demo.chickservice.com › Cache Manager, or the Hostinger plugin's "Clear cache" button in the WP admin bar).

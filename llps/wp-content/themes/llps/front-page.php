@@ -28,10 +28,13 @@ $cat_icons = array( 'lawn-property' => 'mower', 'snow-ice' => 'snow', 'landscapi
 		<h1 id="hero-title" class="hero__title"><?php echo esc_html( get_theme_mod( 'llps_hero_title', 'Exceptional outdoor spaces. Professional property solutions.' ) ); ?></h1>
 		<p class="hero__text"><?php echo esc_html( get_theme_mod( 'llps_hero_text', 'Family-owned landscaping, lawn care, snow removal and outdoor construction for homes, acreages and businesses. One local team, year-round.' ) ); ?></p>
 		<div class="hero__actions">
-			<a class="btn btn--sand btn--lg" href="<?php echo esc_url( llps_t_quote_url() ); ?>"><?php echo esc_html( llps_t_quote_label() ); ?> <?php echo llps_icon( 'arrow' ); // phpcs:ignore ?></a>
+			<a class="btn btn--sand btn--lg btn--arrow" href="<?php echo esc_url( llps_t_quote_url() ); ?>"><?php echo esc_html( llps_t_quote_label() ); ?> <span class="btn__arrow"><?php echo llps_icon( 'arrow' ); // phpcs:ignore ?></span></a>
 			<a class="btn btn--outline-light btn--lg" href="<?php echo esc_url( home_url( '/services/' ) ); ?>"><?php esc_html_e( 'Explore Our Services', 'llps' ); ?></a>
 		</div>
-		<a class="hero__phone" href="<?php echo esc_url( llps_t_tel() ); ?>"><?php echo llps_icon( 'phone' ); // phpcs:ignore ?> <?php echo esc_html( sprintf( __( 'Prefer to talk? Call %s', 'llps' ), llps_t( 'phone' ) ) ); ?></a>
+		<div class="hero__proof">
+			<?php echo llps_rating_badge( 'rating-badge--hero' ); // phpcs:ignore ?>
+			<a class="hero__phone" href="<?php echo esc_url( llps_t_tel() ); ?>"><span class="hero__phone-icon"><?php echo llps_icon( 'phone' ); // phpcs:ignore ?></span><span><small><?php esc_html_e( 'Prefer to talk?', 'llps' ); ?></small><?php echo esc_html( llps_t( 'phone' ) ); ?></span></a>
+		</div>
 	</div>
 	<span class="hero__scroll" aria-hidden="true"></span>
 </section>
@@ -63,22 +66,51 @@ $marquee = array( array( 'mower', __( 'Lawn care', 'llps' ) ), array( 'snow', __
 	</div>
 </div>
 
+<?php
+$intro_img  = $intro_id ?: $hero_id;
+$second_img = 0;
+foreach ( $projects as $p ) {
+	$tid = (int) get_post_thumbnail_id( $p );
+	if ( $tid && $tid !== $intro_img && $tid !== $hero_id ) {
+		$second_img = $tid;
+		break;
+	}
+}
+?>
 <section class="section intro" aria-labelledby="intro-title">
 	<div class="wrap intro__grid">
-		<div class="intro__media reveal">
-			<div class="img-reveal"><?php echo llps_image( $intro_id ?: $hero_id, 'llps-tall', array( 'class' => 'intro__img', 'alt' => '' ) ); // phpcs:ignore ?></div>
-			<div class="intro__badge"><span><?php esc_html_e( 'No job is too big or too small', 'llps' ); ?></span></div>
+		<div class="intro__media reveal<?php echo $second_img ? ' has-second' : ''; ?>">
+			<div class="intro__main img-reveal"><?php echo llps_image( $intro_img, 'llps-tall', array( 'class' => 'intro__img', 'alt' => '' ) ); // phpcs:ignore ?></div>
+			<?php if ( $second_img ) : ?>
+				<div class="intro__second"><?php echo llps_image( $second_img, 'medium_large', array( 'class' => 'intro__img2', 'alt' => '' ) ); // phpcs:ignore ?></div>
+			<?php endif; ?>
+			<div class="intro__seal" aria-hidden="true">
+				<svg viewBox="0 0 120 120"><defs><path id="seal-path" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#seal-path" textLength="286" lengthAdjust="spacing"><?php esc_html_e( 'Family-owned · Sherwood Park ·', 'llps' ); ?></textPath></text></svg>
+				<span class="intro__seal-icon"><?php echo llps_icon( 'leaf' ); // phpcs:ignore ?></span>
+			</div>
+			<div class="intro__stat">
+				<span class="intro__stat-icon"><?php echo llps_icon( 'snow' ); // phpcs:ignore ?></span>
+				<span><strong>24h</strong><?php esc_html_e( 'Snow clearing guarantee, or the next clearing is free', 'llps' ); ?></span>
+			</div>
 		</div>
 		<div class="intro__copy reveal">
-			<p class="eyebrow"><?php esc_html_e( 'About LLPS', 'llps' ); ?></p>
+			<p class="eyebrow eyebrow--leaf"><?php echo llps_icon( 'leaf' ); // phpcs:ignore ?><?php esc_html_e( 'About LLPS', 'llps' ); ?></p>
 			<h2 id="intro-title" class="display"><?php echo esc_html( get_theme_mod( 'llps_intro_title', 'Consistent details. Real customer service. Great results.' ) ); ?></h2>
 			<p class="lead"><?php esc_html_e( 'Labrecque Landscaping & Property Services is a family-owned company that has grown from lawn care and snow removal into full landscaping, hardscaping, concrete and carpentry. We treat every property like it belongs to a neighbour, because here, it usually does.', 'llps' ); ?></p>
-			<ul class="checklist">
-				<li><?php echo llps_icon( 'check' ); // phpcs:ignore ?> <?php esc_html_e( 'Year-round care from one local team', 'llps' ); ?></li>
-				<li><?php echo llps_icon( 'check' ); // phpcs:ignore ?> <?php esc_html_e( 'Homes, acreages and commercial properties', 'llps' ); ?></li>
-				<li><?php echo llps_icon( 'check' ); // phpcs:ignore ?> <?php esc_html_e( 'Trusted partner trades for specialty work', 'llps' ); ?></li>
-			</ul>
-			<a class="btn btn--ghost" href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'Our story', 'llps' ); ?> <?php echo llps_icon( 'arrow' ); // phpcs:ignore ?></a>
+			<div class="feature-card">
+				<div class="feature-card__item">
+					<span class="feature-card__icon"><?php echo llps_icon( 'sprout' ); // phpcs:ignore ?></span>
+					<div><h3><?php esc_html_e( 'Year-round care', 'llps' ); ?></h3><p><?php esc_html_e( 'Lawns in summer, snow in winter, from one local team.', 'llps' ); ?></p></div>
+				</div>
+				<div class="feature-card__item">
+					<span class="feature-card__icon"><?php echo llps_icon( 'home' ); // phpcs:ignore ?></span>
+					<div><h3><?php esc_html_e( 'Every kind of property', 'llps' ); ?></h3><p><?php esc_html_e( 'Homes, acreages and commercial lots, with trusted partner trades.', 'llps' ); ?></p></div>
+				</div>
+			</div>
+			<div class="intro__actions">
+				<a class="btn btn--primary btn--arrow" href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'Our story', 'llps' ); ?> <span class="btn__arrow"><?php echo llps_icon( 'arrow' ); // phpcs:ignore ?></span></a>
+				<a class="ask-expert" href="<?php echo esc_url( llps_t_tel() ); ?>"><span class="ask-expert__icon"><?php echo llps_icon( 'phone' ); // phpcs:ignore ?></span><span><small><?php esc_html_e( 'Ask an expert', 'llps' ); ?></small><?php echo esc_html( llps_t( 'phone' ) ); ?></span></a>
+			</div>
 		</div>
 	</div>
 </section>

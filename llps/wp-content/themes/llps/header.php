@@ -42,7 +42,7 @@
 			</div>
 		</nav>
 		<div class="site-header__actions">
-			<a class="header-phone" href="<?php echo esc_url( llps_t_tel() ); ?>"><?php echo llps_icon( 'phone' ); // phpcs:ignore ?><span><?php echo esc_html( llps_t( 'phone', '587-988-8266' ) ); ?></span></a>
+			<a class="header-phone" href="<?php echo esc_url( llps_t_tel() ); ?>"><?php echo llps_icon( 'phone' ); // phpcs:ignore ?><span><small><?php esc_html_e( 'Call the team', 'llps' ); ?></small><?php echo esc_html( llps_t( 'phone', '587-988-8266' ) ); ?></span></a>
 			<a class="btn btn--primary btn--sm header-cta" href="<?php echo esc_url( llps_t_quote_url() ); ?>"><?php esc_html_e( 'Get a Quote', 'llps' ); ?></a>
 			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
 				<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'llps' ); ?></span>
