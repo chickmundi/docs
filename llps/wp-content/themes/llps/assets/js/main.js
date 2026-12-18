@@ -153,12 +153,38 @@
 	}
 
 	// Before / after sliders.
+	var baReduce = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 	d.querySelectorAll( '[data-ba]' ).forEach( function ( el ) {
 		var frame = el.querySelector( '.ba__frame' );
 		var range = el.querySelector( '.ba__range' );
-		var set = function () { frame.style.setProperty( '--pos', range.value + '%' ); };
-		range.addEventListener( 'input', set );
+		var touched = false;
+		var set = function () {
+			var v = +range.value;
+			frame.style.setProperty( '--pos', v + '%' );
+			frame.style.setProperty( '--before-o', v < 14 ? 0 : 1 );
+			frame.style.setProperty( '--after-o', v > 86 ? 0 : 1 );
+		};
+		range.addEventListener( 'input', function () { touched = true; el.classList.add( 'is-touched' ); set(); } );
 		set();
+		// A one-time sweep shows visitors the photo can be dragged.
+		if ( baReduce || ! ( 'IntersectionObserver' in window ) ) { return; }
+		var io = new IntersectionObserver( function ( entries ) {
+			if ( ! entries[ 0 ].isIntersecting ) { return; }
+			io.disconnect();
+			var keys = [ 50, 28, 72, 50 ], t0 = null, dur = 1800;
+			var step = function ( now ) {
+				if ( touched ) { return; }
+				t0 = t0 || now;
+				var k = Math.min( 1, ( now - t0 ) / dur ) * ( keys.length - 1 );
+				var i = Math.min( keys.length - 2, Math.floor( k ) ), f = k - i;
+				f = f < 0.5 ? 2 * f * f : 1 - Math.pow( -2 * f + 2, 2 ) / 2;
+				range.value = keys[ i ] + ( keys[ i + 1 ] - keys[ i ] ) * f;
+				set();
+				if ( k < keys.length - 1 ) { requestAnimationFrame( step ); }
+			};
+			setTimeout( function () { requestAnimationFrame( step ); }, 400 );
+		}, { threshold: 0.6 } );
+		io.observe( frame );
 	} );
 	/* ================= Premium layer ================= */
 	var fine = window.matchMedia( '(hover: hover) and (pointer: fine)' ).matches;
@@ -262,11 +288,11 @@
 		} );
 	}
 
-	// Seasonal snow removal popup.
+	// Seasonal popup (snow in winter, clean-ups in spring and fall, lawn care in summer).
 	var pop = d.querySelector( '[data-snow-pop]' );
 	var chip = d.querySelector( '[data-snow-chip]' );
 	if ( pop && typeof pop.showModal === 'function' ) {
-		var KEY = 'llps_snow_pop';
+		var KEY = pop.getAttribute( 'data-season' ) === 'winter' ? 'llps_snow_pop' : 'llps_pop_' + pop.getAttribute( 'data-season' );
 		var WEEK = 7 * 24 * 3600 * 1000;
 		var store = function ( k, v ) { try { if ( v === undefined ) { return localStorage.getItem( k ); } localStorage.setItem( k, v ); } catch ( e ) { return null; } };
 		var seen = +( store( KEY ) || 0 );

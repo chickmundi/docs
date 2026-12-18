@@ -247,7 +247,7 @@ class LLPS_Quote_Form {
 				<?php endforeach; ?>
 				<div class="llps-field">
 					<label for="llps-desc"><?php esc_html_e( 'Describe the job', 'llps-core' ); ?> <abbr title="required">*</abbr></label>
-					<textarea id="llps-desc" name="description" rows="4" required maxlength="4000" aria-describedby="llps-desc-count" placeholder="<?php esc_attr_e( 'What would you like done? Anything we should know about the property?', 'llps-core' ); ?>"></textarea>
+					<textarea id="llps-desc" name="description" rows="4" required maxlength="4000" aria-describedby="llps-desc-count" placeholder="<?php esc_attr_e( 'What would you like done? Anything we should know about the property?', 'llps-core' ); ?>"><?php echo isset( $_GET['estimate'] ) ? esc_textarea( mb_substr( sanitize_text_field( wp_unslash( $_GET['estimate'] ) ), 0, 300 ) . "\n" ) : ''; // phpcs:ignore WordPress.Security.NonceVerification ?></textarea>
 					<p class="llps-help lq-count" id="llps-desc-count" aria-live="off"><span data-count>0</span> / 4000</p>
 				</div>
 				<div class="llps-field">

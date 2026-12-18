@@ -50,8 +50,9 @@
 	<a class="is-primary" href="<?php echo esc_url( llps_t_quote_url() ); ?>"><?php esc_html_e( 'Get a quote', 'llps' ); ?></a>
 </div>
 <?php
-$llps_snow_skip = is_page( 'contact' ) || is_singular( 'llps_service' ) && in_array( get_post_field( 'post_name' ), array( 'snow-removal', 'commercial-snow-removal' ), true );
-if ( llps_t_is_winter() && 'yes' === llps_t( 'snow_popup', 'yes' ) && ! $llps_snow_skip ) {
+$llps_s         = llps_season_data();
+$llps_snow_skip = is_page( 'contact' ) || ( is_singular( 'llps_service' ) && in_array( get_post_field( 'post_name' ), $llps_s['skip'], true ) );
+if ( 'yes' === llps_t( 'snow_popup', 'yes' ) && ! $llps_snow_skip ) {
 	get_template_part( 'template-parts/snow-popup' );
 }
 ?>

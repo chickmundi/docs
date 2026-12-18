@@ -123,13 +123,47 @@ function llps_route_email( string $group ): string {
 
 /** Whether the site is in winter (snow) mode. */
 function llps_is_winter(): bool {
+	return 'winter' === llps_season();
+}
+
+/**
+ * Current marketing season: winter, spring, summer or fall.
+ * Auto mode (Edmonton region): winter Nov 1 to Apr 15, spring to May 31,
+ * summer June to August, fall September and October.
+ * On a non-public (demo) site, or for editors, ?llps_season=spring previews a season.
+ */
+function llps_season(): string {
+	static $season = null;
+	if ( null !== $season ) {
+		return $season;
+	}
+	$valid = array( 'winter', 'spring', 'summer', 'fall' );
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$preview = isset( $_GET['llps_season'] ) ? sanitize_key( wp_unslash( $_GET['llps_season'] ) ) : '';
+	if ( $preview && in_array( $preview, $valid, true ) && ( ! get_option( 'blog_public' ) || current_user_can( 'edit_posts' ) ) ) {
+		return $season = $preview;
+	}
 	$mode = (string) llps_get( 'season' );
-	if ( 'winter' === $mode ) {
-		return true;
+	if ( in_array( $mode, $valid, true ) ) {
+		return $season = $mode;
 	}
-	if ( 'summer' === $mode ) {
-		return false;
+	$md = (int) wp_date( 'nd' ); // e.g. 415 = April 15.
+	if ( $md >= 1101 || $md <= 415 ) {
+		$auto = 'winter';
+	} elseif ( $md <= 531 ) {
+		$auto = 'spring';
+	} elseif ( $md <= 831 ) {
+		$auto = 'summer';
+	} else {
+		$auto = 'fall';
 	}
-	$m = (int) wp_date( 'n' );
-	return (bool) apply_filters( 'llps_is_winter', $m >= 11 || $m <= 4 );
+	$auto = (string) apply_filters( 'llps_season', $auto );
+	// Back-compat: the old llps_is_winter filter can still force winter on or off.
+	$forced = apply_filters( 'llps_is_winter', 'winter' === $auto );
+	if ( $forced && 'winter' !== $auto ) {
+		$auto = 'winter';
+	} elseif ( ! $forced && 'winter' === $auto ) {
+		$auto = 'spring';
+	}
+	return $season = in_array( $auto, $valid, true ) ? $auto : 'summer';
 }

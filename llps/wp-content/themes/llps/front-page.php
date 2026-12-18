@@ -8,10 +8,11 @@
 defined( 'ABSPATH' ) || exit;
 get_header();
 
-$hero_id   = (int) get_theme_mod( 'llps_hero_image' );
+$season    = llps_season_data();
+$hero_id   = $season['image'];
 $intro_id  = (int) get_theme_mod( 'llps_intro_image' );
 $cats      = get_terms( array( 'taxonomy' => 'llps_service_cat', 'hide_empty' => true, 'orderby' => 'term_id', 'order' => 'ASC' ) );
-$featured  = array_filter( array_map( static fn( $slug ) => get_page_by_path( $slug, OBJECT, 'llps_service' ), array( 'lawn-care', 'snow-removal', 'landscaping' ) ) );
+$featured  = array_filter( array_map( static fn( $slug ) => get_page_by_path( $slug, OBJECT, 'llps_service' ), $season['featured'] ) );
 $projects  = llps_projects( '', 8 );
 $ba        = llps_projects( '', 3, true );
 $reviews   = llps_testimonials( 6 );
@@ -19,17 +20,24 @@ $faqs      = llps_faqs( 'general', 6 );
 $cat_icons = array( 'lawn-property' => 'mower', 'snow-ice' => 'snow', 'landscaping' => 'stone', 'construction' => 'hammer' );
 ?>
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero hero--<?php echo esc_attr( $season['key'] ); ?>" aria-labelledby="hero-title" data-season="<?php echo esc_attr( $season['key'] ); ?>">
 	<div class="hero__media">
 		<?php echo llps_image( $hero_id, 'llps-hero', array( 'class' => 'hero__img is-hero', 'alt' => '', 'sizes' => '100vw' ) ); // phpcs:ignore ?>
 	</div>
+	<?php if ( in_array( $season['key'], array( 'winter', 'fall' ), true ) ) : ?>
+		<span class="hero__particles hero__particles--<?php echo esc_attr( $season['key'] ); ?>" aria-hidden="true"><?php echo str_repeat( '<i></i>', 14 ); // phpcs:ignore ?></span>
+	<?php endif; ?>
 	<div class="wrap hero__inner">
-		<p class="eyebrow eyebrow--light hero__kicker"><?php echo esc_html( get_theme_mod( 'llps_hero_kicker', 'Sherwood Park · Edmonton · Surrounding communities' ) ); ?></p>
-		<h1 id="hero-title" class="hero__title"><?php echo esc_html( get_theme_mod( 'llps_hero_title', 'Exceptional outdoor spaces. Professional property solutions.' ) ); ?></h1>
-		<p class="hero__text"><?php echo esc_html( get_theme_mod( 'llps_hero_text', 'Family-owned landscaping, lawn care, snow removal and outdoor construction for homes, acreages and businesses. One local team, year-round.' ) ); ?></p>
+		<?php if ( 'summer' === $season['key'] ) : ?>
+			<p class="eyebrow eyebrow--light hero__kicker"><?php echo esc_html( get_theme_mod( 'llps_hero_kicker', 'Sherwood Park · Edmonton · Surrounding communities' ) ); ?></p>
+		<?php else : ?>
+			<a class="hero__kicker hero__season hero__season--<?php echo esc_attr( $season['key'] ); ?>" href="<?php echo esc_url( $season['url'] ); ?>"><span class="hero__season-icon"><?php echo llps_icon( $season['icon'] ); // phpcs:ignore ?></span><span><?php echo esc_html( $season['topbar'] ); ?></span><?php echo llps_icon( 'chevron' ); // phpcs:ignore ?></a>
+		<?php endif; ?>
+		<h1 id="hero-title" class="hero__title"><?php echo esc_html( $season['title'] ); ?></h1>
+		<p class="hero__text"><?php echo esc_html( $season['text'] ); ?></p>
 		<div class="hero__actions">
-			<a class="btn btn--sand btn--lg btn--arrow" href="<?php echo esc_url( llps_t_quote_url() ); ?>"><?php echo esc_html( llps_t_quote_label() ); ?> <span class="btn__arrow"><?php echo llps_icon( 'arrow' ); // phpcs:ignore ?></span></a>
-			<a class="btn btn--outline-light btn--lg" href="<?php echo esc_url( home_url( '/services/' ) ); ?>"><?php esc_html_e( 'Explore Our Services', 'llps' ); ?></a>
+			<a class="btn btn--sand btn--lg btn--arrow" href="<?php echo esc_url( $season['cta'] ? $season['quote'] : llps_t_quote_url() ); ?>"><?php echo esc_html( $season['cta'] ?: llps_t_quote_label() ); ?> <span class="btn__arrow"><?php echo llps_icon( 'arrow' ); // phpcs:ignore ?></span></a>
+			<a class="btn btn--outline-light btn--lg" href="<?php echo esc_url( 'summer' === $season['key'] ? home_url( '/services/' ) : $season['url'] ); ?>"><?php echo esc_html( array( 'winter' => __( 'See snow removal plans', 'llps' ), 'spring' => __( 'See spring packages', 'llps' ), 'fall' => __( 'See fall clean-ups', 'llps' ) )[ $season['key'] ] ?? __( 'Explore Our Services', 'llps' ) ); ?></a>
 		</div>
 		<div class="hero__proof">
 			<?php echo llps_rating_badge( 'rating-badge--hero' ); // phpcs:ignore ?>
@@ -114,6 +122,13 @@ foreach ( $projects as $p ) {
 		</div>
 	</div>
 </section>
+
+<?php
+$llps_est = in_array( $season['key'], array( 'winter', 'fall' ), true ) ? do_shortcode( '[llps_snow_estimate title="' . esc_attr__( 'What will snow removal cost this winter?', 'llps' ) . '"]' ) : '';
+if ( $llps_est ) :
+	?>
+<section class="section section--est" id="estimate" aria-label="<?php esc_attr_e( 'Instant snow removal estimate', 'llps' ); ?>"><div class="wrap reveal"><?php echo $llps_est; // phpcs:ignore ?></div></section>
+<?php endif; ?>
 
 <?php if ( $cats && ! is_wp_error( $cats ) ) : ?>
 <section class="section section--bone categories" aria-labelledby="cats-title">

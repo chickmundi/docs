@@ -22,12 +22,14 @@ Not run: Lighthouse on the demo (this build container cannot reach demo.chickser
 
 - **Google rating badge is a demo placeholder (4.9 stars, red "Demo" tag).** We found no Google reviews for LLPS online. Before launch, in LLPS › Business Info › Google rating badge: set it to **Hidden**, or to **Live** with LLPS's real rating, review count and Google Business Profile URL. Never launch with "Demo".
 
+- **Snow estimate uses demo prices (red "Demo prices" tag).** LLPS has not provided price ranges. Before launch, in LLPS › Business Info › Snow estimate: set it to **Hidden**, or enter LLPS-approved ranges and set it to **Live**. Never launch with "Demo prices".
+
 ## Launch steps (need David's go-ahead; llps.ca is live on Wix)
 1. LLPS answers the open questions below. Update Business Info and content.
 2. Add the AI key to `wp-config.php` and run the test suite in LLPS › AI Assistant › Test.
 3. Install an SMTP plugin and send a test lead to office@ and sales@.
 4. Point llps.ca to the new hosting (domain, SSL), set Home and Site URL to https://www.llps.ca and run `wp search-replace` from the demo URL.
-5. Clear the email override, switch the Google rating badge off or to Live with real figures, and turn indexing on. Submit the sitemap in Google Search Console and update the Google Business Profile website link.
+5. Clear the email override, switch the Google rating badge and the snow estimate off or to Live with real figures, and turn indexing on. Submit the sitemap in Google Search Console and update the Google Business Profile website link.
 6. Make sure HTML is not cached by browsers. Hostinger's default WordPress `.htaccess` sets `ExpiresDefault "access plus 1 weeks"`, which makes browsers keep pages for 7 days. Add this above `# BEGIN WordPress`:
    ```
    <IfModule mod_expires.c>
@@ -43,6 +45,8 @@ Not run: Lighthouse on the demo (this build container cannot reach demo.chickser
 3. Snow guarantee wording: which snowfall amount triggers clearing? The site says "within 24 hours of a completed snowfall", as published.
 4. Do LLPS own the two photos marked "needs ownership confirmation" (stone patio, plow truck)?
 5. Real testimonials with permission, the Google Business Profile URL, and the real Google star rating and review count (for the hero badge).
-6. Photos of landscaping, hardscaping and concrete work (none on llps.ca today).
+6. Photos of landscaping, hardscaping and concrete work (none on llps.ca today), and before/after photo pairs of the same spot for the sliders.
 7. Privacy policy review (PIPEDA/PIPA draft included).
 8. Which AI provider and key to use, and a monthly budget.
+9. Snow estimate price ranges per driveway size, sidewalk option and plan (Essential, Premium), and whether prices are per month or per season.
+10. Seasonal hero photos for winter, spring, summer and fall (real LLPS work).

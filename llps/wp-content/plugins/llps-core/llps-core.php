@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LLPS_CORE_VERSION', '1.2.2' );
+define( 'LLPS_CORE_VERSION', '1.3.0' );
 define( 'LLPS_CORE_FILE', __FILE__ );
 define( 'LLPS_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LLPS_CORE_URL', plugin_dir_url( __FILE__ ) );
@@ -28,6 +28,7 @@ require_once LLPS_CORE_DIR . 'includes/class-leads.php';
 require_once LLPS_CORE_DIR . 'includes/class-quote-form.php';
 require_once LLPS_CORE_DIR . 'includes/class-knowledge-base.php';
 require_once LLPS_CORE_DIR . 'includes/class-ai-providers.php';
+require_once LLPS_CORE_DIR . 'includes/class-estimator.php';
 require_once LLPS_CORE_DIR . 'includes/class-chat-flow.php';
 require_once LLPS_CORE_DIR . 'includes/class-chatbot.php';
 require_once LLPS_CORE_DIR . 'includes/class-chat-admin.php';
@@ -46,6 +47,7 @@ add_action(
 		LLPS_Meta_Boxes::init();
 		LLPS_Leads::init();
 		LLPS_Quote_Form::init();
+		LLPS_Estimator::init();
 		LLPS_Knowledge_Base::init();
 		LLPS_Chatbot::init();
 		LLPS_Chat_Admin::init();

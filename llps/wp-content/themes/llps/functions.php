@@ -5,11 +5,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LLPS_THEME_VERSION', '1.2.3' );
+define( 'LLPS_THEME_VERSION', '1.3.0' );
 
 require_once get_template_directory() . '/inc/template-tags.php';
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/mega-menu.php';
+require_once get_template_directory() . '/inc/seasons.php';
 
 add_action(
 	'after_setup_theme',
@@ -109,6 +110,7 @@ add_filter(
 		if ( is_front_page() || is_singular( 'llps_service' ) || is_page_template( array( 'page-about.php' ) ) ) {
 			$classes[] = 'has-dark-hero';
 		}
+		$classes[] = 'season-' . llps_t_season();
 		return $classes;
 	}
 );

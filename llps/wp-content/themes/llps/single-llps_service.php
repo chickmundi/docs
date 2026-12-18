@@ -49,6 +49,13 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
+	<?php
+	$llps_est = 'snow-removal' === get_post_field( 'post_name' ) ? do_shortcode( '[llps_snow_estimate]' ) : '';
+	if ( $llps_est ) :
+		?>
+		<section class="section section--est" id="estimate"><div class="wrap reveal"><?php echo $llps_est; // phpcs:ignore ?></div></section>
+	<?php endif; ?>
+
 	<?php if ( $includes ) : ?>
 	<section class="section section--bone">
 		<div class="wrap">

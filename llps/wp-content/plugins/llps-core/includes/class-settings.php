@@ -34,6 +34,9 @@ class LLPS_Settings {
 			'season'         => 'auto',
 			'snow_popup'     => 'yes',
 			'snow_popup_delay' => '8',
+			'estimate_mode'  => 'off',
+			'estimate_unit'  => 'per month',
+			'estimate_rates' => class_exists( 'LLPS_Estimator' ) ? LLPS_Estimator::default_rates() : '',
 			'review_badge'   => 'off',
 			'review_rating'  => '4.9',
 			'review_count'   => '',
@@ -76,7 +79,7 @@ class LLPS_Settings {
 		$out  = array();
 		$urls = array( 'gbp_url', 'facebook', 'instagram', 'linkedin', 'twitter', 'youtube' );
 		$mail = array( 'email_office', 'email_sales', 'email_public', 'email_override' );
-		$long = array( 'hours', 'service_areas', 'redirects' );
+		$long = array( 'hours', 'service_areas', 'redirects', 'estimate_rates' );
 		foreach ( self::defaults() as $key => $default ) {
 			$val = isset( $input[ $key ] ) ? wp_unslash( $input[ $key ] ) : '';
 			if ( in_array( $key, $urls, true ) ) {
@@ -85,6 +88,8 @@ class LLPS_Settings {
 				$out[ $key ] = sanitize_email( $val );
 			} elseif ( in_array( $key, $long, true ) ) {
 				$out[ $key ] = sanitize_textarea_field( $val );
+			} elseif ( 'estimate_mode' === $key ) {
+				$out[ $key ] = in_array( $val, array( 'off', 'demo', 'live' ), true ) ? $val : 'off';
 			} elseif ( 'review_badge' === $key ) {
 				$out[ $key ] = in_array( $val, array( 'off', 'demo', 'live' ), true ) ? $val : 'off';
 			} elseif ( 'review_rating' === $key ) {
@@ -116,7 +121,13 @@ class LLPS_Settings {
 			echo '</select>';
 		} elseif ( 'season' === $type ) {
 			echo '<select id="llps-' . esc_attr( $key ) . '" name="' . esc_attr( $name ) . '">';
-			foreach ( array( 'auto' => __( 'Automatic (winter = November to April)', 'llps-core' ), 'winter' => __( 'Always winter', 'llps-core' ), 'summer' => __( 'Always summer', 'llps-core' ) ) as $k => $l ) {
+			foreach ( array( 'auto' => __( 'Automatic (winter Nov to mid-Apr, spring to May, summer Jun to Aug, fall Sep to Oct)', 'llps-core' ), 'winter' => __( 'Always winter', 'llps-core' ), 'spring' => __( 'Always spring', 'llps-core' ), 'summer' => __( 'Always summer', 'llps-core' ), 'fall' => __( 'Always fall', 'llps-core' ) ) as $k => $l ) {
+				echo '<option value="' . esc_attr( $k ) . '"' . selected( $val, $k, false ) . '>' . esc_html( $l ) . '</option>';
+			}
+			echo '</select>';
+		} elseif ( 'estimate_mode' === $type ) {
+			echo '<select id="llps-' . esc_attr( $key ) . '" name="' . esc_attr( $name ) . '">';
+			foreach ( array( 'off' => __( 'Hidden', 'llps-core' ), 'demo' => __( 'Demo prices (shows a "Demo prices" tag)', 'llps-core' ), 'live' => __( 'Live: LLPS-approved prices', 'llps-core' ) ) as $k => $l ) {
 				echo '<option value="' . esc_attr( $k ) . '"' . selected( $val, $k, false ) . '>' . esc_html( $l ) . '</option>';
 			}
 			echo '</select>';
@@ -150,9 +161,13 @@ class LLPS_Settings {
 		self::field( 'founded', __( 'Year founded', 'llps-core' ), 'text', __( 'llps.ca says both 2014 and 2015. Enter the confirmed year; it stays hidden while empty.', 'llps-core' ) );
 		self::field( 'free_quotes', __( 'Advertise free quotes?', 'llps-core' ), 'yesno', __( 'Controls whether buttons say "Request a Free Quote".', 'llps-core' ) );
 		echo '</table><h2>' . esc_html__( 'Seasonal promotion', 'llps-core' ) . '</h2><table class="form-table">';
-		self::field( 'season', __( 'Season', 'llps-core' ), 'season', __( 'Winter features snow removal in the menu, the quote form and the top bar.', 'llps-core' ) );
-		self::field( 'snow_popup', __( 'Show the snow removal popup in winter?', 'llps-core' ), 'yesno', __( 'Shown once per visitor (again after 7 days), never on the contact or snow removal pages.', 'llps-core' ) );
+		self::field( 'season', __( 'Season', 'llps-core' ), 'season', __( 'Switches the homepage hero, featured services, top bar and popup. Winter also features snow removal in the menu and the quote form. Preview any season on the demo with ?llps_season=spring.', 'llps-core' ) );
+		self::field( 'snow_popup', __( 'Show the seasonal popup?', 'llps-core' ), 'yesno', __( 'Snow removal in winter, clean-ups in spring and fall, lawn care in summer. Shown once per visitor (again after 7 days), never on the contact page or the featured service\'s own page.', 'llps-core' ) );
 		self::field( 'snow_popup_delay', __( 'Popup delay (seconds)', 'llps-core' ), 'number' );
+		echo '</table><h2>' . esc_html__( 'Snow estimate (instant price range)', 'llps-core' ) . '</h2><table class="form-table">';
+		self::field( 'estimate_mode', __( 'Snow estimate', 'llps-core' ), 'estimate_mode', __( 'Shown on the snow removal page and on the homepage in fall and winter. Use "Live" only with price ranges LLPS has approved.', 'llps-core' ) );
+		self::field( 'estimate_unit', __( 'Price unit', 'llps-core' ), 'text', __( 'For example "per month" or "per season".', 'llps-core' ) );
+		self::field( 'estimate_rates', __( 'Price ranges', 'llps-core' ), 'textarea', __( 'One option per line: group | label | low | high. Groups: driveway (base price), walk (added to the base), plan (multiplier, e.g. 1.3). The total is rounded to the nearest $5.', 'llps-core' ) );
 		echo '</table><h2>' . esc_html__( 'Google rating badge (homepage hero)', 'llps-core' ) . '</h2><table class="form-table">';
 		self::field( 'review_badge', __( 'Rating badge', 'llps-core' ), 'review_badge', __( 'Only choose "Live" with LLPS\'s real Google Business Profile figures. "Demo" is for the preview site and must be switched off or made live before launch.', 'llps-core' ) );
 		self::field( 'review_rating', __( 'Star rating (1.0 to 5.0)', 'llps-core' ) );
