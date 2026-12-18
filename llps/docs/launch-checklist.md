@@ -1,0 +1,39 @@
+# QA results, launch steps and open questions
+
+## QA done (18 Dec 2026)
+| Check | Result |
+|---|---|
+| PHP lint (all files) and JS parse | Pass |
+| Seed, media import, knowledge rebuild on Hostinger (WP 7.2, PHP 8.3) | Pass: 11 services, 21 FAQs, 5 areas, 18 LLPS photos, 67 passages |
+| Pages: home, services, a service page, gallery, about, areas, contact, blog, privacy | 200 on the demo |
+| Redirects `/lawn-care`, `/services-3`, `/post/*` | 301 to new URLs |
+| 404 page, `/llms.txt` | Pass |
+| Chat endpoint (fallback mode) | Correct sourced answer for "snow removal in Beaumont" |
+| axe-core WCAG 2.2 A/AA on 8 page types | 0 violations, after darkening the small green labels |
+| Keyboard: skip link, visible focus, one h1 per page | Pass |
+| Mobile 390 px: no horizontal scroll, sticky call and quote bar | Pass |
+| Demo is noindex | `blog_public = 0`; the WP sitemap is off while noindex is set |
+
+Not run: Lighthouse on the demo (this build container cannot reach demo.chickservice.com). Run PageSpeed Insights on the demo URL before launch.
+
+## Demo-only settings to undo at launch
+- **LLPS › Business Info › "Testing: send ALL lead emails to"** is set to David's address so test leads do not reach LLPS. Clear it at launch.
+- **Settings › Reading › Discourage search engines** is on. Turn it off at launch.
+
+## Launch steps (need David's go-ahead; llps.ca is live on Wix)
+1. LLPS answers the open questions below. Update Business Info and content.
+2. Add the AI key to `wp-config.php` and run the test suite in LLPS › AI Assistant › Test.
+3. Install an SMTP plugin and send a test lead to office@ and sales@.
+4. Point llps.ca to the new hosting (domain, SSL), set Home and Site URL to https://www.llps.ca and run `wp search-replace` from the demo URL.
+5. Clear the email override and turn indexing on. Submit the sitemap in Google Search Console and update the Google Business Profile website link.
+6. Check the old Wix URLs redirect (`/lawn-care`, `/snow-removal`, `/services-3`, `/post/...`).
+
+## Open questions for LLPS
+1. Founding year: 2014 or 2015? (Both appear on llps.ca.) The site shows no year until confirmed.
+2. Business hours and a street address (optional) for the contact page and Google schema.
+3. Snow guarantee wording: which snowfall amount triggers clearing? The site says "within 24 hours of a completed snowfall", as published.
+4. Do LLPS own the two photos marked "needs ownership confirmation" (stone patio, plow truck)?
+5. Real testimonials with permission, and the Google Business Profile URL.
+6. Photos of landscaping, hardscaping and concrete work (none on llps.ca today).
+7. Privacy policy review (PIPEDA/PIPA draft included).
+8. Which AI provider and key to use, and a monthly budget.
