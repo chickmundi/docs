@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LLPS_CORE_VERSION', '1.2.0' );
+define( 'LLPS_CORE_VERSION', '1.2.1' );
 define( 'LLPS_CORE_FILE', __FILE__ );
 define( 'LLPS_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LLPS_CORE_URL', plugin_dir_url( __FILE__ ) );
