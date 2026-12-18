@@ -1,0 +1,4 @@
+/* Editor styles: mirror front-end typography for page and post content. */
+body { font-family: Manrope, system-ui, sans-serif; font-size: 1.08rem; line-height: 1.7; color: #1c1d1a; }
+h1, h2, h3, h4 { font-family: Fraunces, Georgia, serif; font-weight: 500; color: #1e3a2b; line-height: 1.1; }
+a { color: #2d5440; }
