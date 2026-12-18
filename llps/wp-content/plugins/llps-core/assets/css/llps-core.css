@@ -41,7 +41,7 @@
 .llps-choice input:focus-visible + span { box-shadow: 0 0 0 3px color-mix(in srgb, var(--_g) 30%, transparent); }
 .llps-help { font-size: .85rem; color: var(--_muted); margin: 0; }
 .llps-consent label { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; font-size: .92rem; line-height: 1.5; }
-.llps-consent input { margin-top: .25rem; accent-color: var(--_g); width: 18px; height: 18px; flex: none; }
+.llps-consent input { margin-top: .1rem; accent-color: var(--_g); width: 22px; height: 22px; flex: none; }
 .llps-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .has-error input, .has-error select, .has-error textarea, .has-error .llps-choice span, .has-error .llps-pills label { border-color: var(--_err) !important; }
 .has-error > label, .has-error > .llps-label { color: var(--_err); }
@@ -75,7 +75,7 @@
 @media (max-width: 640px) { .lq-step-label { display: none; } .llps-steps li.is-active .lq-step-label { display: inline; } }
 
 .lq-stage { position: relative; }
-.llps-form legend .lq-kicker { display: block; font-family: var(--llps-font-body, system-ui, sans-serif); font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--llps-moss-ink, #4d6b42); margin-bottom: .35rem; }
+.llps-form legend .lq-kicker { display: block; font-family: var(--llps-font-body, system-ui, sans-serif); font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--llps-moss-ink, #4d6b42); margin-bottom: .35rem; font-size: .78rem; }
 .llps-quote:not(.is-enhanced) .lq-kicker { display: none; }
 .lq-in-fwd { animation: lq-in-fwd .55s cubic-bezier(.22,1,.36,1) both; }
 .lq-in-back { animation: lq-in-back .55s cubic-bezier(.22,1,.36,1) both; }
@@ -112,7 +112,7 @@
 .lq-tile--mini .lq-tile__icon .lq-ico { width: 18px; height: 18px; }
 .lq-tile--mini strong { font-size: .92rem; }
 @media (max-width: 560px) { .lq-tile--mini .lq-tile__card { flex-direction: column; text-align: center; } }
-.lq-badge { position: absolute; top: .75rem; right: .75rem; z-index: 1; font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: .25rem .55rem; border-radius: 99px; background: #e8f1f7; color: #1f4b66; }
+.lq-badge { position: absolute; top: .75rem; right: .75rem; z-index: 1; font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: .25rem .55rem; border-radius: 99px; background: #e8f1f7; color: #1f4b66; }
 .lq-tile--season input:checked + .lq-tile__card .lq-badge { opacity: 0; }
 .lq-tile--season .lq-tile__card { border-color: #b9d3e3; background: linear-gradient(160deg, #fff 55%, #eef5fa); }
 .lq-opt { font-weight: 500; color: var(--_muted); font-size: .85rem; }

@@ -339,11 +339,12 @@ class LLPS_Quote_Form {
 
 	private static function consent_field(): void {
 		$privacy = llps_get( 'privacy_page' ) ?: get_privacy_policy_url();
-		echo '<div class="llps-field llps-consent"><label><input type="checkbox" name="consent" value="1" required> ';
+		echo '<div class="llps-field llps-consent"><label><input type="checkbox" name="consent" value="1" required> <span>';
 		echo esc_html( sprintf( __( 'I agree that %s may contact me about this request. My information is used only to respond to me.', 'llps-core' ), llps_get( 'short_name' ) ) );
 		if ( $privacy ) {
 			echo ' <a href="' . esc_url( $privacy ) . '">' . esc_html__( 'Privacy policy', 'llps-core' ) . '</a>';
 		}
+		echo '</span>';
 		echo ' <abbr title="required">*</abbr></label></div>';
 	}
 

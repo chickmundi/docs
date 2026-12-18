@@ -348,3 +348,35 @@ a.rating-badge:hover { color: var(--llps-ink); transform: translateY(-2px); }
 	.rating-badge--hero .stars { font-size: 1.25rem; }
 	.rating-badge--hero .rating-badge__demo { top: -11px; right: 50%; transform: translateX(50%); }
 }
+
+/* Mobile & tablet refinements (v1.2.1) */
+.site-footer__links a, .site-footer__contact a, .site-footer__legal a, .topbar a { display: inline-flex; align-items: center; min-height: 28px; }
+.site-footer__links, .site-footer__contact { gap: .2rem; }
+.rating-badge__demo { font-size: .72rem; }
+@media (max-width: 860px) {
+	.intro__media { max-width: 560px; margin-inline: auto; width: 100%; }
+	.intro__main img, .intro__main .llps-placeholder { aspect-ratio: 4 / 4.4; }
+}
+@media (max-width: 1099px) {
+	/* Rating moves to the top of the hero so it's seen without scrolling */
+	.hero__inner { display: flex; flex-direction: column; align-items: flex-start; }
+	.hero__proof { display: contents; }
+	.rating-badge--hero { order: -1; margin-bottom: 1.1rem; padding: .4rem .9rem .4rem .4rem; gap: .6rem; }
+	.rating-badge--hero .rating-badge__g { width: 34px; height: 34px; }
+	.rating-badge--hero .rating-badge__g svg { width: 20px; height: 20px; }
+	.rating-badge--hero .rating-badge__top strong { font-size: 1.15rem; }
+	.rating-badge--hero .rating-badge__body { grid-auto-flow: column; align-items: center; gap: .6rem; }
+	.hero__proof .hero__phone { margin-top: 1.5rem; }
+	.hero__actions { align-self: stretch; }
+}
+/* Phones and tablets already have the sticky Call / Get a quote bar: drop the extra snow chip so nothing covers the content */
+@media (max-width: 860px) {
+	.snow-chip { display: none !important; }
+}
+@media (max-width: 480px) {
+	.hero__actions .btn { width: 100%; justify-content: space-between; }
+	.hero__actions .btn--outline-light { justify-content: center; }
+	.intro__actions { gap: 1rem; }
+	.intro__actions .btn { flex: 1 1 auto; justify-content: space-between; }
+	.feature-card { padding: 1.1rem; }
+}
