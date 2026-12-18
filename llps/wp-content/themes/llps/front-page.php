@@ -33,6 +33,7 @@ $cat_icons = array( 'lawn-property' => 'mower', 'snow-ice' => 'snow', 'landscapi
 		</div>
 		<a class="hero__phone" href="<?php echo esc_url( llps_t_tel() ); ?>"><?php echo llps_icon( 'phone' ); // phpcs:ignore ?> <?php echo esc_html( sprintf( __( 'Prefer to talk? Call %s', 'llps' ), llps_t( 'phone' ) ) ); ?></a>
 	</div>
+	<span class="hero__scroll" aria-hidden="true"></span>
 </section>
 
 <section class="trust" aria-label="<?php esc_attr_e( 'Why customers trust LLPS', 'llps' ); ?>">
@@ -47,10 +48,25 @@ $cat_icons = array( 'lawn-property' => 'mower', 'snow-ice' => 'snow', 'landscapi
 	</ul>
 </section>
 
+<?php
+$marquee = array( array( 'mower', __( 'Lawn care', 'llps' ) ), array( 'snow', __( 'Snow removal', 'llps' ) ), array( 'sprout', __( 'Landscaping', 'llps' ) ), array( 'stone', __( 'Hardscaping', 'llps' ) ), array( 'hammer', __( 'Concrete', 'llps' ) ), array( 'loader', __( 'Skid steer', 'llps' ) ), array( 'home', __( 'Decks & fences', 'llps' ) ), array( 'leaf', __( 'Seasonal clean-ups', 'llps' ) ) );
+?>
+<div class="marquee" aria-hidden="true">
+	<div class="marquee__track">
+		<?php for ( $g = 0; $g < 2; $g++ ) : ?>
+			<div class="marquee__group">
+				<?php foreach ( $marquee as $m ) : ?>
+					<span class="marquee__item"><?php echo llps_icon( $m[0] ); // phpcs:ignore ?><?php echo esc_html( $m[1] ); ?></span>
+				<?php endforeach; ?>
+			</div>
+		<?php endfor; ?>
+	</div>
+</div>
+
 <section class="section intro" aria-labelledby="intro-title">
 	<div class="wrap intro__grid">
 		<div class="intro__media reveal">
-			<?php echo llps_image( $intro_id ?: $hero_id, 'llps-tall', array( 'class' => 'intro__img', 'alt' => '' ) ); // phpcs:ignore ?>
+			<div class="img-reveal"><?php echo llps_image( $intro_id ?: $hero_id, 'llps-tall', array( 'class' => 'intro__img', 'alt' => '' ) ); // phpcs:ignore ?></div>
 			<div class="intro__badge"><span><?php esc_html_e( 'No job is too big or too small', 'llps' ); ?></span></div>
 		</div>
 		<div class="intro__copy reveal">

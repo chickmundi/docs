@@ -5,10 +5,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LLPS_THEME_VERSION', '1.0.0' );
+define( 'LLPS_THEME_VERSION', '1.1.0' );
 
 require_once get_template_directory() . '/inc/template-tags.php';
 require_once get_template_directory() . '/inc/customizer.php';
+require_once get_template_directory() . '/inc/mega-menu.php';
 
 add_action(
 	'after_setup_theme',
@@ -39,6 +40,7 @@ add_action(
 	static function () {
 		$dir = get_template_directory_uri();
 		wp_enqueue_style( 'llps', $dir . '/assets/css/main.css', array(), LLPS_THEME_VERSION );
+		wp_enqueue_style( 'llps-premium', $dir . '/assets/css/premium.css', array( 'llps' ), LLPS_THEME_VERSION );
 		wp_enqueue_script( 'llps', $dir . '/assets/js/main.js', array(), LLPS_THEME_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 		// Block library CSS is only needed where the editor content renders.
 		if ( is_front_page() || is_post_type_archive() ) {

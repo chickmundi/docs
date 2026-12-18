@@ -20,3 +20,12 @@ Phone numbers, emails, service areas, hours, address, socials, the "Free quote" 
 
 ## AI assistant
 **LLPS › AI Assistant**: on/off switch, provider and model, monthly token cap, greeting, retention, knowledge uploads (.txt or .md), the built-in test suite, conversations and usage.
+
+## Seasonal promotion (snow)
+**LLPS › Business Info › Seasonal promotion**
+- **Season:** Automatic switches to winter from November to April. Winter mode puts Snow Removal first in the Services menu and the quote form, adds a "Snow season" link to the top bar, and features snow removal in the mega menu.
+- **Snow removal popup:** shown once per visitor after the delay (or when they scroll 45% down a page), then again after 7 days. It never appears on the Contact page or the snow removal pages. After it is closed, a small "Snow removal quote" button stays in the corner.
+- Turn the popup off with "Show the snow removal popup in winter?" = No.
+
+## After deploying changes
+Hostinger caches pages. After uploading new theme or plugin files, clear the cache (hPanel › Websites › demo.chickservice.com › Cache Manager, or the Hostinger plugin's "Clear cache" button in the WP admin bar).

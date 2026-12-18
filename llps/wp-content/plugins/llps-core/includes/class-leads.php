@@ -41,7 +41,9 @@ class LLPS_Leads {
 	 * @param string $source quote_form | contact_form | chatbot
 	 */
 	public static function create( array $d, string $source ): int {
-		$title = trim( ( $d['name'] ?? '' ) . ' — ' . ( $d['service'] ?? ( $d['group'] ?? __( 'Inquiry', 'llps-core' ) ) ) );
+		$groups = llps_service_groups();
+		$what   = ! empty( $d['service'] ) ? $d['service'] : ( $groups[ $d['group'] ?? '' ]['label'] ?? __( 'Inquiry', 'llps-core' ) );
+		$title  = trim( ( $d['name'] ?? '' ) . ' — ' . $what );
 		$id    = wp_insert_post(
 			array(
 				'post_type'   => self::TYPE,

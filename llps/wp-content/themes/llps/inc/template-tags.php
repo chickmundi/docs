@@ -10,6 +10,10 @@ function llps_t( string $key, string $fallback = '' ): string {
 	return function_exists( 'llps_get' ) ? (string) llps_get( $key, $fallback ) : $fallback;
 }
 
+function llps_t_is_winter(): bool {
+	return function_exists( 'llps_is_winter' ) && llps_is_winter();
+}
+
 function llps_t_tel(): string {
 	$p = llps_t( 'phone', '587-988-8266' );
 	return function_exists( 'llps_tel' ) ? llps_tel( $p ) : 'tel:' . preg_replace( '/\D/', '', $p );

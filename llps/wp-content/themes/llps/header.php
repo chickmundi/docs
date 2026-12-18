@@ -13,6 +13,9 @@
 		<div class="wrap topbar__inner">
 			<p class="topbar__areas"><?php echo llps_icon( 'pin' ); // phpcs:ignore ?> <?php echo esc_html( sprintf( __( 'Serving %s', 'llps' ), implode( ' · ', llps_t_areas() ) ) ); ?></p>
 			<p class="topbar__contact">
+				<?php if ( llps_t_is_winter() ) : ?>
+					<a class="topbar__season" href="<?php echo esc_url( home_url( '/services/snow-removal/' ) ); ?>"><?php echo llps_icon( 'snow' ); // phpcs:ignore ?> <span><?php esc_html_e( 'Snow season: 24-hour clearing guarantee', 'llps' ); ?></span></a>
+				<?php endif; ?>
 				<a href="<?php echo esc_url( 'mailto:' . llps_t( 'email_public', 'office@llps.ca' ) ); ?>"><?php echo llps_icon( 'mail' ); // phpcs:ignore ?> <?php echo esc_html( llps_t( 'email_public', 'office@llps.ca' ) ); ?></a>
 			</p>
 		</div>
@@ -47,5 +50,6 @@
 			</button>
 		</div>
 	</div>
+	<span class="scroll-progress" data-progress aria-hidden="true"></span>
 </header>
 <main id="main" class="site-main" tabindex="-1">

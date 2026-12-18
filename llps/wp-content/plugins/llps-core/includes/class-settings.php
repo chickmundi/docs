@@ -31,6 +31,9 @@ class LLPS_Settings {
 			'service_areas'  => "Sherwood Park\nEdmonton\nFort Saskatchewan\nBeaumont\nArdrossan",
 			'founded'        => '',
 			'free_quotes'    => 'yes',
+			'season'         => 'auto',
+			'snow_popup'     => 'yes',
+			'snow_popup_delay' => '8',
 			'gbp_url'        => '',
 			'facebook'       => 'https://www.facebook.com/sherwoodparkllps/',
 			'instagram'      => 'https://www.instagram.com/labrecquelandscaping/',
@@ -101,6 +104,12 @@ class LLPS_Settings {
 				echo '<option value="' . esc_attr( $k ) . '"' . selected( $val, $k, false ) . '>' . esc_html( $l ) . '</option>';
 			}
 			echo '</select>';
+		} elseif ( 'season' === $type ) {
+			echo '<select id="llps-' . esc_attr( $key ) . '" name="' . esc_attr( $name ) . '">';
+			foreach ( array( 'auto' => __( 'Automatic (winter = November to April)', 'llps-core' ), 'winter' => __( 'Always winter', 'llps-core' ), 'summer' => __( 'Always summer', 'llps-core' ) ) as $k => $l ) {
+				echo '<option value="' . esc_attr( $k ) . '"' . selected( $val, $k, false ) . '>' . esc_html( $l ) . '</option>';
+			}
+			echo '</select>';
 		} else {
 			echo '<input class="regular-text" type="' . esc_attr( $type ) . '" id="llps-' . esc_attr( $key ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $val ) . '">';
 		}
@@ -124,6 +133,10 @@ class LLPS_Settings {
 		self::field( 'tagline', __( 'Tagline', 'llps-core' ) );
 		self::field( 'founded', __( 'Year founded', 'llps-core' ), 'text', __( 'llps.ca says both 2014 and 2015. Enter the confirmed year; it stays hidden while empty.', 'llps-core' ) );
 		self::field( 'free_quotes', __( 'Advertise free quotes?', 'llps-core' ), 'yesno', __( 'Controls whether buttons say "Request a Free Quote".', 'llps-core' ) );
+		echo '</table><h2>' . esc_html__( 'Seasonal promotion', 'llps-core' ) . '</h2><table class="form-table">';
+		self::field( 'season', __( 'Season', 'llps-core' ), 'season', __( 'Winter features snow removal in the menu, the quote form and the top bar.', 'llps-core' ) );
+		self::field( 'snow_popup', __( 'Show the snow removal popup in winter?', 'llps-core' ), 'yesno', __( 'Shown once per visitor (again after 7 days), never on the contact or snow removal pages.', 'llps-core' ) );
+		self::field( 'snow_popup_delay', __( 'Popup delay (seconds)', 'llps-core' ), 'number' );
 		echo '</table><h2>' . esc_html__( 'Contact', 'llps-core' ) . '</h2><table class="form-table">';
 		self::field( 'phone', __( 'Main phone', 'llps-core' ) );
 		self::field( 'phone_alt', __( 'Office / billing phone', 'llps-core' ) );

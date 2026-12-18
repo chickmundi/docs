@@ -120,3 +120,16 @@ function llps_route_email( string $group ): string {
 	$email = (string) apply_filters( 'llps_lead_notify_email', $email, $group );
 	return is_email( $email ) ? $email : get_option( 'admin_email' );
 }
+
+/** Whether the site is in winter (snow) mode. */
+function llps_is_winter(): bool {
+	$mode = (string) llps_get( 'season' );
+	if ( 'winter' === $mode ) {
+		return true;
+	}
+	if ( 'summer' === $mode ) {
+		return false;
+	}
+	$m = (int) wp_date( 'n' );
+	return (bool) apply_filters( 'llps_is_winter', $m >= 11 || $m <= 4 );
+}

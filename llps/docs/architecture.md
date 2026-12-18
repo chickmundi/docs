@@ -36,7 +36,10 @@ llps-core/
 llps/ (theme)
   front-page.php, single-llps_service.php, archive-*.php, page-*.php, template-parts/
   assets/css/main.css           design system (forest, sand, bone palette)
-  assets/js/main.js             nav, reveal, gallery filter, lightbox, before/after
+  assets/css/premium.css        mega menu, motion layer, marquee, snow popup (reduced-motion safe)
+  assets/js/main.js             nav, reveal, gallery filter, lightbox, before/after, mega menu, tilt/magnetic, snow popup
+  inc/mega-menu.php             Services mega panel built from service categories
+  template-parts/snow-popup.php seasonal popup (native <dialog>)
 ```
 
 ## Security
