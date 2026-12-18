@@ -181,6 +181,9 @@ class LLPS_SEO {
 	}
 
 	public static function schema(): void {
+		if ( function_exists( 'llps_concept' ) && llps_concept() ) {
+			return; // A concept site must not describe itself to search engines as the real business.
+		}
 		$graph   = array();
 		$graph[] = self::business_node();
 		$graph[] = array(
@@ -237,7 +240,7 @@ class LLPS_SEO {
 	}
 
 	public static function faq_schema(): void {
-		if ( ! self::$faqs ) {
+		if ( ! self::$faqs || ( function_exists( 'llps_concept' ) && llps_concept() ) ) {
 			return;
 		}
 		$items = array();

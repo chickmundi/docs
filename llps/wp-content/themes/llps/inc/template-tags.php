@@ -210,3 +210,8 @@ function llps_rating_badge( string $class = '' ): string {
 	}
 	return '<div class="' . esc_attr( $cls ) . '"' . ( $demo ? ' title="' . esc_attr__( 'Demo placeholder. Replace with the real Google rating or switch off before launch.', 'llps' ) . '"' : '' ) . '>' . $inner . '</div>';
 }
+
+/** Concept notice data, or null when off. */
+function llps_t_concept(): ?array {
+	return function_exists( 'llps_concept' ) ? llps_concept() : null;
+}

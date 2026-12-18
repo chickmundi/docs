@@ -51,5 +51,8 @@ LLPS › Business Info › Google rating badge has three modes:
 
 Only use Live with the figures shown on LLPS's own Google Business Profile, and update them every month or so. The badge is never added to search-engine schema, so Google won't treat it as a review claim.
 
+## Unofficial concept notice (demo only)
+LLPS › Business Info › Unofficial concept notice. While it is on, every page shows a dark notice bar ("Unofficial redesign concept by Chick Service…") linking to the Disclaimer page, the footer copyright line is replaced by the disclaimer, and the site outputs no business or FAQ schema, so search engines never read the concept as LLPS's own site. The Disclaimer page (slug `disclaimer`) holds the full text. Switch the notice off only when LLPS approves the site for launch.
+
 ## After deploying changes
 Hostinger caches pages. After uploading new theme or plugin files, clear the cache (hPanel › Websites › demo.chickservice.com › Cache Manager, or the Hostinger plugin's "Clear cache" button in the WP admin bar).

@@ -482,3 +482,12 @@ body:not(.season-winter) .topbar__season .icon { animation: none; }
 .before-after-section .card-grid--2 > .ba:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 .before-after-section .card-grid--2 > .ba:first-child:nth-last-child(odd) .ba__frame { aspect-ratio: 16 / 8; }
 @media (max-width: 720px) { .before-after-section .card-grid--2 > .ba:first-child:nth-last-child(odd) .ba__frame { aspect-ratio: 4 / 3; } }
+
+/* v1.3.1 Unofficial concept notice (demo only, LLPS › Business Info) */
+.concept-bar { background: #1b1f1c; color: #fff; font-size: .8rem; line-height: 1.45; }
+.concept-bar p { margin: 0; padding-block: .45rem; text-align: center; }
+.concept-bar strong { color: var(--llps-sand); font-weight: 800; letter-spacing: .02em; }
+.concept-bar a { color: #fff; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.concept-bar a:hover { color: var(--llps-sand); }
+.site-footer__concept { max-width: 80ch; }
+@media (max-width: 600px) { .concept-bar { font-size: .75rem; } .concept-bar span { display: none; } }

@@ -167,3 +167,23 @@ function llps_season(): string {
 	}
 	return $season = in_array( $auto, $valid, true ) ? $auto : 'summer';
 }
+
+/**
+ * Unofficial design-concept notice (demo sites only). Null when switched off.
+ *
+ * @return array{by:string,url:string}|null
+ */
+function llps_concept(): ?array {
+	if ( 'yes' !== llps_get( 'concept_notice', 'no' ) ) {
+		return null;
+	}
+	$url = (string) llps_get( 'concept_page', '' );
+	if ( '' === $url ) {
+		$page = get_page_by_path( 'disclaimer' );
+		$url  = $page ? (string) get_permalink( $page ) : '';
+	}
+	return array(
+		'by'  => (string) llps_get( 'concept_by', 'Chick Service' ),
+		'url' => $url,
+	);
+}

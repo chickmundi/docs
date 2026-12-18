@@ -37,6 +37,9 @@ class LLPS_Settings {
 			'estimate_mode'  => 'off',
 			'estimate_unit'  => 'per month',
 			'estimate_rates' => class_exists( 'LLPS_Estimator' ) ? LLPS_Estimator::default_rates() : '',
+			'concept_notice' => 'no',
+			'concept_by'     => 'Chick Service',
+			'concept_page'   => '',
 			'review_badge'   => 'off',
 			'review_rating'  => '4.9',
 			'review_count'   => '',
@@ -77,7 +80,7 @@ class LLPS_Settings {
 
 	public static function sanitize( $input ): array {
 		$out  = array();
-		$urls = array( 'gbp_url', 'facebook', 'instagram', 'linkedin', 'twitter', 'youtube' );
+		$urls = array( 'concept_page', 'gbp_url', 'facebook', 'instagram', 'linkedin', 'twitter', 'youtube' );
 		$mail = array( 'email_office', 'email_sales', 'email_public', 'email_override' );
 		$long = array( 'hours', 'service_areas', 'redirects', 'estimate_rates' );
 		foreach ( self::defaults() as $key => $default ) {
@@ -160,6 +163,10 @@ class LLPS_Settings {
 		self::field( 'tagline', __( 'Tagline', 'llps-core' ) );
 		self::field( 'founded', __( 'Year founded', 'llps-core' ), 'text', __( 'llps.ca says both 2014 and 2015. Enter the confirmed year; it stays hidden while empty.', 'llps-core' ) );
 		self::field( 'free_quotes', __( 'Advertise free quotes?', 'llps-core' ), 'yesno', __( 'Controls whether buttons say "Request a Free Quote".', 'llps-core' ) );
+		echo '</table><h2>' . esc_html__( 'Unofficial concept notice (demo only)', 'llps-core' ) . '</h2><table class="form-table">';
+		self::field( 'concept_notice', __( 'Show the concept notice?', 'llps-core' ), 'yesno', __( 'For a design concept shown before LLPS has approved the site: a notice bar on every page, a disclaimer line in the footer, and no business schema. Switch it off at launch.', 'llps-core' ) );
+		self::field( 'concept_by', __( 'Concept made by', 'llps-core' ) );
+		self::field( 'concept_page', __( 'Disclaimer page URL', 'llps-core' ), 'url', __( 'Leave empty to use the page with the slug "disclaimer".', 'llps-core' ) );
 		echo '</table><h2>' . esc_html__( 'Seasonal promotion', 'llps-core' ) . '</h2><table class="form-table">';
 		self::field( 'season', __( 'Season', 'llps-core' ), 'season', __( 'Switches the homepage hero, featured services, top bar and popup. Winter also features snow removal in the menu and the quote form. Preview any season on the demo with ?llps_season=spring.', 'llps-core' ) );
 		self::field( 'snow_popup', __( 'Show the seasonal popup?', 'llps-core' ), 'yesno', __( 'Snow removal in winter, clean-ups in spring and fall, lawn care in summer. Shown once per visitor (again after 7 days), never on the contact page or the featured service\'s own page.', 'llps-core' ) );

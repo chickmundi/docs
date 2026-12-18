@@ -19,6 +19,7 @@ Not run: Lighthouse on the demo (this build container cannot reach demo.chickser
 ## Demo-only settings to undo at launch
 - **LLPS › Business Info › "Testing: send ALL lead emails to"** is set to David's address so test leads do not reach LLPS. Clear it at launch.
 - **Settings › Reading › Discourage search engines** is on. Turn it off at launch.
+- **Unofficial concept notice is on** (LLPS › Business Info › Unofficial concept notice): a notice bar on every page, a disclaimer line in the footer, and business/FAQ schema switched off. Only switch it off once LLPS has approved the site and it goes live on their domain. Then also unpublish or delete the Disclaimer page.
 
 - **Google rating badge is a demo placeholder (4.9 stars, red "Demo" tag).** We found no Google reviews for LLPS online. Before launch, in LLPS › Business Info › Google rating badge: set it to **Hidden**, or to **Live** with LLPS's real rating, review count and Google Business Profile URL. Never launch with "Demo".
 

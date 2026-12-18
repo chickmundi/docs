@@ -8,6 +8,11 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#main"><?php esc_html_e( 'Skip to content', 'llps' ); ?></a>
+<?php $llps_concept = llps_t_concept(); if ( $llps_concept ) : ?>
+<div class="concept-bar" role="note">
+	<p class="wrap"><strong><?php esc_html_e( 'Unofficial redesign concept', 'llps' ); ?></strong> <span><?php echo esc_html( sprintf( __( 'by %s. Not the official LLPS website and not endorsed by LLPS.', 'llps' ), $llps_concept['by'] ) ); ?></span><?php if ( $llps_concept['url'] ) : ?> <a href="<?php echo esc_url( $llps_concept['url'] ); ?>"><?php esc_html_e( 'Read the disclaimer', 'llps' ); ?></a><?php endif; ?></p>
+</div>
+<?php endif; ?>
 <header class="site-header" data-header>
 	<div class="topbar">
 		<div class="wrap topbar__inner">

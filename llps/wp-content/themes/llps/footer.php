@@ -41,7 +41,11 @@
 		</div>
 	</div>
 	<div class="wrap site-footer__legal">
+		<?php $llps_concept = llps_t_concept(); if ( $llps_concept ) : ?>
+			<p class="site-footer__concept"><?php echo esc_html( sprintf( __( 'Unofficial website redesign concept by %s, for demonstration only. Not an official LLPS website and no partnership or endorsement is implied. Company names, trademarks, content and photographs belong to their respective owners.', 'llps' ), $llps_concept['by'] ) ); ?><?php if ( $llps_concept['url'] ) : ?> <a href="<?php echo esc_url( $llps_concept['url'] ); ?>"><?php esc_html_e( 'Full disclaimer', 'llps' ); ?></a><?php endif; ?></p>
+		<?php else : ?>
 		<p>&copy; <?php echo esc_html( wp_date( 'Y' ) . ' ' . llps_t( 'business_name', get_bloginfo( 'name' ) ) ); ?>. <?php esc_html_e( 'All rights reserved.', 'llps' ); ?></p>
+		<?php endif; ?>
 		<?php if ( get_privacy_policy_url() ) : ?><p><a href="<?php echo esc_url( get_privacy_policy_url() ); ?>"><?php esc_html_e( 'Privacy policy', 'llps' ); ?></a></p><?php endif; ?>
 	</div>
 </footer>
