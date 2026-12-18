@@ -380,3 +380,15 @@ a.rating-badge:hover { color: var(--llps-ink); transform: translateY(-2px); }
 	.intro__actions .btn { flex: 1 1 auto; justify-content: space-between; }
 	.feature-card { padding: 1.1rem; }
 }
+
+/* v1.2.3: phone + menu buttons sit at the right edge on tablets and phones */
+@media (max-width: 1040px) {
+	.site-header__actions { margin-left: auto; }
+}
+/* Rating sits under the hero text on tablets and phones (desktop keeps the floating card) */
+@media (max-width: 1099px) {
+	.hero__kicker, .hero__title, .hero__text { order: 0; }
+	.rating-badge--hero { order: 1; margin: -.75rem 0 1.6rem; }
+	.hero__actions { order: 2; }
+	.hero__proof .hero__phone { order: 3; }
+}
